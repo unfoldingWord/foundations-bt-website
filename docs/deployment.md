@@ -6,7 +6,7 @@ The same setup as btservant.ai (`bt-servant-site`), openbiblestories.org and tra
 
 - `foundationsbt.com` is served by **Netlify**. `www` 301-redirects to the apex.
 - DNS is at the registrar (`registrar-servers.com`, Namecheap), not Cloudflare.
-- **Do not merge to `main` before checking Netlify.** If the Netlify site builds from this repository, a merge changes the live site. `netlify.toml` makes that build publish the new site correctly, but it has not been tested on Netlify.
+- Netlify does **not** deploy from this repository (confirmed by Jesse Griffin, 2026-12-29), so merging to `main` does not change the live site. Only the DNS cut-over does.
 
 ## 1. The Pages project (created 2026-12-29)
 
@@ -24,7 +24,7 @@ The first production build failed because `main` had no `package.json`, and it s
 2. Pages project → **Custom domains** → add `foundationsbt.com` and `www.foundationsbt.com`. An apex domain needs its zone on Cloudflare: add the zone to the unfoldingWord account, **copy every existing record first (MX and TXT especially)**, then change the nameservers at the registrar.
 3. Zone → Rules → Redirect Rules: `https://www.foundationsbt.com/*` → `https://foundationsbt.com/${1}`, 301, preserve query string.
 4. Zone settings that override this repository: managed `robots.txt` **off**, AI crawler blocking **off**, Bot Fight Mode **off**.
-5. Remove the domain from Netlify, then delete `netlify.toml`.
+5. Remove the domain from Netlify.
 
 ## 3. Verify
 
