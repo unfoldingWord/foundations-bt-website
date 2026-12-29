@@ -1,0 +1,15 @@
+{
+  "skipToContent": "مواد پر جائیں",
+  "languageLabel": "زبان",
+  "nav": {
+    "framework": "ڈھانچہ",
+    "btServant": "BT Servant",
+    "start": "سیکھنا شروع کریں"
+  },
+  "footer": {
+    "initiativePrefix": "",
+    "initiativeSuffix": " کی ایک کاوش",
+    "license": "تمام وسائل CC BY-SA لائسنس کے تحت مفت دستیاب ہیں۔",
+    "contact": "رابطہ"
+  }
+}

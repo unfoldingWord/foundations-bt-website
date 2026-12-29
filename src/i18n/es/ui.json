@@ -1,0 +1,15 @@
+{
+  "skipToContent": "Saltar al contenido",
+  "languageLabel": "Idioma",
+  "nav": {
+    "framework": "El Marco",
+    "btServant": "BT Servant",
+    "start": "Comenzar a Aprender"
+  },
+  "footer": {
+    "initiativePrefix": "Una iniciativa de ",
+    "initiativeSuffix": "",
+    "license": "Todos los recursos están disponibles gratuitamente bajo la licencia CC BY-SA.",
+    "contact": "Contacto"
+  }
+}

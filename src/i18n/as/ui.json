@@ -1,0 +1,15 @@
+{
+  "skipToContent": "মূল বিষয়বস্তুলৈ যাওক",
+  "languageLabel": "ভাষা",
+  "nav": {
+    "framework": "কাঠামো",
+    "btServant": "BT Servant",
+    "start": "শিকা আৰম্ভ কৰক"
+  },
+  "footer": {
+    "initiativePrefix": "",
+    "initiativeSuffix": "-ৰ এক পদক্ষেপ",
+    "license": "সকলো সম্পদ CC BY-SA অনুজ্ঞাপত্ৰৰ অধীনত বিনামূলীয়াকৈ উপলব্ধ।",
+    "contact": "যোগাযোগ কৰক"
+  }
+}

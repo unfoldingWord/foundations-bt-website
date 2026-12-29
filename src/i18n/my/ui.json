@@ -1,0 +1,15 @@
+{
+  "skipToContent": "အဓိကအကြောင်းအရာသို့ ကျော်သွားရန်",
+  "languageLabel": "ဘာသာစကား",
+  "nav": {
+    "framework": "မူဘောင်",
+    "btServant": "BT Servant",
+    "start": "စတင် လေ့လာပါ"
+  },
+  "footer": {
+    "initiativePrefix": "",
+    "initiativeSuffix": " ၏ လုပ်ငန်းစီမံချက်တစ်ခု",
+    "license": "အရင်းအမြစ်အားလုံးကို CC BY-SA လိုင်စင်အောက်တွင် အခမဲ့ ရရှိနိုင်ပါသည်။",
+    "contact": "ဆက်သွယ်ရန်"
+  }
+}

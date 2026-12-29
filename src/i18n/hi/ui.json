@@ -1,0 +1,15 @@
+{
+  "skipToContent": "मुख्य सामग्री पर जाएँ",
+  "languageLabel": "भाषा",
+  "nav": {
+    "framework": "रूपरेखा",
+    "btServant": "BT Servant",
+    "start": "सीखना शुरू करें"
+  },
+  "footer": {
+    "initiativePrefix": "",
+    "initiativeSuffix": " की एक पहल",
+    "license": "सभी संसाधन CC BY-SA लाइसेंस के अंतर्गत नि:शुल्क उपलब्ध हैं।",
+    "contact": "संपर्क करें"
+  }
+}

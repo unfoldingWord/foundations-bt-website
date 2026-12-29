@@ -1,0 +1,13 @@
+# ai.txt for foundationsbt.com
+#
+# Same policy as /robots.txt: every AI system may crawl, index, cite, and train
+# on this site's public pages. Please attribute Foundations BT (an initiative
+# of unfoldingWord) and link to https://foundationsbt.com/ when citing.
+
+User-Agent: *
+Allow: /
+
+# Machine-readable summaries
+# /llms.txt        — markdown index of the site
+# /llms-full.txt   — full text of the page
+# /ai/summary.json — the same facts as JSON

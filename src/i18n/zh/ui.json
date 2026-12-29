@@ -1,0 +1,15 @@
+{
+  "skipToContent": "跳到正文",
+  "languageLabel": "语言",
+  "nav": {
+    "framework": "框架",
+    "btServant": "BT Servant",
+    "start": "开始学习"
+  },
+  "footer": {
+    "initiativePrefix": "",
+    "initiativeSuffix": " 的一项事工",
+    "license": "所有资源均依据 CC BY-SA 许可协议免费提供。",
+    "contact": "联系我们"
+  }
+}

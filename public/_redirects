@@ -1,0 +1,11 @@
+# One canonical host: https://foundationsbt.com (the `site` in astro.config.mjs).
+# Host-level redirects (www → apex) are NOT done here: Cloudflare Pages ignores
+# domain-level rules in this file. See docs/deployment.md.
+
+/index.html   /             301
+
+# Brazilian Portuguese lives at /pt/ (hreflang pt-BR), as on the sister sites.
+/pt-BR        /pt/          301
+/pt-BR/*      /pt/:splat    301
+/pt-br        /pt/          301
+/pt-br/*      /pt/:splat    301

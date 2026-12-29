@@ -1,0 +1,15 @@
+{
+  "skipToContent": "Pular para o conteúdo",
+  "languageLabel": "Idioma",
+  "nav": {
+    "framework": "O Modelo",
+    "btServant": "BT Servant",
+    "start": "Começar a Aprender"
+  },
+  "footer": {
+    "initiativePrefix": "Uma iniciativa da ",
+    "initiativeSuffix": "",
+    "license": "Todos os recursos estão disponíveis gratuitamente sob a licença CC BY-SA.",
+    "contact": "Contato"
+  }
+}

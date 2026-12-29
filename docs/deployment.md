@@ -1,0 +1,38 @@
+# Deploying foundationsbt.com on Cloudflare Pages
+
+The same setup as btservant.ai (`bt-servant-site`), openbiblestories.org and translationcore.com.
+
+## Before the cut-over (checked 2026-12-29)
+
+- `foundationsbt.com` is served by **Netlify**. `www` 301-redirects to the apex.
+- DNS is at the registrar (`registrar-servers.com`, Namecheap), not Cloudflare.
+- **Do not merge to `main` before checking Netlify.** If the Netlify site builds from this repository, a merge changes the live site. `netlify.toml` makes that build publish the new site correctly, but it has not been tested on Netlify.
+
+## 1. The Pages project
+
+Workers & Pages → Create → Pages → Connect to Git → `unfoldingWord/foundations-bt-website`, in the **unfoldingWord** account:
+
+- Project name `foundations-bt-website` (must match `wrangler.jsonc`)
+- Production branch `main`
+- Build command `npm run build`, output directory `dist`, root directory: the repository root
+
+The production deployment stays failed or empty until the Astro site is on `main`. Every other branch gets a preview, which Cloudflare marks `noindex`.
+
+## 2. Go live
+
+1. Merge to `main` and wait for the production deployment. Check `foundations-bt-website.pages.dev`.
+2. Pages project → **Custom domains** → add `foundationsbt.com` and `www.foundationsbt.com`. An apex domain needs its zone on Cloudflare: add the zone to the unfoldingWord account, **copy every existing record first (MX and TXT especially)**, then change the nameservers at the registrar.
+3. Zone → Rules → Redirect Rules: `https://www.foundationsbt.com/*` → `https://foundationsbt.com/${1}`, 301, preserve query string.
+4. Zone settings that override this repository: managed `robots.txt` **off**, AI crawler blocking **off**, Bot Fight Mode **off**.
+5. Remove the domain from Netlify, then delete `netlify.toml`.
+
+## 3. Verify
+
+```
+curl -sI https://www.foundationsbt.com/ | grep -iE '^HTTP|^location'     # 301 → https://foundationsbt.com/
+curl -sI https://foundationsbt.com/ | grep -iE '^HTTP|cache-control|vary' # 200, max-age=300, Vary: Accept
+curl -s https://foundationsbt.com/robots.txt | grep -Ei '^(Disallow|Content-Signal)'  # no output
+curl -s -H 'Accept: text/markdown' https://foundationsbt.com/ | head -3   # markdown
+```
+
+Then add the domain in Google Search Console and submit `https://foundationsbt.com/sitemap-index.xml`.

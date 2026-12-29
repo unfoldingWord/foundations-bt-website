@@ -1,0 +1,15 @@
+{
+  "skipToContent": "Aller au contenu",
+  "languageLabel": "Langue",
+  "nav": {
+    "framework": "Le cadre",
+    "btServant": "BT Servant",
+    "start": "Commencer à apprendre"
+  },
+  "footer": {
+    "initiativePrefix": "Une initiative d'",
+    "initiativeSuffix": "",
+    "license": "Toutes les ressources sont mises à disposition gratuitement sous licence CC BY-SA.",
+    "contact": "Contact"
+  }
+}

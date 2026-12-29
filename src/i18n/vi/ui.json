@@ -1,0 +1,15 @@
+{
+  "skipToContent": "Chuyển đến nội dung",
+  "languageLabel": "Ngôn ngữ",
+  "nav": {
+    "framework": "Mô hình",
+    "btServant": "BT Servant",
+    "start": "Bắt đầu học"
+  },
+  "footer": {
+    "initiativePrefix": "Một sáng kiến của ",
+    "initiativeSuffix": "",
+    "license": "Tất cả tài liệu đều được cung cấp miễn phí theo giấy phép CC BY-SA.",
+    "contact": "Liên hệ"
+  }
+}
