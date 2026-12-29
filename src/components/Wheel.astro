@@ -27,10 +27,12 @@ function segPath(s: number, e: number) {
   return `M${f(p2c(RO, s))} A${RO},${RO} 0 ${laf} 1 ${f(p2c(RO, eB))} L${f(p2c(RO + hw, eB))} L${f(p2c(RM, e + ht))} L${f(p2c(RI - hw, eB))} L${f(p2c(RI, eB))} A${RI},${RI} 0 ${laf} 0 ${f(p2c(RI, s))} L${f(p2c(RM, s + ht))} Z`;
 }
 // 24px as designed; a label too long for its segment (Indonesian
-// "Menerjemahkan") shrinks to stay inside it. The top segment has more room.
+// "Menerjemahkan") shrinks to stay inside it. The top segment has more room,
+// and the left one is the narrowest at its label's height (Dutch "Controleren").
 function labelSize(text: string, i: number) {
   const chars = [...text.replace(/\p{M}/gu, '')].length;
-  return Math.min(24, Math.round((((i === 0 ? 220 : 130) / 0.57) / Math.max(chars, 1)) * 10) / 10);
+  const room = i === 0 ? 220 : i === 2 && chars > 10 ? 110 : 130;
+  return Math.min(24, Math.round(((room / 0.57) / Math.max(chars, 1)) * 10) / 10);
 }
 const SEGS = [
   { fill: '#70C9CC', s: -55, e: 65, la: 0, na: 48 },
