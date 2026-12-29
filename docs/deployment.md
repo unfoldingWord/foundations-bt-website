@@ -8,15 +8,15 @@ The same setup as btservant.ai (`bt-servant-site`), openbiblestories.org and tra
 - DNS is at the registrar (`registrar-servers.com`, Namecheap), not Cloudflare.
 - **Do not merge to `main` before checking Netlify.** If the Netlify site builds from this repository, a merge changes the live site. `netlify.toml` makes that build publish the new site correctly, but it has not been tested on Netlify.
 
-## 1. The Pages project
+## 1. The Pages project (created 2026-12-29)
 
-Workers & Pages → Create → Pages → Connect to Git → `unfoldingWord/foundations-bt-website`, in the **unfoldingWord** account:
+To recreate it: Workers & Pages → Create → Pages → Connect to Git → `unfoldingWord/foundations-bt-website`, in the **unfoldingWord** account:
 
 - Project name `foundations-bt-website` (must match `wrangler.jsonc`)
 - Production branch `main`
 - Build command `npm run build`, output directory `dist`, root directory: the repository root
 
-The production deployment stays failed or empty until the Astro site is on `main`. Every other branch gets a preview, which Cloudflare marks `noindex`.
+The first production build failed because `main` had no `package.json`, and it stays that way until the Astro site is on `main`. Every other branch gets a preview, which Cloudflare marks `noindex`.
 
 ## 2. Go live
 
