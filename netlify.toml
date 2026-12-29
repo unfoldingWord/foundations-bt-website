@@ -4,7 +4,8 @@
 # no index.html there). Cloudflare Pages ignores this file. Delete it after the
 # cut-over (docs/deployment.md).
 [build]
-  command = "npm run build"
+  # "! Cache-Control" is Cloudflare-only _headers syntax; Netlify rejects it.
+  command = "npm run build && sed -i '/! Cache-Control/d' dist/_headers"
   publish = "dist"
 
 [build.environment]
