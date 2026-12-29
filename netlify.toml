@@ -1,0 +1,11 @@
+# TEMPORARY: foundationsbt.com is still served by Netlify, which is connected to
+# this repository. Its published deploy is locked, but it still builds, and
+# without this file it would publish the bare repository root (a 404, as there is
+# no index.html there). Cloudflare Pages ignores this file. Delete it after the
+# cut-over (docs/deployment.md).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
