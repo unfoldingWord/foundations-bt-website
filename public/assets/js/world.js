@@ -27,9 +27,13 @@
  *     against that container, and the rest of the page follows it;
  *   - portrait viewports get the 9:16 film, everything else the 16:9 film;
  *   - a rotation or a resize keeps the reader at the same point of the story;
- *   - the words never scroll by themselves. A card that is taller than the
- *     stage (a small phone on its side, a page zoomed to 400%) is moved by the
- *     page's own scroll, so a swipe that starts on the card moves the story;
+ *   - the words never scroll by themselves. When they are taller than the
+ *     room their card may take (a small phone, a script that runs long, a page
+ *     zoomed to 400%), the page's own scroll carries them past the card, so a
+ *     swipe that starts on the card moves the story;
+ *   - on phones, tablets and any window near 4:3 the card is a sheet that
+ *     the scroll slides up from the foot of the stage, and the film is lifted
+ *     with it, so that the sheet does not cover the people of the story;
  *   - with prefers-reduced-motion, Save-Data or a 2G connection there is no
  *     video at all: the sections' hero stills cross-fade;
  *   - far clips are released again, and a clip that is loading or has failed
@@ -113,13 +117,14 @@
     });
     function segment(kind, si, media, article) {
       return { kind: kind, si: si, media: media, article: article, id: article ? article.getAttribute('data-section') : null,
-        card: article ? article.querySelector('.world-card') : null, tall: false, over: 0, safeTop: 0,
+        card: article ? article.querySelector('.world-card') : null, body: article ? article.querySelector('.world-card__in') : null,
+        tall: false, over: 0, lift: 0, slack: 0,
         base: 1, w: 1, linger: 0, start: 0, end: 0, fadeFrom: 0, fadeTo: 0, dist: 0,
-        el: null, img: null, picture: false, poster: '', hero: false, decoded: '', video: null, url: null, ctrl: null,
+        el: null, img: null, picture: false, poster: '', at: 'first', decoded: '', video: null, url: null, ctrl: null,
         state: 'idle', token: 0, tries: 0, painted: false, arriving: false, catching: 0,
         shown: false, op: -1, cur: 0, target: 0, cop: -1 };
     }
-    SECT.forEach(function (s) { if (!s.card) throw new Error('world: a section has no card'); });
+    SECT.forEach(function (s) { if (!s.card || !s.body) throw new Error('world: a section has no card'); });
 
     // ---- scenes: one per clip (film), or one per section (stills) ----
     var SCENES = SEG.filter(function (s) { return !stills || s.kind === 'section'; });
@@ -172,13 +177,14 @@
     });
 
     var unit = 0, trackPx = 0, stageTop = 0, stageH = 0, fadePx = 0, laidOutW = 0, geometry = '';
+    var sheet = false, filmMove = '';
+    var rtl = html.getAttribute('dir') === 'rtl';
     var active = -1, lastTop = null, seenTop = null, held = null, place = null;
     var ticking = false, rafId = 0, inflight = 0, userReady = false;
 
     // ---- pictures that stand in for a clip ----
     function posterUrl(s) {
-      if (s.kind === 'section' && s.si > 0 && (stills || s.hero)) return s.media.still[variant];
-      return s.media.first[variant];
+      return (s.media[s.at] || s.media.first)[variant];
     }
     function setPoster(s) {
       if (s.picture) return;                    // <picture> follows the orientation by itself
@@ -186,8 +192,13 @@
       // Film: the hero still is the middle of a section, the first frame its
       // start. Whichever is nearer to where the reader is stands in for the
       // clip (a deep link lands mid-section; the last section ends past its
-      // middle), with a little slack so it does not flip back and forth.
-      if (s.kind === 'section') s.hero = s.hero ? s.target > 0.2 : s.target >= 0.3;
+      // middle, on the film's last frame where the renderer wrote one), with a
+      // little slack so it does not flip back and forth.
+      if (s.kind === 'section') {
+        if (stills) s.at = 'still';
+        else if (s.media.last && s.target > (s.at === 'last' ? 0.74 : 0.8)) s.at = 'last';
+        else s.at = s.target > (s.at === 'first' ? 0.3 : 0.2) ? 'still' : 'first';
+      }
       var url = posterUrl(s);
       if (s.poster !== url) { s.poster = url; s.img.src = url; }
     }
@@ -209,9 +220,9 @@
     }
 
     // ---- the cards ----
-    /** Where a section's words are fully shown, as a part of its scroll. A
-     *  card that is taller than the stage travels from its top to its foot
-     *  across this window. */
+    /** Where a section's words are fully shown, as a part of its scroll.
+     *  Words that are taller than their card travel from top to foot across
+     *  this window. */
     function plateau(i, tall) {
       if (i === 0) return tall ? [0.02, 0.38] : [0, 0];
       if (i === N - 1) return [0.4, tall ? 0.92 : 1];
@@ -220,35 +231,83 @@
 
     /** Measure every card against the stage. The room it has is the stage less
      *  the section's block padding, which world.css sets per layout (it keeps
-     *  the words clear of "Skip the story" and of a phone's home indicator). */
+     *  the words clear of "Skip the story"). world.css also says whether the
+     *  card is a sheet at the foot of the stage (--world-sheet), and how much
+     *  of the stage a sheet may take (--world-sheet-max). */
     function measure() {
       stageH = stage.clientHeight;
+      var css = getComputedStyle(stage), was = sheet;
+      sheet = css.getPropertyValue('--world-sheet').trim() === '1';
+      var most = sheet ? num(css.getPropertyValue('--world-sheet-max'), 0.5) * stageH : stageH;
+      if (sheet !== was) SECT.forEach(function (s) { s.cop = -1; });   // read() writes them again
+      // In a sheet the hint is the last line of the words.
+      if (hint) { var home = sheet ? SECT[0].body : SECT[0].article; if (hint.parentNode !== home) home.appendChild(hint); }
+      // A film that is lifted needs the picture it has below the stage: the
+      // layer takes the film's whole height instead of the stage's.
+      var filmH = Math.max(stageH, stage.clientWidth * (variant === 'm' ? 16 / 9 : 9 / 16));
+      var pos = parseFloat(getComputedStyle(SCENES[0].img).objectPosition.split(' ')[1]);
+      var cut = (filmH - stageH) * (isFinite(pos) ? pos / 100 : 0.5);
+      film.style.top = sheet ? (-cut).toFixed(1) + 'px' : '';
+      film.style.height = sheet ? filmH.toFixed(1) + 'px' : '';
+      film.style.bottom = sheet ? 'auto' : '';
       SECT.forEach(function (s) {
         var cs = getComputedStyle(s.article);
         var top = parseFloat(cs.paddingTop) || 0, bottom = parseFloat(cs.paddingBottom) || 0;
-        var over = Math.round(s.card.offsetHeight - (stageH - top - bottom));
+        var words = Math.ceil(s.body.getBoundingClientRect().height);
+        // A line or so more than a sheet's share is better than moving words.
+        var share = words <= most + (sheet ? 0.05 * stageH : 0) ? words : Math.max(most, 230);
+        var room = Math.floor(Math.min(stageH - top - bottom, share));
+        var over = words - room;
         var tall = over >= 1;
-        s.safeTop = top;
         s.over = tall ? over : 0;
+        if (tall) s.article.style.setProperty('--world-card-max', room + 'px');
+        else s.article.style.removeProperty('--world-card-max');
         if (tall !== s.tall) {
           s.tall = tall;
           s.article.classList.toggle('is-tall', tall);
-          if (!tall) s.article.style.removeProperty('--world-pan');
+          ['--world-pan', '--world-above', '--world-below', '--world-shift'].forEach(function (p) { s.article.style.removeProperty(p); });
         }
+        liftFor(s, Math.min(words, room), top, filmH, cut);
       });
       placeHint();
     }
 
-    /** "Scroll to follow the story" stands on the stage, not in the card: just
-     *  above the card in portrait (world.css needs the card's height for
-     *  that), at the foot of the stage otherwise. It is shown only where it
-     *  is clear of everything else, so it can never be cut off. */
+    /** How far the film is lifted while a section's sheet is up: enough to
+     *  bring the feet of the people in its picture clear of the sheet, never
+     *  so much that their heads leave the stage. `slack` is the part of that
+     *  for which the film has picture to spare below the stage; the rest opens
+     *  a strip under the film, which only ever exists behind the sheet. */
+    function liftFor(s, cardH, top, filmH, cut) {
+      s.lift = s.slack = 0;
+      var band = (s.article.getAttribute('data-people-' + variant) || '').split(' ').map(parseFloat);
+      if (!sheet || !(band[0] < band[1])) return;
+      var below = filmH - stageH - cut;
+      var head = band[0] * filmH - cut, foot = band[1] * filmH - cut;
+      var want = clamp(foot - (stageH - cardH - 8), 0, Math.max(0, head - top));
+      s.slack = Math.min(want, below);
+      s.lift = Math.min(want - s.slack, Math.max(0, cardH - 24));
+    }
+    /** The slack part of the lift is there between sections too: it glides
+     *  from one section's to the next's. */
+    function slackAt(yc) {
+      for (var i = 0; i < N; i++) {
+        var s = SECT[i], next = SECT[i + 1];
+        var from = s.start + plateau(i, s.tall)[1] * (s.end - s.start);
+        if (!next || yc <= from) return s.slack;
+        var to = next.start + plateau(i + 1, next.tall)[0] * (next.end - next.start);
+        if (yc < to) return s.slack + (next.slack - s.slack) * smooth((yc - from) / (to - from));
+      }
+      return 0;
+    }
+
+    /** "Scroll to follow the story" is the last line of a sheet; otherwise it
+     *  stands at the foot of the stage, and only where it is clear of
+     *  everything else, so it can never be cut off. */
     function placeHint() {
       if (!hint) return;
       var s = SECT[0];
-      s.article.style.setProperty('--world-card-h', s.card.offsetHeight + 'px');
-      var ok = !s.tall;
-      if (ok) {
+      var ok = sheet || !s.tall;
+      if (ok && !sheet) {
         // The card and the hint share one transform, so their boxes compare
         // at any scroll position; the stage's own furniture gets a margin.
         var h = hint.getBoundingClientRect(), st = stage.getBoundingClientRect();
@@ -288,7 +347,7 @@
       var vh = trackPx / baseTotal;
       stageTop = parseFloat(getComputedStyle(stage).top) || 0;
       measure();
-      // A card taller than the stage is carried past by the scroll (read()).
+      // Words taller than their card are carried past by the scroll (read()).
       // Its section gets enough scroll for that to happen at reading pace:
       // about a pixel of words for a pixel of page.
       var total = 0;
@@ -431,19 +490,35 @@
         cop = +cop.toFixed(3);
         if (cop !== s.cop) {
           s.cop = cop;
-          s.article.style.opacity = String(cop);
+          // A sheet slides up from the foot of the stage, solid, so that the
+          // strip the lifted film leaves is always behind it. (Reduced motion
+          // too: it moves with the scroll, as the page itself does.)
+          s.article.style.opacity = sheet ? (cop > 0 ? '1' : '0') : String(cop);
+          s.article.style.setProperty('--world-rise', String(sheet ? cop : 1));
           s.article.classList.toggle('is-active', cop > 0.5);
         }
         if (s.tall) {
-          // Too tall for the stage: the scroll carries the card from its top
-          // to its foot while the words are fully shown.
+          // Too tall for the card: the scroll carries the words from their
+          // top to their foot while the card is fully shown.
           var pan = clamp((pr - win[0]) / (win[1] - win[0]));
-          s.article.style.setProperty('--world-pan', (s.safeTop - s.over * pan).toFixed(1) + 'px');
+          s.article.style.setProperty('--world-pan', (-s.over * pan).toFixed(1) + 'px');
+          s.article.style.setProperty('--world-above', clamp(s.over * pan / 24).toFixed(2));
+          s.article.style.setProperty('--world-below', clamp(s.over * (1 - pan) / 24).toFixed(2));
         } else if (!reduce) {
           var shift = i === 0 ? -pr * 0.04 : (i === N - 1 ? (1 - smooth(pr / 0.4)) * 0.02 : (0.5 - pr) * 0.04);
           s.article.style.setProperty('--world-shift', (shift * stageH).toFixed(1) + 'px');
         }
       }
+
+      // ---- the film gives way to a sheet ----
+      var up = 0;
+      if (sheet) {
+        up = slackAt(yc);
+        for (i = 0; i < N; i++) if (SECT[i].cop > 0) up += SECT[i].lift * SECT[i].cop * SECT[i].cop;
+      }
+      // (Right to left, the film is mirrored: world.css.)
+      var move = up > 0.05 ? 'translate3d(0,' + (-up).toFixed(1) + 'px,0)' + (rtl ? ' scaleX(-1)' : '') : '';
+      if (move !== filmMove) { filmMove = move; film.style.transform = move; }
 
       // ---- rail and progress ----
       var ci = 0;
@@ -644,11 +719,11 @@
 
     // ---- keyboard ----
     /** The scroll position at which `el`, inside a card that travels, is
-     *  inside the stage; null when it already is at `fromY`. */
+     *  inside its window; null when it already is at `fromY`. */
     function revealY(i, el, fromY) {
       var s = SECT[i], win = plateau(i, true), len = s.end - s.start;
-      var c = s.card.getBoundingClientRect(), r = el.getBoundingClientRect();
-      var room = s.card.offsetHeight - s.over, margin = 10;
+      var c = s.body.getBoundingClientRect(), r = el.getBoundingClientRect();
+      var room = s.body.offsetHeight - s.over, margin = 10;
       var lo = clamp((r.bottom - c.top + margin - room) / s.over), hi = clamp((r.top - c.top - margin) / s.over);
       if (lo > hi) lo = hi;                     // taller than the stage itself: show its top
       var pr = clamp((fromY - s.start) / len);
@@ -689,11 +764,12 @@
     if (window.ResizeObserver) {
       var fitter = new ResizeObserver(function () { if (trackPx) { measure(); requestRead(); } });
       fitter.observe(stage);
-      SECT.forEach(function (s) { fitter.observe(s.card); });
+      SECT.forEach(function (s) { fitter.observe(s.body); });
     }
     // The stage clips; it must never scroll (a browser may try, to show a
     // focused link, where overflow:clip is not supported).
     stage.addEventListener('scroll', function () { if (stage.scrollTop) stage.scrollTop = 0; if (stage.scrollLeft) stage.scrollLeft = 0; });
+    SECT.forEach(function (s) { s.card.addEventListener('scroll', function () { if (s.card.scrollTop) s.card.scrollTop = 0; }); });
 
     // The rail, and any other link to #story-<id>.
     document.addEventListener('click', function (e) {
@@ -735,13 +811,13 @@
       return {
         mode: stills ? 'stills' : 'film', variant: variant, reduce: reduce, lite: lite, coarse: coarse,
         y: scrollPos(), unit: unit, track: trackPx, stageTop: stageTop, stageHeight: stageH, fade: fadePx, fps: fps, active: SECT[active] ? SECT[active].id : null,
-        place: place, held: held ? SEG.indexOf(held) : -1, hint: !!(hint && hint.classList.contains('is-placed')),
+        sheet: sheet, place: place, held: held ? SEG.indexOf(held) : -1, hint: !!(hint && hint.classList.contains('is-placed')),
         segments: SEG.map(function (s) {
           var v = s.video;
           return {
             kind: s.kind, index: s.si, id: s.id, start: s.start, end: s.end, state: s.state, scene: !!s.el,
             shown: s.shown, opacity: s.shown ? s.op : 0, painted: s.painted, target: s.target, words: s.cop,
-            tall: s.tall, over: s.over, jump: s.article ? jumpY(s.si) : null,
+            tall: s.tall, over: s.over, lift: s.lift + s.slack, jump: s.article ? jumpY(s.si) : null,
             poster: s.img ? srcOf(s.img) : '',
             posterReady: !!(s.img && posterReady(s)),
             video: v ? {

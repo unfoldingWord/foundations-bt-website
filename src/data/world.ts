@@ -23,6 +23,11 @@ export interface StoryPlace {
   scroll: number;
   /** 0..1: how much the camera settles mid-scene, where the words peak. */
   linger: number;
+  /** Where the people of the story are in the section's hero still, top and
+   *  bottom, as parts of the film's height: d = 16:9, m = 9:16. Where the
+   *  words are a sheet at the foot of the stage, world.js lifts the film so
+   *  that the sheet does not cover this band. */
+  people: { d: [number, number]; m: [number, number] };
 }
 
 /** Pacing defaults (viewport-heights of scroll). World.astro writes them as
@@ -31,23 +36,27 @@ export interface StoryPlace {
 export const SECTION_SCROLL = 1.25;
 export const SECTION_LINGER = 0.25;
 export const CONNECTOR_SCROLL = 0.7;
-/** Width of the dissolve at each seam between two clips, in viewport-heights. */
-export const SEAM_CROSSFADE = 0.08;
+/** Width of the dissolve at each seam between two clips, in viewport-heights.
+ *  The last frame of a clip and the first of the next are neighbours in one
+ *  flight, so a cut is invisible. A dissolve is not: it lays the next clip's
+ *  first frame over a picture that is still moving towards it, and everything
+ *  shows twice. Keep this to a pixel or two of scroll. */
+export const SEAM_CROSSFADE = 0.003;
 
-const place = (accent: Tone, tags: StoryPlace['tags'] = [], scroll = SECTION_SCROLL, linger = SECTION_LINGER): StoryPlace => ({ accent, tags, scroll, linger });
+const place = (accent: Tone, people: StoryPlace['people'], tags: StoryPlace['tags'] = [], scroll = SECTION_SCROLL, linger = SECTION_LINGER): StoryPlace => ({ accent, people, tags, scroll, linger });
 
 export const STORY: Record<StoryId, StoryPlace> = {
-  overture: place('b', [], 1.5, 0.4),
-  church: place('t'),
-  mai: place('t', ['accent']),
-  table: place('a', ['accent', 'accent', 'accent']),
-  team: place('b', ['accent', 'accent', 'accent']),
+  overture: place('b', { d: [0.66, 0.85], m: [0.44, 0.57] }, [], 1.5, 0.4),
+  church: place('t', { d: [0.45, 0.89], m: [0.33, 0.58] }),
+  mai: place('t', { d: [0.42, 0.85], m: [0.29, 0.55] }, ['accent']),
+  table: place('a', { d: [0.29, 0.9], m: [0.3, 0.61] }, ['accent', 'accent', 'accent']),
+  team: place('b', { d: [0.36, 0.98], m: [0.29, 0.62] }, ['accent', 'accent', 'accent']),
   // "Understand · Translate" and "Check · …" follow the wheel's colours.
-  translate: place('a', ['t', 'a']),
-  check: place('b', ['b', 'accent', 'accent', 'accent']),
-  tea: place('a'),
-  celebrate: place('a'),
-  onward: place('b', [], 1.6, 0.45),
+  translate: place('a', { d: [0.4, 0.92], m: [0.33, 0.61] }, ['t', 'a']),
+  check: place('b', { d: [0.28, 0.84], m: [0.26, 0.59] }, ['b', 'accent', 'accent', 'accent']),
+  tea: place('a', { d: [0.42, 0.88], m: [0.3, 0.59] }),
+  celebrate: place('a', { d: [0.44, 0.96], m: [0.36, 0.62] }),
+  onward: place('b', { d: [0.6, 0.84], m: [0.39, 0.55] }, [], 1.6, 0.45),
 };
 
 /** YouTube video ids of the seven Tano Story episodes, in episode order, for

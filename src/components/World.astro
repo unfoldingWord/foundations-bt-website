@@ -62,7 +62,7 @@ const pageLang = byCode(locale).tag;
 // the <script> element.
 const data = JSON.stringify({
   fps: film.fps,
-  sections: film.sections.map(({ id, clip, first, still }) => ({ id, clip, first, still })),
+  sections: film.sections.map(({ id, clip, first, still, last }) => ({ id, clip, first, still, last })),
   connectors: film.connectors.map(({ clip, first }) => ({ clip, first })),
 }).replace(/</g, '\\u003c');
 ---
@@ -73,24 +73,30 @@ const data = JSON.stringify({
     <div class="world-film" aria-hidden="true"></div>
     <div class="world-progress" aria-hidden="true"><span></span></div>
 
-    {sections.map(({ id, s, i, accent, tones, scroll, linger, picture, watch }) => (
-      <article class={`world-section world-tone-${accent}`} id={`story-${id}`} data-section={id} data-scroll={scroll} data-linger={linger}>
+    {sections.map(({ id, s, i, accent, tones, scroll, linger, people, picture, watch }) => (
+      <article class={`world-section world-tone-${accent}`} id={`story-${id}`} data-section={id} data-scroll={scroll} data-linger={linger} data-people-d={people.d.join(' ')} data-people-m={people.m.join(' ')}>
         <picture class="world-still">
           <source media="(orientation: portrait)" srcset={picture.m} width={FRAME.m.width} height={FRAME.m.height} />
           <img src={picture.d} width={FRAME.d.width} height={FRAME.d.height} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding={i === 0 ? 'sync' : 'async'} fetchpriority={i === 0 ? 'high' : undefined} />
         </picture>
-        <div class="world-card">
-          <p class="world-eyebrow" {...en} set:html={s.eyebrow} />
-          {i === 0
-            ? <h1 class="world-title world-title--page" id={`story-${id}-title`}><span set:html={t.hero.before} /><span class="world-title__mark" set:html={t.hero.highlight} /><span set:html={t.hero.after} /></h1>
-            : <h2 class="world-title" id={`story-${id}-title`} {...en} set:html={s.title} />}
-          {i === 0 && <p class="world-lede" set:html={t.hero.desc} />}
-          <p class="world-body" {...en} set:html={s.body} />
-          {s.tags.length > 0 && (
-            <ul class="world-tags" {...en}>
-              {s.tags.map((tag: string, k: number) => <li class={`world-tag world-tag-${tones[k]}`} set:html={tag} />)}
-            </ul>
-          )}
+        {/* The card is a window: when the words are taller than the room they
+            have, world.js lets the page's scroll carry .world-card__in past it. */}
+        <div class="world-card"><div class="world-card__in">
+          <div class="world-card__head">
+            <p class="world-eyebrow" {...en} set:html={s.eyebrow} />
+            {i === 0
+              ? <h1 class="world-title world-title--page" id={`story-${id}-title`}><span set:html={t.hero.before} /><span class="world-title__mark" set:html={t.hero.highlight} /><span set:html={t.hero.after} /></h1>
+              : <h2 class="world-title" id={`story-${id}-title`} {...en} set:html={s.title} />}
+          </div>
+          <div class="world-card__text">
+            {i === 0 && <p class="world-lede" set:html={t.hero.desc} />}
+            <p class="world-body" {...en} set:html={s.body} />
+            {s.tags.length > 0 && (
+              <ul class="world-tags" {...en}>
+                {s.tags.map((tag: string, k: number) => <li class={`world-tag world-tag-${tones[k]}`} set:html={tag} />)}
+              </ul>
+            )}
+          </div>
           {watch && (
             <p class="world-more" {...en}>
               <a class="world-watch" href={watch} target="_blank" rel="noopener" hreflang={watchLang !== pageLang ? watchLang : undefined} aria-describedby={`story-${id}-title`}><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="6 3 21 12 6 21 6 3" fill="currentColor" /></svg><span set:html={w.watch} /></a>
@@ -108,9 +114,10 @@ const data = JSON.stringify({
               <a href="#explore-the-framework" class="world-btn" set:html={t.hero.ctaExplore} />
             </div>
           )}
-        </div>
-        {/* On the stage, not in the card: world.js shows it where it is clear
-            of everything else. (The wrapper is what is positioned: `en` may
+        </div></div>
+        {/* world.js stands it at the foot of the stage where it is clear of
+            everything else, or moves it into the foot of the card where the
+            words are a sheet. (The wrapper is what is positioned: `en` may
             set a dir, see above.) */}
         {i === 0 && <div class="world-hint"><p {...en} set:html={w.hint} /><i aria-hidden="true"></i></div>}
       </article>

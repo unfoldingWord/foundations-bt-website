@@ -18,7 +18,12 @@ export const WORLD_BASE = '/assets/world/';
 export const FRAME = { d: { width: 1920, height: 1080 }, m: { width: 720, height: 1280 } } as const;
 
 export interface Pair { d: string; m: string }
-export interface FilmSection { id: StoryId; duration: number; clip: Pair; first: Pair; still: Pair }
+export interface FilmSection {
+  id: StoryId; duration: number; clip: Pair; first: Pair; still: Pair;
+  /** The film's very last frame. Only the last section has one, and only if
+   *  the renderer wrote it (the placeholder film has none). */
+  last?: Pair;
+}
 export interface FilmConnector { duration: number; clip: Pair; first: Pair }
 export interface Film {
   fps: number;
@@ -78,6 +83,7 @@ export function loadFilm(): Film {
       clip: pair(s.clip, `sections[${i}].clip`),
       first: pair(s.first, `sections[${i}].first`),
       still: pair(s.still, `sections[${i}].still`),
+      ...(s.last ? { last: pair(s.last, `sections[${i}].last`) } : {}),
     })),
     connectors: raw.connectors.map((c: any, i: number) => ({
       duration: Number(c.duration),

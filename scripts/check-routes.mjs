@@ -188,6 +188,9 @@ if (film) {
     named(s?.clip, `${where}.clip`, '.mp4');
     named(s?.first, `${where}.first`, '.webp');
     named(s?.still, `${where}.still`, '.webp');
+    // Only the last section has the film's very last frame, and only if the
+    // renderer wrote one.
+    if (s?.last !== undefined) named(s.last, `${where}.last`, '.webp');
   });
   connectors.forEach((c, i) => {
     const where = `connectors[${i}]`;

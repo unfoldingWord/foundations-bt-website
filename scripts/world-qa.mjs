@@ -181,6 +181,7 @@ console.log(`\nDesktop 1280x720 — ${BASE}/`);
   // the seam between two clips: consecutive frames
   {
     const a = sectionSeg(st, 'mai');
+    const crossfade = await page.evaluate(() => document.querySelector('[data-world]').getAttribute('data-crossfade'));
     await page.evaluate(() => { document.querySelector('[data-world]').setAttribute('data-crossfade', '0'); window.dispatchEvent(new Event('resize')); });
     await flyTo(page, a.end - 2);
     st = await settle(page);
@@ -195,11 +196,13 @@ console.log(`\nDesktop 1280x720 — ${BASE}/`);
     note(`just after the seam should show:  ${after[0]?.video ? label(after[0], '16:9') : '?'}`);
     await shot(page, 'desktop-seam-b-after');
     check('seam mai → connector: last frame, then the next frame', before[0]?.id === 'mai' && after[0]?.kind === 'connector' && fb === fa + 1, `f=${fa} then f=${fb}`);
-    await page.evaluate(() => { document.querySelector('[data-world]').setAttribute('data-crossfade', '0.08'); window.dispatchEvent(new Event('resize')); });
-    await flyTo(page, a.end - st.unit * 0.04);
+    // As published: a cut, or as good as one. A dissolve shows everything
+    // twice, because the clip under it is still moving.
+    await page.evaluate((c) => { document.querySelector('[data-world]').setAttribute('data-crossfade', c); window.dispatchEvent(new Event('resize')); }, crossfade);
+    await flyTo(page, a.end - st.unit * 0.02);
     st = await settle(page);
-    const mid = shownSegs(st);
-    check('seam crossfade: the next clip dissolves in over the last one', mid.length === 2 && mid[1].opacity > 0.05 && mid[1].opacity < 0.95, mid.map((s) => `${s.kind}${s.index}@${s.opacity}`).join(' + '));
+    const last = shownSegs(st);
+    check('seam: no double exposure, one clip on stage until the cut', last.length === 1 && last[0].id === 'mai' && st.fade <= 0.005 * st.unit, `${last.map((s) => `${s.kind}${s.index}@${s.opacity}`).join(' + ')}; dissolve ${st.fade.toFixed(1)}px`);
   }
 
   // rail
@@ -221,11 +224,35 @@ console.log(`\nDesktop 1280x720 — ${BASE}/`);
   check('rail is a named <nav> with one link per section', rail.label === 'The Tano Story' && rail.links === 10 && rail.names.every(Boolean), `"${rail.label}", ${rail.links} links`);
   await shot(page, 'desktop-rail-tea');
 
+  // no label stands on the picture unless it is asked for
+  await page.mouse.move(400, 300);
+  await page.waitForTimeout(400);
+  const labels = () => page.evaluate(() => [...document.querySelectorAll('.world-rail__label')].filter((l) => +getComputedStyle(l).opacity > 0.01).length);
+  const idle = await labels();
+  await page.locator('.world-rail a[href="#story-tea"]').hover();
+  await page.waitForTimeout(400);
+  check('rail: labels show on hover only', idle === 0 && (await labels()) === 1, `${idle} standing, ${await labels()} on hover`);
+  await page.mouse.move(400, 300);
+
   // far clips are released
   await flyTo(page, st.track);
   st = await settle(page);
   const loaded = st.segments.filter((s) => s.video).length;
   check('far clips are released', sectionSeg(st, 'overture').state === 'idle' && loaded <= 12, `${loaded} of ${st.segments.length} clips held at the end`);
+
+  if (manifest.sections.at(-1).last) {
+    // the last clip not there yet: the film's last frame stands in for it
+    const p2 = await ctx.newPage();
+    await p2.route('**/assets/world/d/s09.mp4*', (r) => r.abort());
+    await p2.goto(`${BASE}/`, { waitUntil: 'load' });
+    await hydrated(p2);
+    await flyTo(p2, st.track);
+    await p2.waitForTimeout(1500);
+    const e = sectionSeg(await state(p2), 'onward');
+    check('the end of the film shows its last frame while the clip is not there', /\/last\/d\/s09\.webp/.test(e.poster) && e.posterReady && e.shown, e.poster.replace(/^.*\/assets/, '/assets'));
+    await shot(p2, 'desktop-end-without-clip');
+    await p2.close();
+  }
 
   // hand-off into the page
   await shot(page, 'desktop-handoff-0-end');
@@ -372,15 +399,20 @@ console.log('\nPhone 390x844 portrait (touch)');
       const rail = r(document.querySelector('.world-rail'));
       const skip = r(document.querySelector('.world-skip'));
       const cardEl = document.querySelector('.world-section.is-active .world-card');
-      return { cardTop: card.top, cardBottom: card.bottom, cardLeft: card.left, cardRight: card.right, stageTop: stage.top, stageBottom: stage.bottom, stageH: stage.height, railBottom: rail.bottom, railLeft: rail.left, skipBottom: skip.bottom, clipped: cardEl.scrollHeight - cardEl.clientHeight, overflowX: document.documentElement.scrollWidth - innerWidth, vw: innerWidth };
+      return { cardTop: card.top, cardBottom: card.bottom, cardLeft: card.left, cardRight: card.right, stageTop: stage.top, stageBottom: stage.bottom, stageH: stage.height, railBottom: rail.bottom, railLeft: rail.left, skipBottom: skip.bottom, clipped: cardEl.scrollHeight - cardEl.clientHeight, overflowX: document.documentElement.scrollWidth - innerWidth, vw: innerWidth,
+        // how far the picture still reaches down the stage, and the foot of the people in it
+        filmBottom: r(document.querySelector('.world-film')).bottom, filmTop: r(document.querySelector('.world-film')).top, filmH: r(document.querySelector('.world-film')).height,
+        people: (cardEl.closest('.world-section').getAttribute('data-people-m') || '').split(' ').map(Number) };
     });
   for (const id of ['overture', 'table', 'check', 'tea', 'celebrate', 'onward']) {
     await flyTo(page, linger(st, id));
     st = await settle(page);
     const g = await geometry();
     const seg = sectionSeg(st, id);
-    const ok = g.cardBottom <= g.stageBottom - 8 && g.cardTop >= g.stageTop + 8 && g.cardLeft >= 8 && g.cardRight <= g.vw - 8 && g.clipped <= 1 && g.overflowX <= 0 && g.cardTop >= g.skipBottom && seg.video && seg.video.width < seg.video.height;
-    check(`phone "${id}": words at the bottom, inside the stage, nothing cut off`, ok, `card ${Math.round(g.cardTop)}..${Math.round(g.cardBottom)} of stage ${Math.round(g.stageTop)}..${Math.round(g.stageBottom)} (${Math.round(((g.cardBottom - g.cardTop) / g.stageH) * 100)}% tall), rail ends ${Math.round(g.railBottom)}; ${seg.video ? label(seg, '9:16') : seg.state}`);
+    const ok = near(g.cardBottom, g.stageBottom, 1) && g.cardTop >= g.stageTop + g.stageH * 0.44 && near(g.cardLeft, 0, 1) && near(g.cardRight, g.vw, 1) && g.clipped <= 1 && g.overflowX <= 0 && g.cardTop >= g.skipBottom && seg.video && seg.video.width < seg.video.height;
+    check(`phone "${id}": a sheet at the foot of the stage, nothing cut off`, ok, `card ${Math.round(g.cardTop)}..${Math.round(g.cardBottom)} of stage ${Math.round(g.stageTop)}..${Math.round(g.stageBottom)} (${Math.round(((g.cardBottom - g.cardTop) / g.stageH) * 100)}% tall), rail ends ${Math.round(g.railBottom)}; ${seg.video ? label(seg, '9:16') : seg.state}`);
+    const foot = g.filmTop + g.people[1] * g.filmH, head = g.filmTop + g.people[0] * g.filmH;
+    check(`phone "${id}": the people stand clear of the sheet, and no bare strip shows`, foot <= g.cardTop && head >= g.skipBottom - 6 && g.filmBottom >= g.cardTop + 18, `people ${Math.round(head)}..${Math.round(foot)}, sheet from ${Math.round(g.cardTop)}, film down to ${Math.round(g.filmBottom)}`);
     await shot(page, `phone-${String(seg.index).padStart(2, '0')}-${id}`);
   }
   // a height-only resize (the URL bar) must not move anything
@@ -469,7 +501,7 @@ for (const [w, h] of [[375, 553], [320, 504], [390, 664], [640, 360], [568, 320]
     const tall = [];
     for (const s of st.segments.filter((x) => x.kind === 'section')) {
       if (s.tall) tall.push(s.id);
-      // the plateau of the words: top of the card at one end, foot at the other
+      // the plateau of the words: their top in the card at one end, their foot at the other
       const at = s.index === 0 ? [0.02, 0.38] : s.index === 9 ? [0.4, 0.92] : [0.3, 0.7];
       const seen = [];
       for (const f of s.tall ? at : [s.index === 0 ? 0 : 0.5]) {
@@ -478,17 +510,17 @@ for (const [w, h] of [[375, 553], [320, 504], [390, 664], [640, 360], [568, 320]
         seen.push(await page.evaluate((id) => {
           const r = (el) => el.getBoundingClientRect();
           const a = document.querySelector(`[data-section="${id}"]`), cardEl = a.querySelector('.world-card');
-          const c = r(cardEl), stage = r(document.querySelector('.world-stage'));
+          const c = r(cardEl), body = r(a.querySelector('.world-card__in')), stage = r(document.querySelector('.world-stage'));
           const skip = r(document.querySelector('.world-skip')), rail = r(document.querySelector('.world-rail'));
           const apart = (p, q) => !p.width || !q.width || p.right <= q.left || p.left >= q.right || p.bottom <= q.top || p.top >= q.bottom;
           return {
-            top: c.top - stage.top, bottom: stage.bottom - c.bottom, words: +getComputedStyle(a).opacity,
+            top: c.top - stage.top, bottom: Math.round(stage.bottom - c.bottom), first: Math.round(body.top - c.top), foot: Math.round(c.bottom - body.bottom), words: +getComputedStyle(a).opacity,
             scroller: /auto|scroll/.test(getComputedStyle(cardEl).overflowY), clear: apart(c, skip) && apart(c, rail) && apart(skip, rail),
           };
         }, s.id));
       }
       const a = seen[0], b = seen[seen.length - 1];
-      if (a.top < 0 || b.bottom < 0 || a.words < 0.98 || b.words < 0.98 || a.scroller || !a.clear) bad.push(`${s.id} ${JSON.stringify(seen)}`);
+      if (a.top < 0 || b.bottom < 0 || a.first < 0 || b.foot < 0 || a.words < 0.98 || b.words < 0.98 || a.scroller || !a.clear) bad.push(`${s.id} ${JSON.stringify(seen)}`);
     }
     // a swipe that starts on the opening card
     await flyTo(page, 0);
