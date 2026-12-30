@@ -11,6 +11,119 @@
     "ctaStart": "Anza Kujifunza",
     "ctaExplore": "Chunguza Mfumo"
   },
+  "world": {
+    "railLabel": "Hadithi za Tano",
+    "skip": "Ruka hadithi hii",
+    "hint": "Sogeza chini ili kufuatilia hadithi",
+    "watch": "Tazama sehemu hii",
+    "sections": [
+      {
+        "id": "overture",
+        "label": "Hadithi za Tano",
+        "eyebrow": "Hadithi za Tano",
+        "title": "",
+        "body": "Fuatana na kanisa lililoko Tano linapojifunza kutafsiri Biblia katika lugha yake lenyewe.",
+        "tags": []
+      },
+      {
+        "id": "church",
+        "label": "Kanisa linazaliwa",
+        "eyebrow": "Si muda mrefu uliopita, huko Tano",
+        "title": "Habari Njema iliota mizizi.",
+        "body": "Watu wa Tano walipokea kwa furaha Habari Njema kumhusu Yesu, na kanisa likazaliwa. Lakini Biblia chache walizokuwa nazo zilikuwa katika lugha ya biashara, na maneno yake yalikuwa magumu kuelewa. Basi viongozi wao wakaanza kumwomba Mungu.",
+        "tags": []
+      },
+      {
+        "id": "mai",
+        "label": "Je, tunaweza kutafsiri?",
+        "eyebrow": "Sehemu ya 1",
+        "title": "Je, tunaweza kutafsiri Biblia?",
+        "body": "Viongozi wawili walisafiri hadi Mai kuliomba kanisa la huko liwatafsirie Biblia. Jibu liliwashangaza: “Hatuwezi kuwafanyia kazi hiyo, lakini tunaweza kusaidia kuwaandaa ili muweze kutafsiri ninyi wenyewe.”",
+        "tags": [
+          "Tunaweza kutafsiri Biblia"
+        ],
+        "episode": 1
+      },
+      {
+        "id": "table",
+        "label": "Tafsiri ni nini?",
+        "eyebrow": "Sehemu ya 2",
+        "title": "Tafsiri ni nini?",
+        "body": "Wakati wa chakula cha pamoja, watu wa Mai walimimina maji kutoka kwenye jagi hadi kwenye kikombe. Umbo la maji lilibadilika, lakini yalibaki kuwa maji. Tafsiri hubeba maana vivyo hivyo: umbo linaweza kubadilika ili maana ibaki ileile.",
+        "tags": [
+          "Usiondoe maana",
+          "Usiongeze maana",
+          "Usibadilishe maana"
+        ],
+        "episode": 2
+      },
+      {
+        "id": "team",
+        "label": "Tunaanzaje?",
+        "eyebrow": "Sehemu ya 3",
+        "title": "Tunaanzaje kazi hii?",
+        "body": "Yesu alizungumza kuhusu kuhesabu gharama kabla ya kujenga mnara, kwa hiyo watu wa Tano walipanga kwa uangalifu. Nani atatafsiri? Tafsiri ni kwa ajili ya nani? Tuna zana gani tayari? Kufikia jioni, watu wengi wa jamii hiyo walikuwa wamejiunga na kazi.",
+        "tags": [
+          "Unda timu",
+          "Wajue watu wako",
+          "Tumia ulicho nacho"
+        ],
+        "episode": 3
+      },
+      {
+        "id": "translate",
+        "label": "Tunatafsirije?",
+        "eyebrow": "Sehemu ya 4",
+        "title": "Tunatafsirije?",
+        "body": "Walisikiliza hadithi ya Yesu na dhoruba tena na tena. Waliuliza maswali, wakachunguza mazingira ya tukio hilo na kupima kila neno. Ni baada tu ya kukielewa kifungu hicho ndipo walipokiweka katika lugha yao wenyewe.",
+        "tags": [
+          "Elewa",
+          "Tafsiri"
+        ],
+        "episode": 4
+      },
+      {
+        "id": "check",
+        "label": "Je, ni tafsiri nzuri?",
+        "eyebrow": "Sehemu ya 5",
+        "title": "Tunajuaje kuwa ni tafsiri bora?",
+        "body": "Wanatimu walikwenda wawili wawili kuwashirikisha familia, majirani na watoto rasimu hiyo, wakawaomba waisimulie tena. Waliyoyasikia yaliwasaidia kuboresha tafsiri. Mwanamume mmoja aliyesikia hadithi hiyo aliomba abatizwe.",
+        "tags": [
+          "Angalia",
+          "Ya kuaminika",
+          "Iliyo wazi",
+          "Ya asili"
+        ],
+        "episode": 5
+      },
+      {
+        "id": "tea",
+        "label": "Je, iko tayari kushirikiwa?",
+        "eyebrow": "Sehemu ya 6",
+        "title": "Tunajuaje kuwa tafsiri iko tayari kushirikiwa?",
+        "body": "Upinzani ulikuja, na pamoja nao mashaka. Watu wa Mai wakatoa mfano wa mashamba ya chai ya huko Tano: shamba hupandwa, hutunzwa, huvunwa na mavuno hushirikiwa, kisha hutunzwa tena. Vivyo hivyo, tafsiri hujaribiwa, huboreshwa na kushirikiwa, na utunzaji wake hauna mwisho.",
+        "tags": [],
+        "episode": 6
+      },
+      {
+        "id": "celebrate",
+        "label": "Tunashirikishaje?",
+        "eyebrow": "Sehemu ya 7",
+        "title": "Tunawashirikishaje wengine tafsiri ya Biblia?",
+        "body": "Injili ya Luka ilikuwa imekamilika na inatumika. Waumini kutoka Jima na Talu walikuja kusherehekea, na kuomba msaada wa kutafsiri Biblia katika lugha zao wenyewe. Watu wa Mai wakawaambia watu wa Tano, “Tunaamini ninyi mnapaswa kuwaongoza kama sisi tulivyowaongoza ninyi.”",
+        "tags": [],
+        "episode": 7
+      },
+      {
+        "id": "onward",
+        "label": "Sehemu ya utume wa Mungu",
+        "eyebrow": "Kanisa linapotafsiri",
+        "title": "Zaidi ya mradi",
+        "body": "Watu wa Tano walikuja kuelewa kwamba tafsiri ya Biblia si mradi wa kukamilisha tu, bali ni sehemu ya utume wa Mungu wa kueneza Injili, kuwafanya watu kuwa wanafunzi, na kuliimarisha kanisa.",
+        "tags": []
+      }
+    ]
+  },
   "why": {
     "heading": "Kila mchakato wa tafsiri ya Biblia yenye uaminifu hujengwa juu ya kanuni tatu za msingi.",
     "phases": [

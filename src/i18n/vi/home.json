@@ -11,6 +11,119 @@
     "ctaStart": "Bắt đầu học",
     "ctaExplore": "Khám phá mô hình"
   },
+  "world": {
+    "railLabel": "Loạt truyện Tano",
+    "skip": "Bỏ qua câu chuyện",
+    "hint": "Cuộn xuống để theo dõi câu chuyện",
+    "watch": "Xem tập này",
+    "sections": [
+      {
+        "id": "overture",
+        "label": "Loạt truyện Tano",
+        "eyebrow": "Loạt truyện Tano",
+        "title": "",
+        "body": "Hãy cùng dõi theo Hội Thánh ở Tano học cách dịch Kinh Thánh sang ngôn ngữ của chính mình.",
+        "tags": []
+      },
+      {
+        "id": "church",
+        "label": "Một Hội Thánh ra đời",
+        "eyebrow": "Cách đây không lâu, tại Tano",
+        "title": "Tin Lành đã bén rễ.",
+        "body": "Người Tano vui mừng tiếp nhận Tin Lành về Chúa Jêsus, và một Hội Thánh ra đời. Nhưng họ chỉ có vài cuốn Kinh Thánh bằng một ngôn ngữ giao thương, từ ngữ lại khó hiểu. Vì vậy, những người lãnh đạo bắt đầu cầu nguyện.",
+        "tags": []
+      },
+      {
+        "id": "mai",
+        "label": "Chúng ta dịch được không?",
+        "eyebrow": "Tập 1",
+        "title": "Chúng ta có thể dịch Kinh Thánh không?",
+        "body": "Hai người lãnh đạo đến Mai để nhờ Hội Thánh ở đó dịch Kinh Thánh giúp mình. Câu trả lời làm họ ngạc nhiên: “Chúng tôi không thể làm thay anh em, nhưng chúng tôi có thể giúp trang bị cho anh em để anh em tự dịch.”",
+        "tags": [
+          "Chúng ta có thể dịch Kinh Thánh"
+        ],
+        "episode": 1
+      },
+      {
+        "id": "table",
+        "label": "Dịch là gì?",
+        "eyebrow": "Tập 2",
+        "title": "Dịch là gì?",
+        "body": "Trong bữa ăn chung, người Mai rót nước từ bình vào ly. Hình dạng của nước thay đổi, nhưng nước vẫn là nước. Việc dịch cũng truyền đạt ý nghĩa như vậy: hình thức có thể thay đổi để ý nghĩa được giữ nguyên.",
+        "tags": [
+          "Không bớt ý nghĩa",
+          "Không thêm ý nghĩa",
+          "Không thay đổi ý nghĩa"
+        ],
+        "episode": 2
+      },
+      {
+        "id": "team",
+        "label": "Bắt đầu thế nào?",
+        "eyebrow": "Tập 3",
+        "title": "Chúng ta bắt đầu như thế nào?",
+        "body": "Chúa Jêsus từng nói về việc tính phí tổn trước khi xây tháp, nên người Tano lên kế hoạch cẩn thận. Ai sẽ dịch? Dịch cho ai? Chúng ta đã có sẵn những công cụ nào? Đến cuối ngày, nhiều người trong cộng đồng đã cùng góp sức.",
+        "tags": [
+          "Lập nhóm dịch",
+          "Hiểu rõ cộng đồng mình",
+          "Dùng những gì mình có"
+        ],
+        "episode": 3
+      },
+      {
+        "id": "translate",
+        "label": "Dịch như thế nào?",
+        "eyebrow": "Tập 4",
+        "title": "Chúng ta dịch như thế nào?",
+        "body": "Họ nghe đi nghe lại câu chuyện về Chúa Jêsus và cơn bão. Họ đặt câu hỏi, tìm hiểu bối cảnh và cân nhắc từng từ. Chỉ khi đã hiểu phân đoạn, họ mới dịch sang ngôn ngữ của mình.",
+        "tags": [
+          "Hiểu",
+          "Dịch"
+        ],
+        "episode": 4
+      },
+      {
+        "id": "check",
+        "label": "Bản dịch có tốt không?",
+        "eyebrow": "Tập 5",
+        "title": "Làm sao biết bản dịch có chất lượng?",
+        "body": "Nhóm dịch chia thành từng cặp, đi chia sẻ bản nháp với gia đình, hàng xóm và trẻ em, rồi nhờ họ kể lại. Những điều nghe được giúp nhóm cải thiện bản dịch. Một người đàn ông sau khi nghe câu chuyện đã xin chịu báp-têm.",
+        "tags": [
+          "Kiểm tra",
+          "Đáng tin cậy",
+          "Rõ ràng",
+          "Tự nhiên"
+        ],
+        "episode": 5
+      },
+      {
+        "id": "tea",
+        "label": "Sẵn sàng chia sẻ chưa?",
+        "eyebrow": "Tập 6",
+        "title": "Làm sao biết bản dịch đã sẵn sàng để chia sẻ?",
+        "body": "Sự chống đối xảy đến, kéo theo nỗi nghi ngờ. Người Mai chỉ vào những vườn trà ở Tano: vườn được trồng, chăm sóc, thu hoạch, chia sẻ, rồi lại được chăm sóc. Bản dịch cũng được thử nghiệm, cải thiện và chia sẻ như vậy, và việc chăm sóc ấy không chấm dứt.",
+        "tags": [],
+        "episode": 6
+      },
+      {
+        "id": "celebrate",
+        "label": "Chia sẻ như thế nào?",
+        "eyebrow": "Tập 7",
+        "title": "Chia sẻ việc dịch Kinh Thánh như thế nào?",
+        "body": "Phúc Âm Lu-ca đã dịch xong và đang được sử dụng. Các tín hữu từ Jima và Talu đến chung vui, và nhờ giúp dịch Kinh Thánh sang ngôn ngữ của họ. Người Mai nói với người Tano: “Chúng tôi tin rằng anh em nên hướng dẫn họ, như chúng tôi đã hướng dẫn anh em.”",
+        "tags": [],
+        "episode": 7
+      },
+      {
+        "id": "onward",
+        "label": "Một phần sứ mạng của Chúa",
+        "eyebrow": "Khi Hội Thánh dịch Kinh Thánh",
+        "title": "Không chỉ là một dự án",
+        "body": "Người Tano dần hiểu rằng dịch Kinh Thánh không phải là một dự án cần hoàn tất, mà là một phần trong sứ mạng của Đức Chúa Trời: chia sẻ Phúc Âm, môn đồ hóa và làm vững mạnh Hội Thánh.",
+        "tags": []
+      }
+    ]
+  },
   "why": {
     "heading": "Mọi tiến trình dịch Kinh Thánh trung thành đều được xây dựng trên ba nguyên tắc nền tảng.",
     "phases": [
