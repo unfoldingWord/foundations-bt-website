@@ -29,8 +29,8 @@
         "id": "church",
         "label": "Một Hội Thánh ra đời",
         "eyebrow": "Cách đây không lâu, tại Tano",
-        "title": "Tin Lành đã bén rễ.",
-        "body": "Người Tano vui mừng tiếp nhận Tin Lành về Chúa Jêsus, và một Hội Thánh ra đời. Nhưng họ chỉ có vài cuốn Kinh Thánh bằng một ngôn ngữ giao thương, từ ngữ lại khó hiểu. Vì vậy, những người lãnh đạo bắt đầu cầu nguyện.",
+        "title": "Phúc Âm đã bén rễ.",
+        "body": "Người Tano vui mừng tiếp nhận Phúc Âm về Chúa Giê-xu, và một Hội Thánh ra đời. Nhưng họ chỉ có vài cuốn Kinh Thánh bằng một ngôn ngữ dùng trong buôn bán, mà từ ngữ lại khó hiểu. Vì vậy, những người lãnh đạo bắt đầu cầu nguyện.",
         "tags": []
       },
       {
@@ -62,7 +62,7 @@
         "label": "Bắt đầu thế nào?",
         "eyebrow": "Tập 3",
         "title": "Chúng ta bắt đầu như thế nào?",
-        "body": "Chúa Jêsus từng nói về việc tính phí tổn trước khi xây tháp, nên người Tano lên kế hoạch cẩn thận. Ai sẽ dịch? Dịch cho ai? Chúng ta đã có sẵn những công cụ nào? Đến cuối ngày, nhiều người trong cộng đồng đã cùng góp sức.",
+        "body": "Chúa Giê-xu từng nói về việc tính phí tổn trước khi xây tháp, nên người Tano lên kế hoạch cẩn thận. Ai sẽ dịch? Dịch cho ai? Chúng ta đã có sẵn những công cụ nào? Đến cuối ngày, nhiều người trong cộng đồng đã cùng góp sức.",
         "tags": [
           "Lập nhóm dịch",
           "Hiểu rõ cộng đồng mình",
@@ -75,7 +75,7 @@
         "label": "Dịch như thế nào?",
         "eyebrow": "Tập 4",
         "title": "Chúng ta dịch như thế nào?",
-        "body": "Họ nghe đi nghe lại câu chuyện về Chúa Jêsus và cơn bão. Họ đặt câu hỏi, tìm hiểu bối cảnh và cân nhắc từng từ. Chỉ khi đã hiểu phân đoạn, họ mới dịch sang ngôn ngữ của mình.",
+        "body": "Họ nghe đi nghe lại câu chuyện về Chúa Giê-xu và cơn bão. Họ đặt câu hỏi, tìm hiểu bối cảnh và cân nhắc từng từ. Chỉ khi đã hiểu phân đoạn đó, họ mới dịch sang ngôn ngữ của mình.",
         "tags": [
           "Hiểu",
           "Dịch"
@@ -87,7 +87,7 @@
         "label": "Bản dịch có tốt không?",
         "eyebrow": "Tập 5",
         "title": "Làm sao biết bản dịch có chất lượng?",
-        "body": "Nhóm dịch chia thành từng cặp, đi chia sẻ bản nháp với gia đình, hàng xóm và trẻ em, rồi nhờ họ kể lại. Những điều nghe được giúp nhóm cải thiện bản dịch. Một người đàn ông sau khi nghe câu chuyện đã xin chịu báp-têm.",
+        "body": "Nhóm dịch chia thành từng cặp, đi chia sẻ bản thảo với gia đình, hàng xóm và trẻ em, rồi nhờ họ kể lại. Những điều nghe được giúp nhóm cải thiện bản dịch. Một người đàn ông sau khi nghe câu chuyện đã xin chịu báp-têm.",
         "tags": [
           "Kiểm tra",
           "Đáng tin cậy",
@@ -101,7 +101,7 @@
         "label": "Sẵn sàng chia sẻ chưa?",
         "eyebrow": "Tập 6",
         "title": "Làm sao biết bản dịch đã sẵn sàng để chia sẻ?",
-        "body": "Sự chống đối xảy đến, kéo theo nỗi nghi ngờ. Người Mai chỉ vào những vườn trà ở Tano: vườn được trồng, chăm sóc, thu hoạch, chia sẻ, rồi lại được chăm sóc. Bản dịch cũng được thử nghiệm, cải thiện và chia sẻ như vậy, và việc chăm sóc ấy không chấm dứt.",
+        "body": "Rồi có người chống đối, và sự nghi ngờ cũng nảy sinh. Người Mai chỉ vào những vườn trà ở Tano: trà được trồng, chăm sóc, thu hoạch, chia sẻ, rồi vườn lại được chăm sóc. Bản dịch cũng được kiểm tra, cải thiện và chia sẻ như vậy, và việc chăm sóc ấy không chấm dứt.",
         "tags": [],
         "episode": 6
       },
@@ -109,8 +109,8 @@
         "id": "celebrate",
         "label": "Chia sẻ như thế nào?",
         "eyebrow": "Tập 7",
-        "title": "Chia sẻ việc dịch Kinh Thánh như thế nào?",
-        "body": "Phúc Âm Lu-ca đã dịch xong và đang được sử dụng. Các tín hữu từ Jima và Talu đến chung vui, và nhờ giúp dịch Kinh Thánh sang ngôn ngữ của họ. Người Mai nói với người Tano: “Chúng tôi tin rằng anh em nên hướng dẫn họ, như chúng tôi đã hướng dẫn anh em.”",
+        "title": "Chúng ta chia sẻ việc dịch Kinh Thánh như thế nào?",
+        "body": "Phúc Âm Lu-ca đã dịch xong và đang được sử dụng. Các tín hữu từ Jima và Talu đến chung vui và xin được giúp đỡ để dịch Kinh Thánh sang ngôn ngữ của mình. Người Mai nói với người Tano: “Chúng tôi tin rằng anh em nên hướng dẫn họ, như chúng tôi đã hướng dẫn anh em.”",
         "tags": [],
         "episode": 7
       },

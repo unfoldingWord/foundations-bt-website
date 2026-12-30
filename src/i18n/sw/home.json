@@ -12,15 +12,15 @@
     "ctaExplore": "Chunguza Mfumo"
   },
   "world": {
-    "railLabel": "Hadithi za Tano",
+    "railLabel": "Hadithi za “Tano”",
     "skip": "Ruka hadithi hii",
     "hint": "Sogeza chini ili kufuatilia hadithi",
     "watch": "Tazama sehemu hii",
     "sections": [
       {
         "id": "overture",
-        "label": "Hadithi za Tano",
-        "eyebrow": "Hadithi za Tano",
+        "label": "Hadithi za “Tano”",
+        "eyebrow": "Hadithi za “Tano”",
         "title": "",
         "body": "Fuatana na kanisa lililoko Tano linapojifunza kutafsiri Biblia katika lugha yake lenyewe.",
         "tags": []
@@ -75,7 +75,7 @@
         "label": "Tunatafsirije?",
         "eyebrow": "Sehemu ya 4",
         "title": "Tunatafsirije?",
-        "body": "Walisikiliza hadithi ya Yesu na dhoruba tena na tena. Waliuliza maswali, wakachunguza mazingira ya tukio hilo na kupima kila neno. Ni baada tu ya kukielewa kifungu hicho ndipo walipokiweka katika lugha yao wenyewe.",
+        "body": "Walisikiliza hadithi ya Yesu na dhoruba tena na tena. Waliuliza maswali, wakachunguza mazingira ya tukio hilo na kupima kila neno. Ni baada tu ya kukielewa kifungu hicho ndipo walipokitafsiri katika lugha yao wenyewe.",
         "tags": [
           "Elewa",
           "Tafsiri"
@@ -87,12 +87,12 @@
         "label": "Je, ni tafsiri nzuri?",
         "eyebrow": "Sehemu ya 5",
         "title": "Tunajuaje kuwa ni tafsiri bora?",
-        "body": "Wanatimu walikwenda wawili wawili kuwashirikisha familia, majirani na watoto rasimu hiyo, wakawaomba waisimulie tena. Waliyoyasikia yaliwasaidia kuboresha tafsiri. Mwanamume mmoja aliyesikia hadithi hiyo aliomba abatizwe.",
+        "body": "Wanatimu walikwenda wawili wawili kuwashirikisha familia, majirani na watoto rasimu ya tafsiri, wakawaomba waisimulie tena. Waliyoyasikia yaliwasaidia kuboresha tafsiri. Mwanamume mmoja aliyesikia hadithi hiyo aliomba abatizwe.",
         "tags": [
-          "Angalia",
+          "Kagua",
           "Ya kuaminika",
-          "Iliyo wazi",
-          "Ya asili"
+          "Inayoeleweka wazi",
+          "Ya kawaida"
         ],
         "episode": 5
       },
@@ -101,13 +101,13 @@
         "label": "Je, iko tayari kushirikiwa?",
         "eyebrow": "Sehemu ya 6",
         "title": "Tunajuaje kuwa tafsiri iko tayari kushirikiwa?",
-        "body": "Upinzani ulikuja, na pamoja nao mashaka. Watu wa Mai wakatoa mfano wa mashamba ya chai ya huko Tano: shamba hupandwa, hutunzwa, huvunwa na mavuno hushirikiwa, kisha hutunzwa tena. Vivyo hivyo, tafsiri hujaribiwa, huboreshwa na kushirikiwa, na utunzaji wake hauna mwisho.",
+        "body": "Upinzani ulitokea, ukaleta mashaka. Watu wa Mai wakatoa mfano wa mashamba ya chai ya huko Tano: shamba hupandwa, hutunzwa, huvunwa, na mavuno yake hushirikiwa, kisha hutunzwa tena. Vivyo hivyo, tafsiri hujaribiwa, huboreshwa na kushirikiwa, na utunzaji wake hauna mwisho.",
         "tags": [],
         "episode": 6
       },
       {
         "id": "celebrate",
-        "label": "Tunashirikishaje?",
+        "label": "Tunawashirikishaje wengine?",
         "eyebrow": "Sehemu ya 7",
         "title": "Tunawashirikishaje wengine tafsiri ya Biblia?",
         "body": "Injili ya Luka ilikuwa imekamilika na inatumika. Waumini kutoka Jima na Talu walikuja kusherehekea, na kuomba msaada wa kutafsiri Biblia katika lugha zao wenyewe. Watu wa Mai wakawaambia watu wa Tano, “Tunaamini ninyi mnapaswa kuwaongoza kama sisi tulivyowaongoza ninyi.”",
@@ -119,7 +119,7 @@
         "label": "Sehemu ya utume wa Mungu",
         "eyebrow": "Kanisa linapotafsiri",
         "title": "Zaidi ya mradi",
-        "body": "Watu wa Tano walikuja kuelewa kwamba tafsiri ya Biblia si mradi wa kukamilisha tu, bali ni sehemu ya utume wa Mungu wa kueneza Injili, kuwafanya watu kuwa wanafunzi, na kuliimarisha kanisa.",
+        "body": "Watu wa Tano walikuja kuelewa kwamba tafsiri ya Biblia si mradi wa kukamilishwa, bali ni sehemu ya utume wa Mungu wa kueneza Injili, kuwafanya watu kuwa wanafunzi, na kuliimarisha kanisa.",
         "tags": []
       }
     ]
