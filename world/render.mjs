@@ -19,7 +19,7 @@ const HELP = `node world/render.mjs <command> [options]      (run from anywhere;
   sheet   --set ID                           the whole pass through one set, both aspects, in one picture
   gallery [--page NAME] [--tod night]        cast and props sheet (world/gallery/NAME.js, default cast)
   film    --draft [--from TIME --to TIME]    fast low-resolution animatic + contact sheet
-  film    --publish --aspect d|m             final clips, posters, stills and manifest.json
+  film    --publish --aspect d|m             final clips, first frames, stills, the film's last frame and manifest.json
   check   [--set ID]                         fly the camera without painting; report ghosts, missed doors, jerks
   info                                       sets, origins, clips and camera keys
   bench                                      ms per frame, read-back options
@@ -35,7 +35,7 @@ common:   --aspect d|m      d = 16:9 (default), m = 9:16
           --guides          caption safe zone, subject target zone, horizon       --label write the time in the corner
           --crop x,y,w,h    in output pixels       --zoom K   magnify the crop
           --flat            no textures (fast)
-draft:    --fps 12  --workers N  --cols 6 --cells 24   (contact sheet)
+draft:    --fps 12  --workers N  --cols 6 --cells 24   (contact sheet)   --out NAME or NAME.mp4
 publish:  --out DIR  --crf N (23 d, 25 m)  --preset slow  --clips s00,c01  --from TIME --to TIME (test range)  --workers N (default 4)
           --allow-placeholder   publish although some sets have no file yet
 `;
@@ -165,8 +165,9 @@ function encoder(file, W, H, fps, extra) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const p = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-framerate', String(fps), '-i', '-', '-an', '-vf', FULL2TV,
     '-c:v', 'libx264', ...extra, '-threads', '4', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact', '-movflags', '+faststart', file], { stdio: ['pipe', 'inherit', 'inherit'] });
-  const closed = new Promise((r) => p.on('close', r));
-  return { write: (b) => (p.stdin.write(b) ? null : new Promise((r) => p.stdin.once('drain', r))), end: async () => { p.stdin.end(); if (await closed) die('ffmpeg failed on ' + file); } };
+  const closed = new Promise((r) => p.on('close', r)); let ending = false;
+  p.stdin.on('error', () => {}); p.on('error', (e) => die('ffmpeg did not start: ' + e.message)); closed.then(() => { if (!ending) die('ffmpeg stopped while writing ' + file); });   // without this the frames would wait for ever for a reader that is gone
+  return { write: (b) => (p.stdin.write(b) ? null : new Promise((r) => p.stdin.once('drain', r))), end: async () => { ending = true; p.stdin.end(); if (await closed) die('ffmpeg failed on ' + file); } };
 }
 const timeOf = (info, w, d) => {
   if (w == null) return d; if (/^[\d.]+$/.test(w)) return Math.round(+w * info.fps);
@@ -238,6 +239,7 @@ const COMMANDS = {
 };
 
 async function draft() {
+  if (a.out && !/\.mp4$/i.test(a.out)) { if (/\.(mov|webm|mkv|avi|gif|jpe?g|png|webp)$/i.test(a.out)) die('a draft is an .mp4 (its contact sheet gets the same name with .jpg)'); a.out += '.mp4'; }   // NAME alone means NAME.mp4
   const { browser, page, info } = await openPage({ textured: !!a.textured });
   const res = num('res', 0.25), fps = num('fps', 12), step = info.fps / fps, f0 = timeOf(info, a.from, 0), f1 = timeOf(info, a.to, info.frames);
   if (step !== Math.round(step)) die(`--fps must divide ${info.fps}`);
@@ -247,7 +249,7 @@ async function draft() {
   const cells = Math.min(num('cells', 24), frames.length), cols = num('cols', aspect === 'd' ? 6 : 12), list = Array.from({ length: cells }, (_, i) => frames[Math.round((i * (frames.length - 1)) / Math.max(1, cells - 1))]), rows = [];
   for (let k = 0; k < cells; k += cols) rows.push(list.slice(k, k + cols).map((f) => { const c = info.clips.find((q) => f >= q.f0 && f < q.f0 + q.n); return { aspect, time: f / info.fps, w: aspect === 'd' ? 400 : 200, label: `${c.id || c.name} ${(f / info.fps).toFixed(1)}s`, guides: !!a.guides }; }));
   const st = await farm({ frames, workers: num('workers', 4), textured: !!a.textured, req: { ...common(), w: W, h: H }, onFrame: (b) => enc.write(b) }); await enc.end();
-  const sf = file.replace(/\.mp4$/, '.jpg'); await save(page, sf, (n) => page.evaluate(([n, r]) => window.WORLD.sheet(n, r), [n, rows])); await browser.close();
+  const sf = file.replace(/\.mp4$/i, '.jpg'); await save(page, sf, (n) => page.evaluate(([n, r]) => window.WORLD.sheet(n, r), [n, rows])); await browser.close();
   console.log(`${file}  ${W}x${H}, ${frames.length} frames at ${fps} fps, ${kb(file)}\n${sf}  contact sheet, ${cells} frames\n${st.draw.toFixed(0)} ms draw, ${st.wall.toFixed(0)} ms per frame overall, ${st.total.toFixed(0)} s`);
 }
 
@@ -263,6 +265,7 @@ async function publish() {
   if (pick) for (const c of pick) if (!info.clips.some((q) => q.name === c)) die(`no clip "${c}"`);
   const clips = info.clips.filter((c) => (!pick || pick.includes(c.name)) && c.f0 < f1 && c.f0 + c.n > f0);
   const frames = []; for (const c of clips) for (let f = Math.max(f0, c.f0); f < Math.min(f1, c.f0 + c.n); f++) frames.push(f);
+  const finale = info.clips.filter((c) => c.kind === 'section').pop();       // the film ends on it: its last frame is published too
   const P = (k, n, x) => path.join(dir, k, `${n}.${x}`), sizes = []; let cur = null, enc = null, tmp;
   // a clip is written under a temporary name and renamed when complete, so a stopped render never leaves half a file
   const close = async () => { if (!enc) return; await enc.end(); const f = P(aspect, cur.name, 'mp4'); fs.renameSync(tmp, f); sizes.push([cur.name, f, cur.part]); console.log(`  ${cur.name} ${cur.id || ''}  ${cur.part} frames  ${kb(f)}`); enc = null; };
@@ -272,12 +275,13 @@ async function publish() {
     if (cur !== c) { await close(); cur = c; c.part = 0; tmp = P(aspect, c.name + '.part', 'mp4'); enc = encoder(tmp, W, H, info.fps, ['-preset', a.preset || 'slow', '-profile:v', 'high', '-crf', String(crf), '-g', String(g), '-keyint_min', String(g), '-sc_threshold', '0', '-bf', '0']); webp(b, P(path.join('first', aspect), c.name, 'webp')); }
     c.part++; await enc.write(b);
     if (c.kind === 'section' && (f === c.still || (test && c.part === 1))) webp(b, P(path.join('still', aspect), c.name, 'webp'));
+    if (c === finale && f === Math.min(f1, c.f0 + c.n) - 1) webp(b, P(path.join('last', aspect), c.name, 'webp'));
   } });
   await close();
   if (reported.size) die('some layers failed (see above): clips were written, the manifest was not');
   // manifest: real durations; both aspects list the same files, whichever was rendered first
   const J = (k, n, x) => ({ d: `${k}d/${n}.${x}`, m: `${k}m/${n}.${x}` });
-  const entry = (c) => ({ ...(c.id ? { id: c.id } : {}), duration: +(test && c.part ? c.part / info.fps : c.dur).toFixed(4), clip: J('', c.name, 'mp4'), first: J('first/', c.name, 'webp'), ...(c.kind === 'section' ? { still: J('still/', c.name, 'webp') } : {}) });
+  const entry = (c) => ({ ...(c.id ? { id: c.id } : {}), duration: +(test && c.part ? c.part / info.fps : c.dur).toFixed(4), clip: J('', c.name, 'mp4'), first: J('first/', c.name, 'webp'), ...(c.kind === 'section' ? { still: J('still/', c.name, 'webp') } : {}), ...(c === finale ? { last: J('last/', c.name, 'webp') } : {}) });
   const list = test ? clips : info.clips, man = { version: 1, fps: info.fps, placeholder: fake.length > 0, sections: list.filter((c) => c.kind === 'section').map(entry), connectors: list.filter((c) => c.kind === 'connector').map(entry) };
   fs.writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify(man, null, 2) + '\n');
   const tot = sizes.reduce((s, q) => s + fs.statSync(q[1]).size, 0), n = sizes.reduce((s, q) => s + q[2], 0);

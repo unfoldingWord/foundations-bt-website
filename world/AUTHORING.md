@@ -51,7 +51,7 @@ For a trial or a variant, put a file of the same name in `world/out/NAME/` (impo
 | `when: (env) => bool` | Draw only when true. Switching it while the layer is in view makes it pop. |
 
 **Depth budget.** Use z 200 to about 5000. Beyond that is the shared backdrop (sky, clouds, sun, moon, stars, mountains, far
-hills): do not draw your own. The timeline's `look` changes it per scene: `{ mountains, hills }` (height factors), `mint` (0 to 1: blue-green far hills, for
+hills): do not draw your own. By day the mountains are one long joined range; towards night they ease into separate rounded ones. The timeline's `look` changes it per scene: `{ mountains, hills }` (height factors), `mint` (0 to 1: blue-green far hills, for
 a bay view; without it the hills are yellow-green by day), `sun`, `moon`. A good set has 6 to 11 layers, for example 4500, 3300, 2100, 1300, 1000 (people), 880, 700, 500.
 A layer costs time for every shape on screen, so keep small repeated things simple.
 
@@ -59,12 +59,15 @@ A layer costs time for every shape on screen, so keep small repeated things simp
 flat past the first and last ridge point and down past the frame. Give ridges points from about x -1500 to 3400. Water and
 any ground you draw by hand must reach about x ±6000. Every group of near bushes needs a ground layer to stand on, because the camera
 often sees it from above.
+A set normally fades in between 12500 and 9500 units. A place without a section (home) lies in open view behind the stop before it, so it
+never fades: it is painted solid and rises from behind the hills in front of it between 12500 and 7300 units (`RISE` in `kit/world.js`).
+Painting starts at 11000 units (`RISE_DRAW`): there the far hill of the stop before it must still hide it completely.
 
 **Exit lane.** The camera leaves through the set. Keep a clear way out: at the `out` shot and beyond, the camera should be
 at least 100 units above the ridges it crosses (y at least 100 less than theirs), or on a path between tall things. Large near objects
 should slide off an edge of the frame. No half-faded layer may cover the people for more than about 3 frames; `check` finds
 these. It also reports a backdrop mountain range that ends inside the picture (seen through doors and windows too) and *empty ground*: one ground layer that shows
-nothing but itself over more than 30 % of the picture. The cure for that is `K.foreground`, a path, people, or a lower camera on arrival. A layer that goes out of frame below the camera can use a smaller `near` (16 to 20) so that it does not fade early.
+nothing but itself over more than 30 % of the picture. The cure for that is `K.foreground`, a path, people, or a lower camera on arrival. A road, path or patches drawn in the ground's own `inner` do not count: the check still calls that ground bare. If the picture shows them, the warning can be left; a `K.ribbon` or `K.road` drawn after `K.ground` does count. A layer that goes out of frame below the camera can use a smaller `near` (16 to 20) so that it does not fade early.
 
 **Travel art** on the way into your set goes in your file, on layers with z below 0 and `dist`:
 `S.layer(-1800, 'road', draw, { dist: 1000 })` stands 1800 units before the set and is 1:1 at 1000 units.
@@ -107,6 +110,7 @@ A room is its own set. The timeline says `{ id: 'table', through: 'mai.door' }`.
 **House with a door.** Draw the front on a layer with `{ wall: true }`, without a door of its own, then
 `S.portal('door', { z, path: () => K.archPath(1210, 793, 70, 140), at: [1210, 728] })`. `z` is the wall's z, `path` the opening in home px and
 `at` the point the camera flies through. The room is painted into the opening for you, a little darker (`dim`, default 0.42).
+From far away the opening comes into sight together with the house around it.
 Make the opening at least about 60 home px wide at z 1000. Put ground in front of the door on a nearer layer. Your `out` shot
 must stop before the wall, near door height.
 
@@ -130,6 +134,7 @@ afternoon golden dusk night deepNight` (0 to 6). Check with `--tod`.
     In the pool, leaves and grass turn amber; walls and people keep their own colour. People within 1.7 * r get a warm edge on the side of the fire by themselves
     (not with `flat` or their own `glow`; the option `edge` of the light, 0 to 1, sets its strength, 0 = off).
   - Without it, a light is a cheap warm glow over what is behind it. Use this for lanterns and windows.
+  - The pool and the glow fade to nothing by themselves. Do not draw discs or rings of light over them: their edges show.
 
 ## 8. Movement
 
@@ -156,7 +161,8 @@ People move through `t`, `headTurn`, `K.blend` and `K.act` (section 10): `K.cast
 
 `P.fill(ctx, path, color, opts)` fills a `Path2D` with textured paint. opts: `inner(ctx)` (paint clipped to the shape), `grad: {c, x0, y0, x1, y1}`,
 `alpha`, `mottle` (.35), `mottlePx`, `streak` (0), `streakPx`, `rot` (streak angle), `grain` (1), `flat`, `rule`, `emissive`.
-`P.blob(ctx, x, y, rx, ry, color, alpha, rot)` is a soft patch and `P.wash(ctx, x0, y0, x1, y1, color, a0, a1)` a gradient over the current clip; use both
+`P.blob(ctx, x, y, rx, ry, color, alpha, rot)` is a soft patch,
+`P.glow(ctx, x, y, rx, ry, color, alpha, pow)` a round light without any edge (pow 2 wide, 3 closer to the middle; use it inside `K.emissive` for everything that shines in the dark, because the rim of a blob, and of course of a flat disc, shows there) and `P.wash(ctx, x0, y0, x1, y1, color, a0, a1)` a gradient over the current clip; use both
 inside `inner`. `P.line(ctx, pts, color, width, alpha, closed)`. `P.px(ctx)` is device px per unit.
 
 Shapes (return `Path2D`): `K.spline(pts, closed, tension)`, `K.splineTo(path, pts, tension)`, `K.roundPoly(pts, r)`, `K.blob(cx, cy, rx, ry, n, irregularity, seed, rot)`,
@@ -208,8 +214,8 @@ Sheets that show every builder: `node world/render.mjs gallery --page env_land` 
 | `K.canopy(ctx, P, x0, x1, y, drop, o)` | leaves that frame the top of a shot, on a near layer: one solid mass that goes up without end. y = above the frame, drop = reach down. t color branch fall (u) => share |
 | `K.leaves(ctx, P, cx, cy, w, h, o)` | one mass of leaves. shape color light dark flip tilt flecks |
 | `K.bush(ctx, P, x, y, w, h, o)` | color light dark n |
-| `K.fgBush(ctx, P, x, y, w, h, o)` | dark foreground bush. kind ('blades', 'lobes') color light dark flowers flower blades bladesBack dots skirt t |
-| `K.foreground(ctx, P, ridge, o)` | a ready-made near layer, ground included, endless in x: rows of bushes, grass, flowers and rocks that go on down to the edge of the picture. Use it wherever the lower part of a frame would be a plain slope. size (height of the nearest bushes, 170; about .12 of the frame on screen looks right) depth (2.2 size) rows (3) density (1) color color2 (ground) bush flowers (.6) rocks (.35) path [x at the ridge, width there, drift] clear [[x0, x1], ...] (only low plants there, so people behind stay visible) seed t. See `gallery/env_ground.js` |
+| `K.fgBush(ctx, P, x, y, w, h, o)` | dark foreground bush. Its foot is uneven and the ground shows between its leaves there, about .1 h below y in the middle and level with y at the ends, so it needs no grass in front of it; skirt .15 or more gives the old plain foot, for a bush whose foot is out of the picture. kind ('blades', 'lobes') color light dark flowers flower blades bladesBack dots skirt t |
+| `K.foreground(ctx, P, ridge, o)` | a ready-made near layer, ground included, endless in x: rows of bushes, grass, flowers and rocks that go on down to the edge of the picture. Use it wherever the lower part of a frame would be a plain slope. size (height of the nearest bushes, 170; about .12 of the frame on screen looks right) depth (2.2 size) rows (3) density (1) color color2 (ground) bush flowers (.6) rocks (.35) path [x at the ridge, width there, drift] pathColor (colour of that path; default: the pale path colour with a little of the ground in it. Pass it when the path must match a `K.road` in the next layer) clear [[x0, x1], ...] (only low plants there, so people behind stay visible) seed t. See `gallery/env_ground.js` |
 | `K.grass(ctx, P, x, y, w, h, o)` | a clump of soft blades. n colors t lean width alpha |
 | `K.reeds(ctx, P, x, y, h, o)` | n spread lean colors flower flowerP |
 | `K.tuft(ctx, x, y, h, color, o)`, `K.star(ctx, x, y, r, o)` | n alpha; color n alpha |
@@ -391,7 +397,8 @@ A quiet face differs from person to person by `seed`; `mood: { brow tilt asym cu
 *Light.* `shadow`: colour of the shadow on the ground (default green), or false. On a floor pass a brown. `keep`: how much colour stays at night (.72; 0 makes a dark figure). Skin keeps more than the clothes and very dark skin is lifted, so faces stay readable without a light.
 `glow: { side: 1 or -1, color, power }`: warm light on one side for people by a fire or lamp; side 1 = from the right of the picture. Or `glow: { at: [X, Y], reach }` with the fire's place in layer px: side and strength follow from the distance (0 at `reach`).
 It warms the colours of the clothes and does not repaint them, and it is strongest on the face. It adds to `S.light`, which lights the whole layer around a point.
-`flat: '#9E5670'` draws the same figure as a silhouette in one colour.
+`flat: '#9E5670'` draws the same figure as a silhouette in one colour. Silhouettes are opaque; a crowd looks like ghosts at night when its colour is paler than the trees behind it, so make it darker than they are.
+A flat figure gets no edge of light by itself. For one, draw it twice: first in a warm lighter colour, then in the dark colour about 1.3 % of h farther from the fire.
 
 *Many people.*
 
@@ -416,7 +423,7 @@ node world/render.mjs check --set church
 node world/render.mjs film --draft --from c01:0 --to c02:1
 ```
 
-Look at the pictures before you report. With several people working at once, pass `--out` with your own file name and `--workers 1` for drafts (four browsers fill this machine).
+Look at the pictures before you report. With several people working at once, pass `--out` with your own file name and `--workers 1` for drafts (four browsers fill this machine). A draft is an .mp4: `--out NAME` means NAME.mp4, any other ending is an error.
 
 `check` does not notice something solid that fills the picture, such as a tree crown the camera flies through: look at `leaving` in the sheet, and at a draft of your section
 with `--cells 48`. In `--only` pictures the empty part is transparent (black in a .jpg).

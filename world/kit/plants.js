@@ -49,9 +49,9 @@ K.teardrop = function (ctx, P, x, y, h, o = {}) {
     if (pxh > 45) { const A = K.smooth(45, 100, pxh); K.sponge(c, P, tx * 0.6 - f * W * 0.12, -tH - ch * 0.6, W * 0.3, ch * 0.13, light, 0.42 * A, { seed: sd, rot: -1.25 * f, kind: 'dry' }); K.sponge(c, P, f * W * 0.18, -tH - ch * 0.34, W * 0.34, ch * 0.18, dark, 0.4 * A, { seed: sd + 1, rot: -0.9 * f }); K.sponge(c, P, -f * W * 0.22, -tH - ch * 0.26, W * 0.24, ch * 0.1, light, 0.3 * A, { seed: sd + 2, rot: 1.1 * f, kind: 'dry' }); }
     c.fillStyle = K.rgba(stem, 0.88); c.fill(bough);
     if (pxh < 60 || o.marks === false) return;
-    const mk = o.marks === true ? 0 : [3, 1, 0, 1, 3, 2, 3][sd % 7], lc = K.rgba(K.mix(light, '#E2F2B0', 0.3), 0.5); if (mk === 3) return;   // some trees have a brush flick, some a few dabs, some nothing
+    const mk = o.marks === true ? 0 : [3, 1, 0, 1, 3, 2, 3][sd % 7], lc = K.rgba(K.mix(light, '#E2F2B0', 0.3), 0.5); if (mk === 3) return;   // some trees have two short leaf strokes (plain arcs: a curl reads as a digit), some a few dabs, some nothing
     c.save(); c.globalAlpha *= K.smooth(60, 120, pxh); c.strokeStyle = lc; c.fillStyle = lc; c.lineWidth = h * 0.0065; c.lineCap = c.lineJoin = 'round';
-    if (mk === 0) { const X = r.range(-0.12, 0.16) * W, Y = -tH - ch * r.range(0.4, 0.62), s = ch * r.range(0.03, 0.045); c.save(); c.translate(X, Y); c.rotate(r.range(-0.4, 0.3)); c.stroke(K.spline([[-s, -s * 0.6], [0, -s * 1.5], [s * 0.7, -s * 0.9], [s * 0.1, 0], [s, -s * 0.2], [s * 1.2, s * 0.7], [s * 0.5, s * 1.3]], false, 0.9)); c.restore(); }
+    if (mk === 0) { const X = r.range(-0.12, 0.16) * W, Y = -tH - ch * r.range(0.4, 0.62), s = ch * r.range(0.03, 0.045); c.save(); c.translate(X, Y); c.rotate(r.range(-0.4, 0.3)); for (const [d, q] of [[0, 1], [0.95, 0.62]]) c.fill(K.taper([[-s * q, s * (d - 0.1)], [-s * 0.1 * q, s * (d - 0.75 * q)], [s * 1.2 * q, s * (d - 0.65 * q)]], h * 0.0075, 0.8)); c.restore(); }
     else for (let i = 0; i < 4; i++) { c.save(); c.translate(r.range(-0.3, 0.3) * W, -tH - ch * r.range(0.2, 0.7)); c.rotate(r.range(-0.3, 0.5) * f); c.beginPath(); c.ellipse(0, 0, h * 0.004, h * r.range(0.01, 0.02), 0, 0, 6.3); c.fill(); c.restore(); }
     c.restore();
   } });
@@ -244,9 +244,21 @@ K.fgBush = function (ctx, P, x, y, w, h, o = {}) {
     const ex = root[0] + (e[0] - root[0]) * reach + K.sway(t, 3.8, h * 0.008, u), ey = root[1] + (e[1] - root[1]) * reach, L = Math.hypot(ex - root[0], ey - root[1]), an = Math.atan2(ex - root[0], root[1] - ey), wv = Math.max(h * 0.0085, 0.35);
     blade(i % 4 === 0 && back ? ov : i % 5 === 1 ? lt : dk, root[0], root[1], L, an - 0.08 * Math.sign(an), 0.12 * Math.sign(an), wv);
   }
+  // the foot: with the usual skirt it is uneven, highest at both ends, and the ground shows between its leaves in grass-shaped gaps, so the bush sinks into whatever it stands on
+  const sunk = skirt < 0.15, gd = K.smooth(18, 70, px), fs = (o.seed || 12) * 0.77, foot = (u) => y + h * (skirt * (1 - 1.5 * Math.pow(Math.abs(2 * u - 1), 2.6)) + 0.075 * Math.sin(u * 7.3 + fs) * Math.sin(u * 17 + fs * 1.7) + 0.05 * (K.noise1(u * 9, fs) - 0.5));
+  if (sunk) P.blob(ctx, x + w * 0.02, y + h * 0.07, w * 0.57, h * 0.17, '#17503A', 0.42 * gd);
   ctx.fillStyle = K.mix(dark, col, 0.35); ctx.fill(ov);
-  const path = new Path2D(); path.moveTo(x - w * 0.52, y + h * 0.04); K.splineTo(path, [[x - w * 0.515, y - h * 0.05], ...up, [x + w * 0.515, y - h * 0.05]], 0.95);
-  path.quadraticCurveTo(x + w * 0.53, y + h * skirt, x + w * 0.3, y + h * skirt); path.lineTo(x - w * 0.3, y + h * skirt); path.quadraticCurveTo(x - w * 0.53, y + h * skirt, x - w * 0.52, y + h * 0.04); path.closePath();
+  const path = new Path2D(); path.moveTo(x - w * 0.52, sunk ? foot(0) : y + h * 0.04); K.splineTo(path, [[x - w * 0.515, y - h * 0.05], ...up, [x + w * 0.515, y - h * 0.05]], 0.95);
+  if (sunk) {
+    const rn = K.rng((o.seed || 12) + 907), n = Math.round(K.clamp((w / h) * 7, 7, 34)); path.lineTo(x + w * 0.52, foot(1));
+    for (let i = n - 1; i >= 0; i--) {                     // right to left; each gap is one or two blades of the ground
+      const u = (i + rn.range(0.25, 0.75)) / n, X = x + (u - 0.5) * w * 1.03, Y = foot(u), H = h * gd * rn.range(0.05, 0.15) * (1 - 0.3 * Math.abs(2 * u - 1)), W = h * rn.range(0.018, 0.034), lean = H * rn.range(-0.5, 0.5), two = rn() < 0.45, Z = (d) => foot(u + d / w);
+      path.quadraticCurveTo(X + W * 3, Z(W * 3) + h * 0.018, X + W, Y); path.quadraticCurveTo(X + W * 0.6 + lean * 0.25, Y - H * 0.55, X + lean, Y - H); path.quadraticCurveTo(X - W * 0.4 + lean * 0.2, Y - H * 0.5, X - W * 0.7, Y - H * (two ? 0.12 : 0));
+      if (two) { path.quadraticCurveTo(X - W * 1.1 - lean * 0.2, Y - H * 0.4, X - W * 1.5 - lean * 0.7, Y - H * 0.72); path.quadraticCurveTo(X - W * 1.9 - lean * 0.2, Y - H * 0.35, X - W * 2.4, Y); }
+    }
+    path.lineTo(x - w * 0.52, foot(0));
+  } else { path.quadraticCurveTo(x + w * 0.53, y + h * skirt, x + w * 0.3, y + h * skirt); path.lineTo(x - w * 0.3, y + h * skirt); path.quadraticCurveTo(x - w * 0.53, y + h * skirt, x - w * 0.52, y + h * 0.04); }
+  path.closePath();
   P.fill(ctx, path, col, { mottle: 0.5, mottlePx: 3, grain: 1.2, streak: 0.12, rot: 1.2, inner: (c) => {
     P.blob(c, cx - w * 0.1, y - h * 0.78, w * 0.44, h * 0.42, lite, 0.62); P.wash(c, 0, y - h * 0.5, 0, y + h * 0.3, dark, 0, 0.85);
     if (px > 60) for (let i = 0; i < 3; i++) K.sponge(c, P, x + r.range(-0.3, 0.3) * w, y - h * r.range(0.4, 0.8), w * 0.16, h * 0.16, lite, 0.35, { seed: i + (o.seed || 1) });
@@ -255,7 +267,11 @@ K.fgBush = function (ctx, P, x, y, w, h, o = {}) {
     const rd = K.rng((o.seed || 12) + 501); c.fillStyle = K.rgba('#EBD98A', 0.8);
     for (let i = 0; i < (o.dots == null ? (lob ? 14 : 5) : o.dots); i++) { c.beginPath(); c.arc(x + rd.range(-0.42, 0.42) * w, y - rd.range(0.1, 0.72) * h, Math.min(w * 0.006, h * 0.016) * rd.range(0.6, 1.3), 0, 6.3); c.fill(); }
   } });
-  if (skirt < 0.15 && px > 30) K.grass(ctx, P, x, y + h * (skirt + 0.05), w * 1.02, h * 0.3, { n: Math.round(K.clamp(w / 7, 10, 60)), seed: (o.seed || 1) + 3, t, colors: [col, K.mix(col, '#4FAA49', 0.28), dark] });
+  if (sunk && px > 30) {                                   // short blades of its own along the foot, standing on it and leaning out at both ends
+    const rn = K.rng((o.seed || 1) + 3), cs = [col, K.mix(col, '#4FAA49', 0.28), dark], g = cs.map(() => new Path2D()), n = Math.round(K.clamp(w / 7, 10, 60));
+    for (let i = 0; i < n; i++) { const u = (i + rn()) / n, e = 2 * u - 1; blade(g[i % 3], x + (u - 0.5) * w * 1.03, foot(u) + h * 0.03, h * rn.range(0.1, 0.27) * (1 - 0.25 * Math.abs(e)), e * 0.5 + rn.range(-0.3, 0.3) + K.sway(t, 3.6, 0.022, u), rn.range(-0.4, 0.4), h * rn.range(0.006, 0.011)); }
+    g.forEach((p, i) => P.fill(ctx, p, cs[i], { mottle: 0.4, mottlePx: 2, grain: 1, inner: (c) => P.wash(c, 0, y - h * 0.2, 0, y + h * 0.1, '#0F4635', 0, 0.6) }));
+  }
   const rf = K.rng((o.seed || 12) + 502), nf = o.flowers == null ? (lob ? 0 : 6) : o.flowers;
   for (let i = 0; i < nf; i++) {
     const a = Math.PI * (0.1 + 0.8 * ((i + rf.range(0.1, 0.9)) / nf)), rr = rf.range(0.4, 0.95), e = rim(a), fx = x + (e[0] - x) * rr, fy = y + (e[1] - y) * rr, S = Math.min(w * 0.09, h * 0.19), big = i % 5 !== 4;

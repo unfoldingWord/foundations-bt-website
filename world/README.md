@@ -27,7 +27,7 @@ Run from anywhere with `node world/render.mjs <command>`. Pictures go to `world/
 | `still --set church --cam 0,0,0` | Any camera, in the set's own coordinates (`x,y,z` or `x,y,z,f`). `0,0,0` is the home camera. |
 | `sheet --set church` | The whole pass through one place, both formats, in one picture. |
 | `gallery --page cast` | Draws `gallery/cast.js`. People are also on the pages `poses`, `faces`, `groups` and `night`. Add `--tod night` to see it at night. |
-| `film --draft` | Fast animatic (480 px, 12 fps, no texture) and a contact sheet. `--from`, `--to`, `--fps`, `--res`, `--textured`, `--cells`, `--cols`. |
+| `film --draft` | Fast animatic (480 px, 12 fps, no texture) and a contact sheet. `--from`, `--to`, `--fps`, `--res`, `--textured`, `--cells`, `--cols`. `--out NAME` or `NAME.mp4`; other endings stop with a message. |
 | `check` | Flies both cameras and lists ghosts, walls in the way, missed doors, backward flight and jumps. |
 | `info` | Origins, clips, frame ranges and camera keys. |
 | `bench`, `grain` | Milliseconds per frame; measured strength of the paper grain. |
@@ -45,8 +45,9 @@ node world/render.mjs film --publish --aspect d --out public/assets/world
 node world/render.mjs film --publish --aspect m --out public/assets/world
 ```
 
-Each run writes `d/` or `m/` (one mp4 per clip), `first/` (each clip's exact first frame), `still/` (hero pictures) and
-`manifest.json`. Run both formats: the manifest names files for both, whichever was rendered.
+Each run writes `d/` or `m/` (one mp4 per clip), `first/` (each clip's exact first frame), `still/` (hero pictures), `last/` (the
+very last frame of the film, one picture) and `manifest.json`. In the manifest only the last section has the field
+`"last": { "d": "last/d/s09.webp", "m": "last/m/s09.webp" }`: the picture to show at the end of the film while its clip loads. Run both formats: the manifest names files for both, whichever was rendered.
 
 - 16:9 is 1920x1080, `-g 8`, CRF 23. 9:16 is 720x1280, `-g 4`, CRF 25. Change the quality with `--crf N`.
 - `--workers N` (default 4) browsers draw at once. The number does not change the result.

@@ -69,6 +69,8 @@ export class Film {
       S.origin = [o[0] + at[0], o[1] + at[1], o[2] + at[2]];
       if (e.through) { const p = this.portal(e.through); p.from = space; p.to = ++space; this.portals.push(p); }
       S.space = space;
+      // a place without a section rises from behind the hills instead of fading in (world.js); the room behind its door goes with it
+      S.rises = e.through ? this.portal(e.through).set.rises : i && !def.sections.some((s) => s.id === e.id) ? S : null;
       this.sets.push(S);
     });
     // ---- clips ----

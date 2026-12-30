@@ -8,6 +8,10 @@ import { G, setTime, attachGrade } from './grade.js';
 export const VIEW = { d: { W: 1920, H: 1080 }, m: { W: 1080, H: 1920 } };   // design frames
 export const NEAR = 45, FADE = 2.6;                 // layers fade out between NEAR*FADE and NEAR
 export const DRAW_FULL = 9500, DRAW_END = 12500;    // a set fades in while its origin is this far ahead of the camera
+// A place the camera only passes (no section of its own) lies in open view behind the whole stop before it, where a cross-fade reads as a
+// see-through ghost. It is drawn solid instead and comes up from behind the hills in front of it: sunk by RISE units at RISE_FAR, in place at RISE_END.
+// Until RISE_DRAW it is wholly hidden and not painted.
+export const RISE = 1500, RISE_FAR = 12500, RISE_DRAW = 11000, RISE_END = 7300;
 const HAZE0 = 2400, HAZE1 = 7500;
 
 export class WorldSet {
@@ -88,14 +92,17 @@ export class World {
   // transform of a plane of a set for the current camera
   xf(F, set, z, dist) {
     const d = set.origin[2] + z - F.cam.z, s = (F.cam.f * F.res) / d, zf = dist / 1000, k = s * zf;
-    return { d, s, k, e: F.cx - (960 * zf + F.cam.x - set.origin[0]) * s, f: F.cy - (540 * zf + F.cam.y - set.origin[1]) * s };
+    return { d, s, k, e: F.cx - (960 * zf + F.cam.x - set.origin[0]) * s, f: F.cy - (540 * zf + F.cam.y - this.originY(F, set)) * s };
   }
+  // height of a set's origin; a place with `rises` (set by Film; the room behind its door shares it) stands lower while it is far away
+  originY(F, set) { const S = set.rises; return set.origin[1] + (S ? RISE * K.smooth(RISE_END, RISE_FAR, S.origin[2] - F.cam.z) : 0); }
   hazeAt(F, set, d) {
     if (!set.haze) return 0;
     const h = 1 - Math.exp(-Math.max(0, d - HAZE0) / HAZE1);
+    if (set.rises) return h * F.T.hazeK * set.haze;   // solid from the start: only the haze of the air, not the paleness that belongs to a fade
     return K.lerp(h, 1.2, K.smooth(7500, DRAW_END, d)) * F.T.hazeK * set.haze;
   }
-  setAlpha(F, set) { return 1 - K.smooth(DRAW_FULL, DRAW_END, set.origin[2] - F.cam.z); }
+  setAlpha(F, set) { if (set.rises === set) return set.origin[2] - F.cam.z < RISE_DRAW ? 1 : 0; return 1 - K.smooth(DRAW_FULL, DRAW_END, set.origin[2] - F.cam.z); }
 
   /**
    * render(canvas, req)  req: { t, aspect, res, cam?, tod?, only?: [layer names], show?: [set ids], guides?, label? }
@@ -123,7 +130,8 @@ export class World {
   space(ctx, F, idx, rect, depth) {
     const { film, P } = this;
     const portal = film.portals.find((p) => p.from === idx && F.cam.z < p.set.origin[2] + p.z);
-    const inner = portal && depth < 3 && !(F.only && !film.sets.some((s) => s.space === portal.to && s.layers.some((l) => F.only.includes(l.name)))) && film.sets.some((s) => s.space === portal.to && (!F.show || F.show.includes(s.id)));
+    const seen = portal ? this.setAlpha(F, portal.set) : 0;       // the opening comes into sight together with the house round it
+    const inner = portal && seen >= 0.004 && depth < 3 && !(F.only && !film.sets.some((s) => s.space === portal.to && s.layers.some((l) => F.only.includes(l.name)))) && film.sets.some((s) => s.space === portal.to && (!F.show || F.show.includes(s.id)));
     let pm = null, path = null, pr = null;
     if (inner) {
       pm = this.xf(F, portal.set, portal.z, portal.dist); path = portal.path();
@@ -174,10 +182,11 @@ export class World {
     for (const it of items) clipped(it.rect, () => {
       if (it.portal) {
         ctx.save(); ctx.setTransform(pm.k, 0, 0, pm.k, pm.e, pm.f); ctx.clip(path); ctx.setTransform(1, 0, 0, 1, 0, 0);
-        const old = P.cull; P.cull = pr; this.space(ctx, F, portal.to, pr, depth + 1); P.cull = old;
+        const old = P.cull, fade = seen < 0.996, o = fade ? this.off(5 + depth, F.W, F.H) : ctx; P.cull = pr; this.space(o, F, portal.to, pr, depth + 1); P.cull = old;
         // a room looks a little darker from outside; the shade lifts as the camera comes to the door
         const dim = (portal.dim == null ? 0.42 : portal.dim) * (0.35 + 0.65 * K.smooth(120, 900, pm.d)) * K.smooth(20, 160, pm.d);
-        if (dim > 0.004) { ctx.globalAlpha = dim; ctx.globalCompositeOperation = 'multiply'; K.emissive(() => { ctx.fillStyle = '#7B4A3C'; }); ctx.fillRect(0, 0, F.W, F.H); }
+        if (dim > 0.004) { o.save(); o.globalAlpha = dim; o.globalCompositeOperation = 'multiply'; K.emissive(() => { o.fillStyle = '#7B4A3C'; }); o.fillRect(0, 0, F.W, F.H); o.restore(); }
+        if (fade) { ctx.globalAlpha = seen; ctx.drawImage(o.canvas, 0, 0); }
         ctx.restore();
       } else if (it.group) {
         const o = this.off(0, F.W, F.H);
@@ -220,7 +229,7 @@ export class World {
       paint(o); G.lit = null;
       o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'destination-in';
       const gr = o.createRadialGradient(q.x, q.y, 0, q.x, q.y, q.r);
-      K.emissive(() => { for (const [u, a] of [[0, 1], [0.2, 0.9], [0.42, 0.56], [0.68, 0.18], [1, 0]]) gr.addColorStop(u, `rgba(0,0,0,${a * q.a})`); });
+      K.emissive(() => P.falloff(gr, '#000000', q.a, 3));
       o.fillStyle = gr; o.fillRect(rc[0], rc[1], rc[2] - rc[0], rc[3] - rc[1]); o.restore();
       P.cull = old;
       dst.save(); dst.setTransform(1, 0, 0, 1, 0, 0); dst.drawImage(o.canvas, 0, 0); dst.restore();
@@ -277,7 +286,7 @@ export class World {
       const st = this.lightState(F, Q, m); if (!st) continue;
       const r = Math.sqrt(Q.r * Q.r - dz * dz) * m.s; if (r < 5 * F.res) continue;
       const c = K.rgb(Q.color), g = Math.max(...c);
-      out.push({ x: F.cx + (st.wx + set.origin[0] - F.cam.x) * m.s, y: F.cy + (st.wy + set.origin[1] - F.cam.y) * m.s, r,
+      out.push({ x: F.cx + (st.wx + set.origin[0] - F.cam.x) * m.s, y: F.cy + (st.wy + this.originY(F, set) - F.cam.y) * m.s, r,
         a: Math.min(1, st.a * (dz < -25 ? 0.3 : 1)),        // things in front of the fire show their dark side
         gain: c.map((v) => 0.62 + 0.5 * (v / g)) });
     }
@@ -291,21 +300,21 @@ export class World {
       const dz = L.z - Q.z, R = Q.r * 1.7; if (Math.abs(dz) >= R) continue;
       const st = this.lightState(F, Q, m); if (!st) continue;
       const a = st.a * (Q.edge == null ? 1 : Q.edge) * (1 - 0.5 * Math.abs(dz) / R);
-      if (!best || a > best.a) best = { x: F.cx + (st.wx + set.origin[0] - F.cam.x) * m.s, y: F.cy + (st.wy + set.origin[1] - F.cam.y) * m.s, r: R * m.s, a, color: Q.color, front: dz < -25 };
+      if (!best || a > best.a) best = { x: F.cx + (st.wx + set.origin[0] - F.cam.x) * m.s, y: F.cy + (st.wy + this.originY(F, set) - F.cam.y) * m.s, r: R * m.s, a, color: Q.color, front: dz < -25 };
     }
     return best;
   }
   glow(ctx, F, it) {
     const { P } = this, Q = it.Q, m = this.xf(F, Q.set, Q.z, Q.dist), st = this.lightState(F, Q, m);
     if (!st || !Q.glow) return;
-    const x = F.cx + (st.wx + Q.set.origin[0] - F.cam.x) * m.s, y = F.cy + (st.wy + Q.set.origin[1] - F.cam.y) * m.s, r = Q.r * m.s * (Q.relight ? 0.9 : 1);
+    const x = F.cx + (st.wx + Q.set.origin[0] - F.cam.x) * m.s, y = F.cy + (st.wy + this.originY(F, Q.set) - F.cam.y) * m.s, r = Q.r * m.s * (Q.relight ? 0.9 : 1);
     const far = 1 - 0.6 * Math.min(1, this.hazeAt(F, Q.set, m.d)), a = Math.min(1, st.a * it.a * Q.glow * far);
     K.emissive(() => {
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
       // a warm pool on whatever is already painted there, then a halo in the air
-      if (!Q.relight) { ctx.globalCompositeOperation = 'overlay'; P.blob(ctx, x, y, r, r * 0.8, Q.color, 0.6 * a); }
-      ctx.globalCompositeOperation = 'screen'; P.blob(ctx, x, y, r, r * 0.86, Q.color, (Q.relight ? 0.2 : 0.3) * a);
-      P.blob(ctx, x, y, r * 0.4, r * 0.36, Q.color, (Q.relight ? 0.22 : 0.4) * a);
+      if (!Q.relight) { ctx.globalCompositeOperation = 'overlay'; P.glow(ctx, x, y, r, r * 0.8, Q.color, 0.6 * a); }
+      ctx.globalCompositeOperation = 'screen'; P.glow(ctx, x, y, r, r * 0.86, Q.color, (Q.relight ? 0.2 : 0.3) * a);
+      P.glow(ctx, x, y, r * 0.4, r * 0.36, Q.color, (Q.relight ? 0.22 : 0.4) * a);
       ctx.restore();
     });
   }

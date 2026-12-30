@@ -202,6 +202,20 @@ class Painter {
     ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
+  // soft round light: like blob, but it eases out to nothing with no kink on the way and no edge at the rim. For anything that glows
+  // in the air or on a dark ground, where the rim of a blob can be seen. pow: 2 wide, 3 closer to the middle.
+  glow(ctx, x, y, rx, ry, color, alpha = 0.5, pow = 2) {
+    ctx.save();
+    ctx.translate(x, y); ctx.scale(1, ry / rx);
+    ctx.fillStyle = this.falloff(ctx.createRadialGradient(0, 0, 0, 0, 0, rx), color, alpha, pow);
+    ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+  // colour stops along (1 - u²)^pow: flat in the middle and flat again at the rim
+  falloff(gr, color, alpha, pow = 2) {
+    for (let i = 0; i <= 20; i++) { const u = i / 20; gr.addColorStop(u, K.rgba(color, +(alpha * Math.pow(1 - u * u, pow)).toFixed(5))); }
+    return gr;
+  }
   // linear tonal wash across the current clip
   wash(ctx, x0, y0, x1, y1, color, a0, a1) {
     const gr = ctx.createLinearGradient(x0, y0, x1, y1);

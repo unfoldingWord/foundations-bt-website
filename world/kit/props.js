@@ -246,7 +246,7 @@ K.props = {
    */
   campfire(ctx, P, x, y, s = 1, o = {}) {
     const t = o.t || 0, seed = o.seed || 3, H = o.size || 1; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-    if (o.glow !== false) K.emissive(() => { const f = K.flicker(t, seed); P.blob(ctx, 0, -18, 120, 90, '#FFA850', 0.24 * f); P.blob(ctx, 0, -14, 70, 50, '#FFC46A', 0.3 * f); });
+    if (o.glow !== false) K.emissive(() => { const f = K.flicker(t, seed); P.glow(ctx, 0, -18, 120, 90, '#FFA850', 0.24 * f); P.glow(ctx, 0, -14, 70, 50, '#FFC46A', 0.3 * f); });
     if (o.smoke) K.smoke(ctx, P, 6, -84 * H, 120, t, { w: 13, alpha: 0.34, seed });
     const stone = { color: '#5F6482', light: '#8C92B0', dark: '#3F4462', grass: false, shadow: false };
     for (const [a, b, w, h, k] of [[-40, -7, 24, 14, 20], [42, -8, 26, 15, 21], [-22, -13, 17, 9, 23], [24, -14, 18, 10, 22]]) K.rock(ctx, P, a, b, w, h, k, stone);
@@ -330,7 +330,7 @@ K.props.lantern = function (ctx, P, x, y, s = 1, o = {}) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   stroke(ctx, [[-5, 8], [-4, 1], [0, -1], [4, 1], [5, 8]], '#4A3040', 1, 1);
   K.emissive(() => {
-    P.blob(ctx, 0, 16, 26, 26, '#FFD27A', 0.45 * f);
+    P.glow(ctx, 0, 16, 26, 26, '#FFD27A', 0.45 * f);
     const g = new Path2D(); g.roundRect(-6, 9, 12, 14, 2.5); ctx.fillStyle = '#FFE7A3'; ctx.fill(g);
     ctx.fillStyle = '#FDB73E'; ctx.fill(K.taper([[0, 21], [0.4 * K.sway(o.t || 0, 0.8, 1), 16], [0, 11]], 5 * f, 0.7));
   });

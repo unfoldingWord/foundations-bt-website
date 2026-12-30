@@ -21,26 +21,31 @@ const BANDS = [
 // height of one mountain at distance d (in half widths) from its top: a rounded crest, then long nearly straight sides that ease into the foot
 const RC = 0.16, RK = Math.sqrt(1 + RC * RC) - RC;
 const flank = (d) => (d >= 1 ? 0 : Math.pow(1 - (Math.sqrt(d * d + RC * RC) - RC) / RK, 1.12));
+// a shoulder of a joined range (o.join): a small corner instead of a dome, with straight sides
+const corner = (d) => (d >= 1 ? 0 : 1 - (Math.sqrt(d * d + 0.0025) - 0.05) / 0.9512);
+const crest = (d) => (d >= 1 ? 0 : Math.pow(1 - (Math.sqrt(d * d + 0.0064) - 0.08) / 0.9232, 1.12));   // the top of a joined range: like flank, but narrower
+// small straight-sided steps along a crest: -0.5 to 0.5, corners every `len` px
+const steps = (x, len, s) => { const u = x / len, i = Math.floor(u); return K.lerp(K.hash(i, 5, s), K.hash(i + 1, 5, s), u - i) - 0.5; };
 /**
  * K.softMountains(ctx, P, peaks, baseY, o): one range of overlapping rounded mountains. peaks: [{ x, h, l, r (half widths left and right), seed }, ...] in any order.
  * It is a height field: the outline is worked out for every x between o.x0 and o.x1, so it can never end in the picture, whatever the peaks are.
- * o: { x0, x1, sh (shift of the lattice, so that points do not swim), color, light, dark, haze }
+ * o: { x0, x1, sh (shift of the lattice, so that points do not swim), low (height of the saddles), join (0 = separate rounded mounds, 1 = one long range: two cornered shoulders each, stepped crest, shaded planes), color, light, dark, haze }
  */
 K.softMountains = function (ctx, P, peaks, baseY, o) {
-  const st = 13, sh = o.sh || 0, X = []; for (let i = Math.floor((o.x0 + sh) / st) - 3; i <= (o.x1 + sh) / st + 3; i++) X.push(i * st - sh);
-  const M = peaks.map((p) => {                              // each mountain with one or two lower shoulders and a slightly uneven edge
-    const r = K.rng(p.seed), sub = [[r.range(0.3, 0.5), r.range(0.5, 0.64), r.range(0.26, 0.4)], [-r.range(0.34, 0.56), r.range(0.42, 0.6), r.range(0.24, 0.36)]].slice(0, r() < 0.55 ? 2 : 1), f = r.sign(), sd = p.seed % 997;
-    const at = (x) => { const d = (x - p.x) / (x < p.x ? p.l : p.r); let v = flank(Math.abs(d)); for (const [c, k, w] of sub) v = Math.max(v, k * flank(Math.abs((d - c * f) / w))); return v <= 0 ? 0 : p.h * v + (K.noise1((x - p.x) / 46, sd) - 0.5) * 9 * Math.min(1, v * 3); };
-    return { p, at, f, r };
+  const st = 13, sh = o.sh || 0, J = o.join || 0, X = []; for (let i = Math.floor((o.x0 + sh) / st) - 3; i <= (o.x1 + sh) / st + 3; i++) X.push(i * st - sh);
+  const M = peaks.map((p) => {                              // each mountain with one or two lower shoulders (two in a joined range) and a slightly uneven edge
+    const r = K.rng(p.seed), sub = [[r.range(0.3, 0.5), r.range(0.5, 0.64), r.range(0.26, 0.4)], [-r.range(0.34, 0.56), r.range(0.42, 0.6), r.range(0.24, 0.36)]], two = r() < 0.55 ? 1 : J, f = r.sign(), sd = p.seed % 997;
+    const at = (x) => { const d = (x - p.x) / (x < p.x ? p.l : p.r); let v = J > 0 ? K.lerp(flank(Math.abs(d)), crest(Math.abs(d)), J) : flank(Math.abs(d)); sub.forEach(([c, k, w], i) => { const e = Math.abs((d - c * f) / w), q = i ? two : 1; if (q > 0) v = Math.max(v, q * k * (J > 0 ? K.lerp(flank(e), 1.12 * corner(e), J) : flank(e))); }); return v <= 0 ? 0 : p.h * v + ((K.noise1((x - p.x) / 46, sd) - 0.5) * 9 + (J > 0 ? J * 17 * steps(x - p.x, 84, sd) : 0)) * Math.min(1, v * 3); };
+    return { p, at, f, r, sub, two };
   });
-  const low = o.low || 0, saddle = (x) => low * (0.55 + 0.75 * K.noise1((x + sh) / 210, 77) + 0.16 * K.noise1((x + sh) / 60, 78));   // the range never drops to nothing between two tops
+  const low = o.low || 0, saddle = (x) => low * (0.55 + 0.75 * K.noise1((x + sh) / 210, 77) + 0.16 * K.noise1((x + sh) / 60, 78) + (J > 0 ? J * 0.2 * steps(x + sh, 74, 79) : 0));   // the range never drops to nothing between two tops
   const top = X.map((x) => Math.max(saddle(x), ...M.map((m) => m.at(x)))), ridge = X.map((x, i) => [x, baseY - top[i]]), hi = Math.max(1, ...top);
   if (K.ridgeLog) { const m = ctx.getTransform(), c = P.cull; K.ridgeLog.push([(m.a * ridge[0][0] + m.e - c[0]) / P.res, (c[2] - m.a * ridge[ridge.length - 1][0] - m.e) / P.res]); }   // for the checker: how far the drawn range reaches past the visible rectangle
   P.fill(ctx, K.groundPath(ridge, baseY + 420, 1), o.color, {
     mottle: 0.36, mottlePx: 4, grain: 0.8,
     inner: (c) => {
       M.sort((a, b) => b.p.h - a.p.h);                      // tall ones behind, lower ones in front of them
-      M.forEach(({ p, at, r }, i) => {
+      M.forEach(({ p, at, r, sub, f, two }, i) => {
         const pts = X.filter((x) => x > p.x - p.l - st && x < p.x + p.r + st).map((x) => [x, baseY - at(x) - (at(x) > 0 ? 0 : -30)]); if (pts.length < 3) return;
         const y = baseY - p.h, H = p.h, W = p.l + p.r, body = K.groundPath(pts, baseY + 420, 1);
         c.save(); c.clip(body); c.fillStyle = K.mix(o.color, i % 2 ? o.dark : o.light, r.range(0.05, 0.2)); c.fill(body);
@@ -50,6 +55,12 @@ K.softMountains = function (ctx, P, peaks, baseY, o) {
         const q = K.clamp(Math.atan2(H, p.r), 0.35, 0.95);
         for (let k = 0; k < 5; k++) { const lit = k % 2 === 0, u = -0.55 + 0.27 * k, X0 = p.x + (u < 0 ? p.l : p.r) * u, len = H * r.range(0.42, 0.62); K.sponge(c, P, X0 + len * 0.35, baseY - at(X0) + len * 0.42, len, H * r.range(0.09, 0.16), lit ? o.light : o.dark, lit ? 0.4 : 0.36, { seed: p.seed + k, kind: 'sponge', rot: q }); }
         P.blob(c, p.x + W * 0.02, y + 6, W * 0.13, H * 0.1, o.light, 0.4);
+        // planes: from the top and from each shoulder a shaded side with straight edges falls to the right
+        if (J > 0.02) for (const [u, k, a] of [[0, 1, 0.6], ...sub.map((s, n) => [s[0] * f, s[1], 0.5 * (n ? two : 1)])]) {
+          const X0 = p.x + (u < 0 ? p.l : p.r) * u, Y0 = baseY - at(X0) - 3, L = H * k, q = new Path2D();
+          [[0, 0], [0.62, 0.4], [1.3, 1.05], [0.62, 0.98], [0.44, 0.66], [0.2, 0.52], [0.13, 0.24]].forEach(([a, b], n) => q[n ? 'lineTo' : 'moveTo'](X0 + a * L, Y0 + b * L)); q.closePath();
+          const g = c.createLinearGradient(0, Y0, 0, Y0 + L); g.addColorStop(0, K.rgba(o.dark, a * J)); g.addColorStop(1, K.rgba(o.dark, 0)); c.fillStyle = g; c.fill(q);
+        }
         P.wash(c, 0, baseY - H * 0.62, 0, baseY + 12, o.haze, 0, 0.42); c.restore();
       });
       P.wash(c, 0, baseY - hi * 0.42, 0, baseY + 16, o.haze, 0, 0.72);
@@ -76,6 +87,7 @@ K.backdrop = function (ctx, P, env) {
   const { W, H, res, cam, t, T } = env, L = env.look || {};
   const k = (res * cam.f) / 1000, cx = W * (0.5 + (cam.sx || 0)), cy = H * (0.5 + (cam.sy || 0));
   const x0 = (P.cull[0] - cx) / k - 4, x1 = (P.cull[2] - cx) / k + 4, y0 = -cy / k - 4, y1 = (H - cy) / k + 4;
+  const join = 1 - K.smooth(0.04, 0.88, T.n);               // how far the mountains join into the long range of the day (0 at night)
   const j = cam.z;                                          // journey position; changes the shapes slowly
   ctx.save();
   ctx.setTransform(k, 0, 0, k, cx, cy);
@@ -97,7 +109,7 @@ K.backdrop = function (ctx, P, env) {
         if (T.glowA > 0.01) {
           const sx = L.sun ? L.sun[0] : 250;
           P.blob(c, sx, -T.sunY, 1150, 520, T.glow, 0.75 * T.glowA); P.blob(c, sx, -T.sunY, 420, 300, T.glow, 0.7 * T.glowA);
-          if (T.sun > 0.01) { c.fillStyle = K.rgba('#FFF4CC', T.sun); c.beginPath(); c.arc(sx, -T.sunY, 50, 0, 6.3); c.fill(); }
+          if (T.sun > 0.01) { c.fillStyle = K.rgba('#FFF4CC', T.sun); c.beginPath(); c.arc(sx, 24 * join - T.sunY, 50, 0, 6.3); c.fill(); }
         }
       },
     });
@@ -109,7 +121,8 @@ K.backdrop = function (ctx, P, env) {
     }
     if (T.moon > 0.01) {
       const m = L.moon || [430, -340], c = '#F4EFD2';
-      P.blob(ctx, m[0], m[1], 210, 210, '#BFE3D6', 0.3 * T.moon);
+      // light added to the sky (screen), not mixed over it: over the paler sky near the horizon a mixed halo fades and looks like an upright patch
+      ctx.save(); ctx.globalCompositeOperation = 'screen'; P.glow(ctx, m[0], m[1], 330, 330, '#7FB9AE', 0.3 * T.moon, 3); P.glow(ctx, m[0], m[1], 120, 120, '#BFE3D6', 0.16 * T.moon); ctx.restore();
       const d = new Path2D(); d.arc(m[0], m[1], 38, 0, 6.3);
       P.fill(ctx, d, c, { mottle: 0.5, mottlePx: 2, grain: 0.8, alpha: T.moon, inner: (q) => { P.blob(q, m[0] + 14, m[1] + 6, 15, 11, '#D9D3B4', 0.6 * T.moon); P.blob(q, m[0] - 13, m[1] + 15, 9, 7, '#D9D3B4', 0.55 * T.moon); P.blob(q, m[0] - 8, m[1] - 15, 11, 8, '#D9D3B4', 0.45 * T.moon); } });
     }
@@ -127,14 +140,15 @@ K.backdrop = function (ctx, P, env) {
     for (const M of RANGES) {
       const sh = (cam.x * 1000) / M.dist + j * M.slide, dy = (-cam.y * 1000) / M.dist, mk = L.mountains == null ? 1 : L.mountains;
       if (mk < 0.02) continue;
+      // by day one long, lower range with angular shoulders, as on the poster; it eases into the separate rounded mounds of the night (the stars of onward follow that skyline)
       const peaks = [], pad = M.gap * 2.2;                     // every mountain that can reach the view
       for (let i = Math.floor((x0 + sh - pad) / M.gap); i <= (x1 + sh + pad) / M.gap; i++) {
         const r = R(i, 0, M.seed), x = (i + r.range(0.18, 0.82)) * M.gap - sh, big = K.smooth(0.2, 0.8, K.noise2(i * 0.71, j / 15000, M.seed));
-        const h = K.lerp(M.lo, M.hi, K.clamp(0.4 * r() + 0.7 * big)) * mk, w = M.gap * r.range(M.wide[0], M.wide[1]) * (0.75 + 0.45 * big);
+        const h = K.lerp(M.lo, K.lerp(M.hi, M.lo + (M.hi - M.lo) * 0.6, join), K.clamp(0.4 * r() + 0.7 * big)) * mk, w = M.gap * r.range(M.wide[0], M.wide[1]) * (0.75 + 0.45 * big);
         peaks.push({ x, h, l: w * r.range(0.75, 1.25), r: w * r.range(0.75, 1.25), seed: r.int(1, 1e6) });
       }
       const far = M.id === 'B';
-      K.softMountains(ctx, P, peaks, M.base + dy, { x0, x1, sh, low: M.lo * 0.62 * mk, color: far ? T.mtnB : T.mtnA, light: far ? K.mix(T.mtnL, T.mtnB, 0.3) : T.mtnL, dark: far ? K.mix(T.mtnB, T.mtnA, 0.7) : T.mtnD, haze: K.mix(T.haze, T.hill3, 0.3) });
+      K.softMountains(ctx, P, peaks, M.base + dy, { x0, x1, sh, join, low: M.lo * K.lerp(0.62, 0.85, join) * mk, color: far ? T.mtnB : T.mtnA, light: far ? K.mix(T.mtnL, T.mtnB, 0.3) : T.mtnL, dark: far ? K.mix(T.mtnB, T.mtnA, 0.7) : T.mtnD, haze: K.mix(T.haze, T.hill3, 0.3) });
     }
     // ---- far hill bands ----
     for (const B of BANDS) {

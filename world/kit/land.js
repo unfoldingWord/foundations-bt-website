@@ -277,7 +277,8 @@ K.boat = function (ctx, P, x, y, w, o = {}) {
   if (o.sail) { P.fill(ctx, K.roundPoly([[-1, -h * 3.9], [1.2, -h * 3.9], [w * 0.018, -h * 0.4], [-w * 0.018, -h * 0.4]], 0.6), '#8B5A44', { mottle: 0.2 }); P.fill(ctx, K.spline([[w * 0.03, -h * 3.7], [w * 0.3, -h * 2.2], [w * 0.36, -h * 1.05], [w * 0.03, -h * 1.0]], true, 0.8), o.sail === true ? '#FBEBCB' : o.sail, { mottle: 0.4 }); }
   for (let i = 0; i < n; i++) {
     const px = (i - (n - 1) / 2) * w * 0.22 - w * 0.12, c = i % 2 ? '#8A3A55' : '#6B2F3C', b = K.spline([[px - w * 0.062, -h * 0.5], [px - w * 0.05, -h * 1.25], [px, -h * 1.6], [px + w * 0.05, -h * 1.25], [px + w * 0.066, -h * 0.5]], true, 0.9);
-    P.fill(ctx, b, c, { mottle: 0.3 }); const hd = new Path2D(); hd.ellipse(px + w * 0.004, -h * 1.98, w * 0.04, w * 0.054, 0.12, 0, 6.3); P.fill(ctx, hd, '#5A2E2A', { mottle: 0.2 });
+    const nk = new Path2D(); K.capsule(nk, px + w * 0.001, -h * 1.42, w * 0.022, px + w * 0.004, -h * 1.8, w * 0.017); P.fill(ctx, nk, '#5A2E2A', { mottle: 0.2 });
+    P.fill(ctx, b, c, { mottle: 0.3 }); const hd = new Path2D(); hd.ellipse(px + w * 0.004, -h * 1.87, w * 0.04, w * 0.054, 0.12, 0, 6.3); P.fill(ctx, hd, '#5A2E2A', { mottle: 0.2 });
   }
   const hull = K.spline([[-w * 0.5, -h * 0.68], [-w * 0.2, -h * 0.7], [w * 0.2, -h * 0.78], [w * 0.5, -h * 0.92], [w * 0.47, -h * 0.42], [w * 0.42, h * 0.16], [0, h * 0.22], [-w * 0.38, h * 0.2], [-w * 0.45, -h * 0.25]], true, 0.35);
   P.fill(ctx, hull, col, { mottle: 0.45, streak: 0.4, rot: -0.05, grain: 1, inner: (c) => {
