@@ -1,0 +1,15 @@
+{
+  "skipToContent": "Naar de inhoud",
+  "languageLabel": "Taal",
+  "nav": {
+    "framework": "Het raamwerk",
+    "btServant": "BT Servant",
+    "start": "Begin met leren"
+  },
+  "footer": {
+    "initiativePrefix": "Een initiatief van ",
+    "initiativeSuffix": "",
+    "license": "Alle materialen zijn vrij beschikbaar onder de CC BY-SA-licentie.",
+    "contact": "Contact"
+  }
+}

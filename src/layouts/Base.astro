@@ -1,0 +1,113 @@
+---
+// Shared page shell (the same contract as btservant.ai's Base.astro). The
+// markup inside <body> is the hand-written Foundations BT page.
+//
+// Props:
+//   locale — locale code ('en', 'es', …)
+//   slug   — 'home': drives the canonical, hreflang and the language switcher
+//   title, description, ogImageAlt — this locale's <head> values
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { PAGE_UPDATED, SITE_NAME, PUBLISHER_NAME } from '../data/site';
+import { organizationNode, websiteNode, webPageNode, serializeGraph } from '../lib/jsonld';
+import { locales, byCode, defaultLocale, localePath, fontHrefFor, localizedSlugs, slugPaths, type PageSlug } from '../i18n/config';
+import { content } from '../i18n/content';
+
+interface Props {
+  locale: string;
+  slug: Exclude<PageSlug, '404'>;
+  title: string;
+  description: string;
+  ogImageAlt: string;
+}
+
+const { locale, slug, title, description, ogImageAlt } = Astro.props;
+const def = byCode(locale);
+const ui = content<any>(locale, 'ui');
+const path = localePath(locale, slug);
+
+const canonical = new URL(path, Astro.site).href;
+const ogImage = new URL('/assets/images/og-image.png', Astro.site).href;
+const fontHref = fontHrefFor(locale);
+const graph = serializeGraph([
+  organizationNode(),
+  websiteNode(),
+  webPageNode(canonical, title, description, PAGE_UPDATED[slug], def.tag),
+]);
+// Open Graph locales are language_TERRITORY (es_MX, fr_FR, zh_CN), set per
+// locale in src/i18n/config.ts; the BCP-47 tags stay on lang and hreflang.
+const ogLocale = (code: string) => byCode(code).og;
+
+// What /assets/js/locale.js needs to resolve the visitor's preferred
+// interface language (see README → Localization).
+const localeMeta = JSON.stringify({
+  locale,
+  defaultLocale,
+  alternates: true,
+  locales: locales.map((l) => l.code),
+  tags: Object.fromEntries(locales.map((l) => [l.code, l.tag])),
+  slugs: Object.fromEntries(localizedSlugs.map((s) => [s, slugPaths[s]])),
+});
+---
+<!DOCTYPE html>
+<html lang={def.tag} dir={def.dir} data-script={def.script}>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="author" content={PUBLISHER_NAME} />
+<meta name="theme-color" content="#014263" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={ogLocale(locale)} />
+{locales.filter((l) => l.code !== locale).map((l) => <meta property="og:locale:alternate" content={ogLocale(l.code)} />)}
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ogImageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+{locales.map((l) => <link rel="alternate" hreflang={l.tag} href={new URL(localePath(l.code, slug), Astro.site).href} />)}
+<link rel="alternate" hreflang="x-default" href={new URL(localePath(defaultLocale, slug), Astro.site).href} />
+{locale === defaultLocale && <link rel="alternate" type="text/markdown" title={`${title} (markdown)`} href={`${path}index.md`} />}
+<script type="application/ld+json" set:html={graph} />
+
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png" />
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=Noto+Sans:wght@400;600;700;800;900&display=swap" />
+{fontHref && <link rel="stylesheet" href={fontHref} />}
+
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- The interface-language preference (/assets/js/locale.js). In <head> and
+     not deferred: a visitor whose language has its own copy of this page is
+     redirected there before the browser paints the page they are leaving. -->
+<script is:inline set:html={`window.__fbtLocale=${localeMeta}`} />
+<script is:inline src="/assets/js/locale.js"></script>
+</head>
+<body>
+
+<a class="skip-link" href="#site-content" set:html={ui.skipToContent} />
+
+<Header locale={locale} slug={slug} ui={ui} />
+
+<main id="site-content">
+<slot />
+</main>
+
+<Footer ui={ui} />
+
+<script is:inline src="/assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "skipToContent": "ወደ ዋናው ይዘት ይሂዱ",
+  "languageLabel": "ቋንቋ",
+  "nav": {
+    "framework": "ማዕቀፉ",
+    "btServant": "BT Servant",
+    "start": "መማር ይጀምሩ"
+  },
+  "footer": {
+    "initiativePrefix": "የ",
+    "initiativeSuffix": " ተነሳሽነት",
+    "license": "ሁሉም ግብዓቶች በCC BY-SA ፈቃድ መሠረት በነጻ ይገኛሉ።",
+    "contact": "ያግኙን"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "title": "Foundations BT — Tafsiri ya Biblia Huanza kwa Uelewa",
+    "description": "Mfumo rahisi wa kuelewa tafsiri ya Biblia: elewa, tafsiri na kagua. Anza na video za hadithi bila malipo, mazungumzo yenye mwongozo, na kozi ya video."
+  },
+  "hero": {
+    "before": "Tafsiri ya Biblia Huanza kwa ",
+    "highlight": "Uelewa",
+    "after": "",
+    "desc": "Mfumo rahisi wa kuelewa tafsiri ya Biblia.",
+    "ctaStart": "Anza Kujifunza",
+    "ctaExplore": "Chunguza Mfumo"
+  },
+  "why": {
+    "heading": "Kila mchakato wa tafsiri ya Biblia yenye uaminifu hujengwa juu ya kanuni tatu za msingi.",
+    "phases": [
+      {
+        "name": "Elewa",
+        "desc": "Jifunze maana ya Maandiko — kile ambacho maandishi yalimaanisha kwa hadhira yake ya awali."
+      },
+      {
+        "name": "Tafsiri",
+        "desc": "Wasilisha maana katika lugha nyingine — kwa uwazi, kwa namna ya kawaida, na kwa uaminifu."
+      },
+      {
+        "name": "Kagua",
+        "desc": "Thibitisha uaminifu na uidhinishe matumizi ya lugha ili jamii iamini tafsiri hiyo."
+      }
+    ]
+  },
+  "activities": {
+    "title": "Shughuli Sita za Mfumo",
+    "items": [
+      {
+        "title": "Shiriki Maandiko",
+        "desc": "Fanya maandishi yapatikane katika lugha ya mama."
+      },
+      {
+        "title": "Elewa Maana",
+        "desc": "Gundua maana ya maandishi pamoja na wengine."
+      },
+      {
+        "title": "Idhinisha Matumizi ya Lugha",
+        "desc": "Hakikisha lugha ni ya kawaida na inaeleweka wazi."
+      },
+      {
+        "title": "Thibitisha Uaminifu",
+        "desc": "Angalia kama tafsiri inaonyesha kwa uaminifu maana ya awali."
+      },
+      {
+        "title": "Wasilisha Maana",
+        "desc": "Shiriki na wengine ujumbe uliotafsiriwa."
+      },
+      {
+        "title": "Rekodi Tafsiri",
+        "desc": "Andika tafsiri hiyo na uihifadhi."
+      }
+    ]
+  },
+  "learn": {
+    "heading": "Njia Nne za Kuanza",
+    "cards": [
+      {
+        "title": "Mfululizo wa Hadithi za “Tano”",
+        "desc": "Gundua misingi ya tafsiri ya Biblia kupitia <em>The Tano Story Series: When the Church Translates</em> — video saba za hadithi zinazovutia, kila moja dakika tano hivi, zinazopatikana katika lugha 12.",
+        "cta": "Tazama Mfululizo"
+      },
+      {
+        "title": "BT Servant",
+        "desc": "Jifunze na BT Servant kupitia mazungumzo yenye mwongozo. BT Servant hukusaidia kuelewa na kutumia kanuni za tafsiri ya Biblia yenye uaminifu.",
+        "cta": "Jaribu BT Servant"
+      },
+      {
+        "title": "Open Bible Stories",
+        "desc": "Anza na hadithi 50 za Biblia, kuanzia Uumbaji hadi Ufunuo. Rasilimali rahisi lakini yenye nguvu kwa uanafunzi na uinjilisti.",
+        "cta": "Chunguza Hadithi"
+      },
+      {
+        "title": "Kozi ya Video ya Foundations BT",
+        "desc": "Safari ya kujifunza yenye mwongozo, katika vipindi saba vifupi, pamoja na maswali ya kutafakari na Mfululizo wa Hadithi za “Tano”. Utagundua kanuni zinazoongoza tafsiri ya Biblia yenye uaminifu.",
+        "cta": "Tazama Kozi"
+      }
+    ]
+  },
+  "coach": {
+    "label": "Kocha Wako wa Tafsiri",
+    "heading": "BT Servant",
+    "desc": "Jifunze tafsiri ya Biblia kupitia mazungumzo yenye mwongozo. BT Servant hukusaidia kuelewa, kutafsiri, na kukagua kwa mwongozo wa kuaminika, wakati wowote unapouhitaji. Uliza tu.<br><br>Jaribu BT Servant kwenye WhatsApp, Telegram, Signal, au wavuti.",
+    "cta": "Jaribu BT Servant"
+  },
+  "chat": {
+    "today": "Leo",
+    "bubble": "Niko hapa kukusaidia na kazi za jumla za tafsiri ya Biblia. Haya ndiyo ninayoweza kufanya:\n<ul style=\"padding-left:12px;margin:5px 0;list-style:disc;\"><li style=\"margin-bottom:2px;\"><strong>Kufupisha kifungu:</strong> Vitabu, sura, au mistari.</li><li style=\"margin-bottom:2px;\"><strong>Mwongozo wa mchakato wa FIA:</strong> Kueleza au kutumia hatua.</li><li style=\"margin-bottom:2px;\"><strong>Misaada ya tafsiri:</strong> Changamoto za kawaida.</li><li style=\"margin-bottom:2px;\"><strong>Maneno muhimu:</strong> Istilahi kuu katika kifungu.</li><li><strong>Kuweka lugha ya majibu:</strong> Chagua lugha yako.</li></ul>\nNi ipi kati ya hizi ungependa nifanye?",
+    "inputPlaceholder": "Ujumbe",
+    "userMessage": "Nisaidie kutafsiri Yohana 3:16",
+    "botResponse": "<p style=\"margin-bottom:8px;\">Karibu! Mimi ni <strong>BT Servant</strong>, msaidizi wako wa tafsiri ya Biblia. 🙂</p><p style=\"margin-bottom:8px;\">Ningependa kukusaidia kutafsiri <strong>Yohana 3:16</strong>!</p><p style=\"margin-bottom:8px;\">Kabla hatujaanza kutafsiri, ninahitaji kwanza kukuongoza kupitia hatua ya <strong>Kuelewa</strong>. Hii ni sehemu muhimu ya mchakato wa tafsiri — unahitaji kuelewa kifungu kwa kina kabla ya kukitafsiri kwa uaminifu.</p><p style=\"margin-bottom:6px;\">Mchakato ninaotumia unaitwa <strong>UTC</strong> (kwa Kiingereza: Understand, Translate, Check):</p><ul style=\"padding-left:20px;list-style:disc;color:#2a2a2a;\"><li>Kuelewa kifungu</li><li>Kutafsiri kifungu</li><li>Kukagua tafsiri</li></ul>",
+    "browserPlaceholder": "Ninawezaje kukusaidia leo?"
+  },
+  "church": {
+    "label": "Jiunge na Kanisa Ulimwenguni Kote",
+    "heading": "Duniani kote, makanisa yanafanya kazi pamoja<br>kuelewa, kutafsiri, na kukagua ili kushiriki Neno la Mungu.",
+    "cta": "Anza Kujifunza"
+  },
+  "deeper": {
+    "label": "Unataka kujifunza kwa kina zaidi?",
+    "desc": "Foundations BT ni mwanzo tu. Ikiwa unataka kuchunguza zaidi, rasilimali hizi mbili zinaeleza kwa kina zaidi kanuni na utendaji wa tafsiri ya Biblia.",
+    "items": [
+      {
+        "title": "translationCore",
+        "desc": "Zana na rasilimali za kusaidia na kuimarisha ubora wa tafsiri ya Biblia."
+      },
+      {
+        "title": "Tafsiri ya Biblia Inayotegemea Kanisa",
+        "desc": "Jifunze zaidi kuhusu tafsiri ya Biblia inayotegemea kanisa na jinsi makanisa ya mtaa yanavyoongoza kazi hii."
+      }
+    ]
+  }
+}

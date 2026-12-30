@@ -1,0 +1,12 @@
+{
+  // Cloudflare Pages config for foundationsbt.com.
+  //
+  // `name` MUST match the Cloudflare Pages project name. A mismatch fails the
+  // build. See docs/deployment.md for the one-time setup.
+  "name": "foundations-bt-website",
+  "compatibility_date": "2026-11-01",
+
+  // Astro builds the static site into dist/. Pages serves clean URLs and reads
+  // `_redirects` and `_headers` from the output (copied there from public/).
+  "pages_build_output_dir": "dist"
+}

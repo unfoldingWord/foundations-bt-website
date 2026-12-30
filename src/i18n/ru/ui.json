@@ -1,0 +1,15 @@
+{
+  "skipToContent": "Перейти к содержимому",
+  "languageLabel": "Язык",
+  "nav": {
+    "framework": "Модель",
+    "btServant": "BT Servant",
+    "start": "Начать обучение"
+  },
+  "footer": {
+    "initiativePrefix": "Инициатива ",
+    "initiativeSuffix": "",
+    "license": "Все ресурсы находятся в свободном доступе по лицензии CC BY-SA.",
+    "contact": "Связаться с нами"
+  }
+}

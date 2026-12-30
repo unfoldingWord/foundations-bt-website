@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+*.log
+.env
+node_modules/
+dist/
+.astro/
+.wrangler/
+
+# Generated per-script font packs (scripts/build-font-css.mjs)
+public/assets/fonts/

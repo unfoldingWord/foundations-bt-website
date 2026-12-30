@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "title": "Foundations BT — Bible Translation Begins with Understanding",
+    "description": "A simple framework for understanding Bible translation: understand, translate, and check. Start with free story videos, guided conversation, and a video course."
+  },
+  "hero": {
+    "before": "Bible Translation Begins With ",
+    "highlight": "Understanding",
+    "after": "",
+    "desc": "A simple framework for understanding Bible translation.",
+    "ctaStart": "Start Learning",
+    "ctaExplore": "Explore the Framework"
+  },
+  "why": {
+    "heading": "Every faithful Bible translation process is built on three foundational principles.",
+    "phases": [
+      {
+        "name": "Understand",
+        "desc": "Learn the meaning of Scripture — what the text meant to its original audience."
+      },
+      {
+        "name": "Translate",
+        "desc": "Communicate the meaning in another language — clearly, naturally, and faithfully."
+      },
+      {
+        "name": "Check",
+        "desc": "Confirm faithfulness and approve language use so the community trusts the translation."
+      }
+    ]
+  },
+  "activities": {
+    "title": "The Six Activities of the Framework",
+    "items": [
+      {
+        "title": "Share Scripture",
+        "desc": "Make the text available in the heart language."
+      },
+      {
+        "title": "Learn Meaning",
+        "desc": "Discover what the text means together."
+      },
+      {
+        "title": "Approve Language Use",
+        "desc": "Ensure the language is natural and clear."
+      },
+      {
+        "title": "Confirm Faithfulness",
+        "desc": "Verify it faithfully reflects the original meaning."
+      },
+      {
+        "title": "Communicate Meaning",
+        "desc": "Share the translated message with others."
+      },
+      {
+        "title": "Record Translation",
+        "desc": "Document and preserve the translation."
+      }
+    ]
+  },
+  "learn": {
+    "heading": "Four Ways to Get Started",
+    "cards": [
+      {
+        "title": "The Tano Story Series",
+        "desc": "Discover the foundations of Bible translation through <em>The Tano Story Series: When the Church Translates</em> — seven engaging story-based videos, each approximately five minutes long and available in 12 languages.",
+        "cta": "Watch the Series"
+      },
+      {
+        "title": "BT Servant",
+        "desc": "Learn with BT Servant through guided conversation. BT Servant helps you understand and apply the principles of faithful Bible translation.",
+        "cta": "Try BT Servant"
+      },
+      {
+        "title": "Open Bible Stories",
+        "desc": "Get started with 50 Bible stories from Creation to Revelation. A simple yet powerful resource for discipleship and evangelism.",
+        "cta": "Explore the Stories"
+      },
+      {
+        "title": "Foundations BT Video Course",
+        "desc": "A seven-session guided learning journey through short sessions, reflection questions, and the Tano Story Series. You'll discover the principles that guide faithful Bible translation.",
+        "cta": "Watch the Course"
+      }
+    ]
+  },
+  "coach": {
+    "label": "Your Translation Coach",
+    "heading": "BT Servant",
+    "desc": "Learn Bible translation through guided conversation. BT Servant helps you understand, translate, and check with trusted guidance, right when you need it. Just Ask.<br><br>Try BT Servant on WhatsApp, Telegram, Signal, or the web.",
+    "cta": "Try BT Servant"
+  },
+  "chat": {
+    "today": "Today",
+    "bubble": "I'm here to assist with general Bible translation tasks. Here's what I can do:\n<ul style=\"padding-left:12px;margin:5px 0;list-style:disc;\"><li style=\"margin-bottom:2px;\"><strong>Summarize a passage:</strong> Books, chapters, or verses.</li><li style=\"margin-bottom:2px;\"><strong>FIA process guidance:</strong> Explain or apply steps.</li><li style=\"margin-bottom:2px;\"><strong>Translation helps:</strong> Typical challenges.</li><li style=\"margin-bottom:2px;\"><strong>Keywords:</strong> Key terms in a passage.</li><li><strong>Set response language:</strong> Choose your language.</li></ul>\nWhich of these would you like me to do?",
+    "inputPlaceholder": "Message",
+    "userMessage": "Help me translate John 3:16",
+    "botResponse": "<p style=\"margin-bottom:8px;\">Welcome! I'm <strong>BT Servant</strong>, your Bible translation assistant. 🙂</p><p style=\"margin-bottom:8px;\">I'd love to help you translate <strong>John 3:16</strong>!</p><p style=\"margin-bottom:8px;\">Before we dive into translation, I need to walk you through the <strong>Understand</strong> phase first. This is an important part of the translation process — you need to deeply understand a passage before you can faithfully translate it.</p><p style=\"margin-bottom:6px;\">The process I use is called <strong>UTC</strong>:</p><ul style=\"padding-left:20px;list-style:disc;color:#2a2a2a;\"><li>Understand the passage</li><li>Translate the passage</li><li>Check the translation</li></ul>",
+    "browserPlaceholder": "How can I help you today?"
+  },
+  "church": {
+    "label": "Join the Global Church",
+    "heading": "Across the world, churches are working together to<br>understand, translate, and check to share God's Word.",
+    "cta": "Start Learning"
+  },
+  "deeper": {
+    "label": "Want to go deeper?",
+    "desc": "Foundations BT is just the beginning. If you'd like to explore further, these two resources go deeper into Bible translation principles and practice.",
+    "items": [
+      {
+        "title": "translationCore",
+        "desc": "Tools and resources to support and strengthen Bible translation quality."
+      },
+      {
+        "title": "Church-Based Bible Translation",
+        "desc": "Learn more about the church-based model for Bible translation and how local churches are leading the way."
+      }
+    ]
+  }
+}

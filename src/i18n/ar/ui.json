@@ -1,0 +1,15 @@
+{
+  "skipToContent": "انتقل إلى المحتوى",
+  "languageLabel": "اللغة",
+  "nav": {
+    "framework": "الإطار",
+    "btServant": "BT Servant",
+    "start": "ابدأ التعلّم"
+  },
+  "footer": {
+    "initiativePrefix": "مبادرة من ",
+    "initiativeSuffix": "",
+    "license": "جميع الموارد متاحة مجانًا بموجب رخصة CC BY-SA.",
+    "contact": "تواصل معنا"
+  }
+}

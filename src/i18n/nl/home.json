@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "title": "Foundations BT — Bijbelvertaling begint met begrijpen",
+    "description": "Een eenvoudig raamwerk dat laat zien hoe Bijbelvertaling werkt: begrijpen, vertalen en controleren. Begin met gratis verhalende video’s, een begeleid gesprek en een videocursus."
+  },
+  "hero": {
+    "before": "Bijbelvertaling begint met ",
+    "highlight": "begrijpen",
+    "after": "",
+    "desc": "Een eenvoudig raamwerk om Bijbelvertaling te begrijpen.",
+    "ctaStart": "Begin met leren",
+    "ctaExplore": "Bekijk het raamwerk"
+  },
+  "why": {
+    "heading": "Elke getrouwe Bijbelvertaling rust op drie basisprincipes.",
+    "phases": [
+      {
+        "name": "Begrijpen",
+        "desc": "Leer de betekenis van de Schrift kennen — wat de tekst betekende voor de eerste lezers en hoorders."
+      },
+      {
+        "name": "Vertalen",
+        "desc": "Breng de betekenis over in een andere taal — helder, natuurlijk en getrouw."
+      },
+      {
+        "name": "Controleren",
+        "desc": "Bevestig de getrouwheid en keur het taalgebruik goed, zodat de gemeenschap de vertaling vertrouwt."
+      }
+    ]
+  },
+  "activities": {
+    "title": "De zes activiteiten van het raamwerk",
+    "items": [
+      {
+        "title": "De Schrift delen",
+        "desc": "Maak de tekst beschikbaar in de moedertaal."
+      },
+      {
+        "title": "Betekenis ontdekken",
+        "desc": "Zoek samen uit wat de tekst betekent."
+      },
+      {
+        "title": "Taalgebruik goedkeuren",
+        "desc": "Zorg dat de taal natuurlijk en helder is."
+      },
+      {
+        "title": "Getrouwheid bevestigen",
+        "desc": "Controleer of de vertaling de oorspronkelijke betekenis getrouw weergeeft."
+      },
+      {
+        "title": "Betekenis overbrengen",
+        "desc": "Deel de vertaalde boodschap met anderen."
+      },
+      {
+        "title": "Vertaling vastleggen",
+        "desc": "Documenteer en bewaar de vertaling."
+      }
+    ]
+  },
+  "learn": {
+    "heading": "Vier manieren om te beginnen",
+    "cards": [
+      {
+        "title": "De Tano-serie",
+        "desc": "Ontdek de basis van Bijbelvertaling met <em>The Tano Story Series: When the Church Translates</em> — zeven boeiende, verhalende video’s van elk ongeveer vijf minuten, beschikbaar in 12 talen.",
+        "cta": "Bekijk de serie"
+      },
+      {
+        "title": "BT Servant",
+        "desc": "Leer met BT Servant in een begeleid gesprek. BT Servant helpt je de principes van getrouwe Bijbelvertaling te begrijpen en toe te passen.",
+        "cta": "Probeer BT Servant"
+      },
+      {
+        "title": "Open Bible Stories",
+        "desc": "Begin met 50 Bijbelverhalen, van de schepping tot Openbaring. Een eenvoudig maar krachtig hulpmiddel voor discipelschap en evangelisatie.",
+        "cta": "Ontdek de verhalen"
+      },
+      {
+        "title": "Videocursus Foundations BT",
+        "desc": "Een begeleid leertraject van zeven korte sessies, met reflectievragen en de Tano-serie. Je ontdekt de principes die richting geven aan getrouwe Bijbelvertaling.",
+        "cta": "Bekijk de cursus"
+      }
+    ]
+  },
+  "coach": {
+    "label": "Jouw vertaalcoach",
+    "heading": "BT Servant",
+    "desc": "Leer Bijbelvertalen in een begeleid gesprek. BT Servant helpt je bij het begrijpen, vertalen en controleren, met betrouwbare begeleiding, precies wanneer je die nodig hebt. Vraag het gewoon.<br><br>Probeer BT Servant op WhatsApp, Telegram, Signal of het web.",
+    "cta": "Probeer BT Servant"
+  },
+  "chat": {
+    "today": "Vandaag",
+    "bubble": "Ik help je graag met algemene taken bij het Bijbelvertalen. Dit kan ik voor je doen:\n<ul style=\"padding-left:12px;margin:5px 0;list-style:disc;\"><li style=\"margin-bottom:2px;\"><strong>Een tekstgedeelte samenvatten:</strong> Boeken, hoofdstukken of verzen.</li><li style=\"margin-bottom:2px;\"><strong>Hulp bij het FIA-proces:</strong> Stappen uitleggen of toepassen.</li><li style=\"margin-bottom:2px;\"><strong>Vertaalhulp:</strong> Veelvoorkomende moeilijkheden.</li><li style=\"margin-bottom:2px;\"><strong>Kernwoorden:</strong> Belangrijke begrippen in een tekstgedeelte.</li><li><strong>Antwoordtaal instellen:</strong> Kies je taal.</li></ul>\nWat hiervan zal ik voor je doen?",
+    "inputPlaceholder": "Bericht",
+    "userMessage": "Help me Johannes 3:16 te vertalen",
+    "botResponse": "<p style=\"margin-bottom:8px;\">Welkom! Ik ben <strong>BT Servant</strong>, je assistent voor Bijbelvertaling. 🙂</p><p style=\"margin-bottom:8px;\">Ik help je graag om <strong>Johannes 3:16</strong> te vertalen!</p><p style=\"margin-bottom:8px;\">Voordat we gaan vertalen, wil ik eerst de fase <strong>Begrijpen</strong> met je doorlopen. Dit is een belangrijk deel van het vertaalproces — je moet een tekstgedeelte grondig begrijpen voordat je het getrouw kunt vertalen.</p><p style=\"margin-bottom:6px;\">Het proces dat ik gebruik heet <strong>UTC</strong> (Engels: Understand, Translate, Check):</p><ul style=\"padding-left:20px;list-style:disc;color:#2a2a2a;\"><li>Het tekstgedeelte begrijpen</li><li>Het tekstgedeelte vertalen</li><li>De vertaling controleren</li></ul>",
+    "browserPlaceholder": "Hoe kan ik je vandaag helpen?"
+  },
+  "church": {
+    "label": "Doe mee met de wereldwijde kerk",
+    "heading": "Over de hele wereld werken kerken samen om<br>te begrijpen, te vertalen en te controleren, en zo Gods Woord te delen.",
+    "cta": "Begin met leren"
+  },
+  "deeper": {
+    "label": "Wil je dieper graven?",
+    "desc": "Foundations BT is nog maar het begin. Wil je je verder verdiepen? Deze twee bronnen gaan dieper in op de principes en de praktijk van Bijbelvertaling.",
+    "items": [
+      {
+        "title": "translationCore",
+        "desc": "Hulpmiddelen en bronnen om de kwaliteit van Bijbelvertalingen te bewaken en te verbeteren."
+      },
+      {
+        "title": "Kerkgebaseerde Bijbelvertaling",
+        "desc": "Lees meer over het kerkgebaseerde model voor Bijbelvertaling en hoe lokale kerken daarin vooropgaan."
+      }
+    ]
+  }
+}

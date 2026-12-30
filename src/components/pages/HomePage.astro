@@ -1,0 +1,277 @@
+---
+// The Foundations BT page. The markup (inline styles included) is the
+// hand-written static page, carried over verbatim; every string comes from
+// src/i18n/{locale}/home.json and the two wheels are drawn at build time by
+// Wheel.astro. The anchors #explore-the-framework and #learn are linked from
+// other sites (openbiblestories.org): keep them.
+import Base from '../../layouts/Base.astro';
+import Wheel from '../Wheel.astro';
+import { byCode } from '../../i18n/config';
+import { content } from '../../i18n/content';
+
+interface Props { locale: string }
+const { locale } = Astro.props;
+const t = content<any>(locale, 'home');
+const wheelLabels: string[] = t.why.phases.map((p: any) => p.name);
+// The framework diagram and the chat mockups keep a left-to-right layout in
+// every language; the text inside them follows the language.
+const rtl = byCode(locale).dir === 'rtl' ? 'rtl' : undefined;
+---
+<Base locale={locale} slug="home" title={t.meta.title} description={t.meta.description} ogImageAlt={`Foundations BT: ${wheelLabels.join(', ')}`}>
+
+<!-- HERO -->
+<section class="hero">
+  <h1><span set:html={t.hero.before} /><span style="color:#31ADE3;" set:html={t.hero.highlight} /><span set:html={t.hero.after} /></h1>
+  <Wheel id="hero-wheel" labels={wheelLabels} style="width:100%;max-width:580px;display:block;margin:2rem auto 1.5rem;" stroke="#014263" center="#014263" />
+  <p class="hero-desc" set:html={t.hero.desc} />
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem;">
+    <a href="#learn" class="btn-primary" set:html={t.hero.ctaStart} />
+    <a href="#explore-the-framework" class="btn-secondary" set:html={t.hero.ctaExplore} />
+  </div>
+</section>
+
+<!-- WHY THE WHEEL MATTERS -->
+<section>
+  <div class="inner">
+    <h2 style="margin-bottom:2.5rem;" set:html={t.why.heading} />
+    <div class="why-cards">
+      <div class="why-card wc-t">
+        <h3 class="wh-t" set:html={t.why.phases[0].name} />
+        <p set:html={t.why.phases[0].desc} />
+      </div>
+      <div class="why-card wc-a">
+        <h3 class="wh-a" set:html={t.why.phases[1].name} />
+        <p set:html={t.why.phases[1].desc} />
+      </div>
+      <div class="why-card wc-b">
+        <h3 class="wh-b" set:html={t.why.phases[2].name} />
+        <p set:html={t.why.phases[2].desc} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIX ACTIVITIES -->
+<section id="explore-the-framework" class="sec-warm" dir="ltr">
+  <div class="inner" style="max-width:1000px;">
+    <h2 dir={rtl} set:html={t.activities.title} />
+    <div class="fw-wrap" style="margin-top:2.5rem;">
+      <svg id="fw-connectors" aria-hidden="true"></svg>
+      <!-- Understand: top cards -->
+      <div class="fw-top-row" style="gap:2.5rem;">
+        <div class="fw-chip fc-t fw-active" data-seg="0" dir={rtl}>
+          <div class="ci"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F8B80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+          <div><div class="ct" set:html={t.activities.items[0].title} /><div class="cd" set:html={t.activities.items[0].desc} /></div>
+        </div>
+        <div class="fw-chip fc-t fw-active" data-seg="0" dir={rtl}>
+          <div class="ci"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F8B80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div><div class="ct" set:html={t.activities.items[1].title} /><div class="cd" set:html={t.activities.items[1].desc} /></div>
+        </div>
+      </div>
+      <div class="fw-mid-row" style="margin-top:2rem;gap:2.75rem;">
+        <!-- Check: left cards -->
+        <div class="fw-side-left" style="gap:1.25rem;">
+          <div class="fw-chip fc-b" data-seg="2" dir={rtl}>
+            <div class="ci"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E7DB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div><div class="ct" set:html={t.activities.items[2].title} /><div class="cd" set:html={t.activities.items[2].desc} /></div>
+          </div>
+          <div class="fw-chip fc-b" data-seg="2" dir={rtl}>
+            <div class="ci"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E7DB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+            <div><div class="ct" set:html={t.activities.items[3].title} /><div class="cd" set:html={t.activities.items[3].desc} /></div>
+          </div>
+        </div>
+        <!-- Wheel -->
+        <div class="fw-wheel-wrap">
+          <Wheel id="six-wheel" labels={wheelLabels} style="width:100%;max-width:420px;display:block;margin:0 auto;" active={0} />
+        </div>
+        <!-- Translate: right cards -->
+        <div class="fw-side-right" style="gap:1.25rem;">
+          <div class="fw-chip fc-a" data-seg="1" dir={rtl}>
+            <div class="ci"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C97D10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg></div>
+            <div><div class="ct" set:html={t.activities.items[4].title} /><div class="cd" set:html={t.activities.items[4].desc} /></div>
+          </div>
+          <div class="fw-chip fc-a" data-seg="1" dir={rtl}>
+            <div class="ci"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C97D10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+            <div><div class="ct" set:html={t.activities.items[5].title} /><div class="cd" set:html={t.activities.items[5].desc} /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARN -->
+<section id="learn" class="sec-teal">
+  <div class="inner">
+    <h2 set:html={t.learn.heading} />
+    <div class="learn-grid">
+
+      <div class="learn-card" style="border-color:#D8CCF0;">
+        <div class="learn-icon li-k">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3 set:html={t.learn.cards[0].title} />
+        <p style="margin-bottom:1rem;color:#444;" set:html={t.learn.cards[0].desc} />
+        <a href="https://www.youtube.com/@FoundationsBT/playlists" target="_blank" rel="noopener" style="color:#5B21B6;font-size:13px;font-weight:800;border:1px solid #8B5CF6;padding:8px 18px;border-radius:7px;display:inline-block;" set:html={t.learn.cards[0].cta} />
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-icon li-a">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#633806" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3 set:html={t.learn.cards[1].title} />
+        <p set:html={t.learn.cards[1].desc} />
+        <a href="https://www.btservant.ai/" target="_blank" rel="noopener" class="btn-link" set:html={t.learn.cards[1].cta} />
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-icon li-t">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <h3 set:html={t.learn.cards[2].title} />
+        <p set:html={t.learn.cards[2].desc} />
+        <a href="https://www.openbiblestories.org/" target="_blank" rel="noopener" class="btn-link" set:html={t.learn.cards[2].cta} />
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-icon li-b">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#014263" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <h3 set:html={t.learn.cards[3].title} />
+        <p set:html={t.learn.cards[3].desc} />
+        <a href="https://youtube.com/playlist?list=PLJRSsc2IDl00&si=DEKINUfMi14C50bf" target="_blank" rel="noopener" class="btn-link" set:html={t.learn.cards[3].cta} />
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BT SERVANT -->
+<section>
+  <div class="inner">
+    <div style="text-align:center;font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#999;margin-bottom:0.5rem;" set:html={t.coach.label} />
+    <h2 set:html={t.coach.heading} />
+    <p class="sec-sub" set:html={t.coach.desc} />
+    <!-- BT Servant dual mockup: phone + browser -->
+    <div class="bt-mockup-wrap" dir="ltr" style="display:flex;gap:2rem;align-items:flex-end;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem;">
+
+      <!-- PHONE MOCKUP -->
+      <div class="bt-mockup-phone" style="flex-shrink:0;width:200px;">
+        <div style="background:#111;border-radius:32px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,0.35);">
+          <!-- notch -->
+          <div style="background:#000;border-radius:14px;padding:8px 10px 0;overflow:hidden;">
+            <div style="background:#111;border-radius:16px 16px 0 0;height:20px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;">
+              <span style="color:#fff;font-size:9px;font-weight:700;">5:36</span>
+              <div style="display:flex;gap:3px;align-items:center;">
+                <svg width="10" height="8" viewBox="0 0 10 8"><rect x="0" y="4" width="2" height="4" fill="#fff" rx="0.5"/><rect x="3" y="2.5" width="2" height="5.5" fill="#fff" rx="0.5"/><rect x="6" y="1" width="2" height="7" fill="#fff" rx="0.5"/></svg>
+                <svg width="10" height="8" viewBox="0 0 12 10"><path d="M6 1.5 C3 1.5 1 3.5 1 5.5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M6 1.5 C9 1.5 11 3.5 11 5.5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="6" cy="8" r="1.2" fill="#fff"/></svg>
+                <svg width="18" height="8" viewBox="0 0 18 8"><rect x="0" y="1" width="15" height="6" rx="2" stroke="#fff" stroke-width="1" fill="none"/><rect x="1" y="2" width="10" height="4" rx="1" fill="#fff"/><rect x="15.5" y="2.5" width="2" height="3" rx="1" fill="#fff"/></svg>
+              </div>
+            </div>
+            <!-- screen -->
+            <div style="background:#fff;border-radius:0 0 22px 22px;overflow:hidden;">
+              <!-- chat header -->
+              <div style="background:#f7f7f7;padding:8px 10px;display:flex;align-items:center;gap:7px;border-bottom:1px solid #eee;">
+                <span style="color:#31ADE3;font-size:11px;">‹</span>
+                <div style="background:#E59D33;width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg width="11" height="13" viewBox="0 0 12 14" fill="none"><path d="M2 1h8a1 1 0 0 1 1 1v10l-4-2-4 2V2a1 1 0 0 1 1-1Z" fill="#fff"/></svg>
+                </div>
+                <div>
+                  <div style="font-size:10px;font-weight:800;color:#111;line-height:1.2;">BT Servant</div>
+                  <div style="font-size:8px;color:#888;">unfoldingWord BT Servant</div>
+                </div>
+              </div>
+              <!-- messages -->
+              <div style="background:#ece5dd;padding:8px;min-height:240px;">
+                <div style="text-align:center;margin-bottom:8px;"><span style="background:rgba(255,255,255,0.6);font-size:8px;color:#666;padding:2px 8px;border-radius:8px;" set:html={t.chat.today} /></div>
+                <div style="background:#fff;border-radius:8px 8px 8px 0;padding:8px;font-size:8px;color:#111;line-height:1.5;max-width:90%;" dir={rtl}>
+                  <span set:html={t.chat.bubble} />
+                  <div style="text-align:right;font-size:7px;color:#aaa;margin-top:4px;">5:36 PM</div>
+                </div>
+              </div>
+              <!-- input bar -->
+              <div style="background:#f0f0f0;padding:5px 8px;display:flex;align-items:center;gap:6px;border-top:1px solid #ddd;">
+                <span style="color:#888;font-size:14px;line-height:1;">+</span>
+                <div style="flex:1;background:#fff;border-radius:16px;padding:4px 8px;font-size:8px;color:#bbb;" dir={rtl} set:html={t.chat.inputPlaceholder} />
+                <div style="width:18px;height:18px;border-radius:50%;background:#E59D33;display:flex;align-items:center;justify-content:center;">
+                  <svg width="8" height="8" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#E59D33" stroke="#fff" stroke-width="1"/><path d="M3.5 5h3M5 3.5v3" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BROWSER MOCKUP -->
+      <div class="bt-mockup-browser" style="flex:1;min-width:320px;max-width:520px;background:#f8f7f5;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.18);overflow:hidden;border:1px solid #e8e3dc;">
+        <!-- chrome bar -->
+        <div style="background:#f0ede8;padding:10px 14px;display:flex;align-items:center;gap:6px;border-bottom:1px solid #e2ddd6;">
+          <span style="width:11px;height:11px;border-radius:50%;background:#FF5F57;display:inline-block;"></span>
+          <span style="width:11px;height:11px;border-radius:50%;background:#FFBD2E;display:inline-block;"></span>
+          <span style="width:11px;height:11px;border-radius:50%;background:#28CA41;display:inline-block;"></span>
+        </div>
+        <!-- app header -->
+        <div style="background:#f8f7f5;padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #e8e3dc;">
+          <div style="background:#E59D33;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="16" height="18" viewBox="0 0 12 14" fill="none"><path d="M2 1h8a1 1 0 0 1 1 1v10l-4-2-4 2V2a1 1 0 0 1 1-1Z" fill="#fff"/></svg>
+          </div>
+          <span style="font-size:16px;font-weight:800;color:#1a1a1a;flex:1;">BTS Web</span>
+          <div style="width:32px;height:32px;border-radius:50%;background:#8B6E4E;display:flex;align-items:center;justify-content:center;">
+            <span style="color:#fff;font-size:14px;font-weight:800;">B</span>
+          </div>
+        </div>
+        <!-- messages area -->
+        <div style="padding:16px;min-height:240px;display:flex;flex-direction:column;gap:12px;">
+          <!-- user message -->
+          <div style="display:flex;justify-content:flex-end;">
+            <div style="background:#e8e0d5;border-radius:18px 18px 4px 18px;padding:10px 16px;font-size:14px;color:#1a1a1a;max-width:75%;" dir={rtl} set:html={t.chat.userMessage} />
+          </div>
+          <!-- bot response -->
+          <div style="font-size:13px;color:#2a2a2a;line-height:1.7;max-width:90%;" dir={rtl} set:html={t.chat.botResponse} />
+        </div>
+        <!-- input bar -->
+        <div style="padding:10px 14px;border-top:1px solid #e8e3dc;display:flex;align-items:center;gap:10px;">
+          <div style="flex:1;border:1px solid #d8d3cc;border-radius:24px;padding:9px 16px;font-size:13px;color:#aaa;background:#fff;" dir={rtl} set:html={t.chat.browserPlaceholder} />
+          <div style="width:36px;height:36px;border-radius:50%;background:#E59D33;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+          </div>
+        </div>
+        <!-- version footer -->
+        <div style="text-align:center;padding:8px;font-size:11px;color:#aaa;">BT Servant Web v1.6.3</div>
+      </div>
+
+    </div>
+    <div style="text-align:center;">
+      <a href="https://www.btservant.ai/" target="_blank" rel="noopener" class="btn-teal" style="font-size:15px;padding:14px 40px;" set:html={t.coach.cta} />
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<div class="sec-amber">
+  <div style="text-align:center;padding:5rem 3rem;">
+    <div class="sec-label sl-lt" style="letter-spacing:2.5px;" set:html={t.church.label} />
+    <h2 class="on-amber" style="margin-bottom:2rem;" set:html={t.church.heading} />
+    <a href="#learn" class="btn-dark-inv" set:html={t.church.cta} />
+  </div>
+</div>
+
+<!-- ADDITIONAL RESOURCES -->
+<section style="padding:3.5rem 3rem;background:#F8F5F0;border-top:1px solid #EDE8E1;">
+  <div style="max-width:680px;margin:0 auto;text-align:center;">
+    <p style="font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:0.75rem;" set:html={t.deeper.label} />
+    <p style="color:#555;font-size:15px;line-height:1.75;margin-bottom:2rem;" set:html={t.deeper.desc} />
+    <div class="go-deeper-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;max-width:640px;margin:0 auto;">
+      <a href="https://translationcore.com/" target="_blank" rel="noopener" style="background:#fff;border:1px solid #DDD8D0;border-radius:12px;padding:1.5rem 1.25rem;display:block;text-decoration:none;text-align:left;">
+        <div style="font-size:15px;font-weight:800;color:#31ADE3;text-decoration:underline;text-underline-offset:3px;margin-bottom:0.4rem;" set:html={t.deeper.items[0].title} />
+        <div style="font-size:13px;color:#666;line-height:1.6;" set:html={t.deeper.items[0].desc} />
+      </a>
+      <a href="https://churchbased.bible/" target="_blank" rel="noopener" style="background:#fff;border:1px solid #DDD8D0;border-radius:12px;padding:1.5rem 1.25rem;display:block;text-decoration:none;text-align:left;">
+        <div style="font-size:15px;font-weight:800;color:#31ADE3;text-decoration:underline;text-underline-offset:3px;margin-bottom:0.4rem;" set:html={t.deeper.items[1].title} />
+        <div style="font-size:13px;color:#666;line-height:1.6;" set:html={t.deeper.items[1].desc} />
+      </a>
+    </div>
+  </div>
+</section>
+
+</Base>

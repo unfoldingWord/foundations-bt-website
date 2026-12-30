@@ -1,0 +1,15 @@
+{
+  "skipToContent": "Langsung ke konten",
+  "languageLabel": "Bahasa",
+  "nav": {
+    "framework": "Kerangka Kerja",
+    "btServant": "BT Servant",
+    "start": "Mulai Belajar"
+  },
+  "footer": {
+    "initiativePrefix": "Sebuah inisiatif dari ",
+    "initiativeSuffix": "",
+    "license": "Semua sumber daya tersedia secara bebas di bawah lisensi CC BY-SA.",
+    "contact": "Kontak"
+  }
+}

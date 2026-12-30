@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "title": "Foundations BT — La traducción bíblica comienza con la comprensión",
+    "description": "Un marco sencillo para entender la traducción bíblica: comprender, traducir y verificar. Comienza con videos gratuitos en forma de historia, una conversación guiada y un curso en video."
+  },
+  "hero": {
+    "before": "La traducción bíblica comienza con la ",
+    "highlight": "comprensión",
+    "after": "",
+    "desc": "Un marco sencillo para entender la traducción bíblica.",
+    "ctaStart": "Comenzar a aprender",
+    "ctaExplore": "Explorar el marco"
+  },
+  "why": {
+    "heading": "Todo proceso fiel de traducción bíblica se basa en tres principios fundamentales.",
+    "phases": [
+      {
+        "name": "Comprender",
+        "desc": "Conoce el significado de las Escrituras: lo que el texto significaba para su audiencia original."
+      },
+      {
+        "name": "Traducir",
+        "desc": "Comunica el significado en otro idioma de manera clara, natural y fiel."
+      },
+      {
+        "name": "Verificar",
+        "desc": "Confirma la fidelidad y aprueba el uso del lenguaje para que la comunidad confíe en la traducción."
+      }
+    ]
+  },
+  "activities": {
+    "title": "Las seis actividades del marco",
+    "items": [
+      {
+        "title": "Compartir las Escrituras",
+        "desc": "Hacer que el texto esté disponible en la lengua materna."
+      },
+      {
+        "title": "Comprender el Significado",
+        "desc": "Descubrir juntos lo que significa el texto."
+      },
+      {
+        "title": "Aprobar el Uso del Lenguaje",
+        "desc": "Asegurar que el lenguaje sea natural y claro."
+      },
+      {
+        "title": "Confirmar la Fidelidad",
+        "desc": "Verificar que la traducción refleje fielmente el significado original."
+      },
+      {
+        "title": "Comunicar el Significado",
+        "desc": "Compartir el mensaje traducido con otros."
+      },
+      {
+        "title": "Registrar la Traducción",
+        "desc": "Documentar y preservar la traducción."
+      }
+    ]
+  },
+  "learn": {
+    "heading": "Cuatro formas de empezar",
+    "cards": [
+      {
+        "title": "La Serie Tano",
+        "desc": "Descubre los fundamentos de la traducción bíblica en <em>The Tano Story Series: When the Church Translates</em>, siete videos cautivadores en forma de historia, de unos cinco minutos cada uno y disponibles en 12 idiomas.",
+        "cta": "Ver la serie"
+      },
+      {
+        "title": "BT Servant",
+        "desc": "Aprende con BT Servant mediante una conversación guiada. BT Servant te ayuda a comprender y aplicar los principios de una traducción bíblica fiel.",
+        "cta": "Probar BT Servant"
+      },
+      {
+        "title": "Open Bible Stories",
+        "desc": "Empieza con 50 historias bíblicas, desde la Creación hasta el Apocalipsis. Un recurso sencillo pero poderoso para el discipulado y la evangelización.",
+        "cta": "Explorar las historias"
+      },
+      {
+        "title": "Curso en Video de Foundations BT",
+        "desc": "Un recorrido de aprendizaje guiado en siete sesiones breves, con preguntas de reflexión y la Serie Tano. Descubrirás los principios que guían una traducción bíblica fiel.",
+        "cta": "Ver el curso"
+      }
+    ]
+  },
+  "coach": {
+    "label": "Tu guía de traducción",
+    "heading": "BT Servant",
+    "desc": "Aprende sobre la traducción bíblica mediante una conversación guiada. BT Servant te ayuda a comprender, traducir y verificar con orientación confiable, justo cuando la necesitas. Solo tienes que preguntar.<br><br>Prueba BT Servant en WhatsApp, Telegram, Signal o la web.",
+    "cta": "Probar BT Servant"
+  },
+  "chat": {
+    "today": "Hoy",
+    "bubble": "Estoy aquí para ayudarte con tareas generales de traducción bíblica. Esto es lo que puedo hacer:\n<ul style=\"padding-left:12px;margin:5px 0;list-style:disc;\"><li style=\"margin-bottom:2px;\"><strong>Resumir un pasaje:</strong> Libros, capítulos o versículos.</li><li style=\"margin-bottom:2px;\"><strong>Orientación sobre el proceso FIA:</strong> Explicar o aplicar los pasos.</li><li style=\"margin-bottom:2px;\"><strong>Ayudas de traducción:</strong> Desafíos comunes.</li><li style=\"margin-bottom:2px;\"><strong>Palabras clave:</strong> Términos clave de un pasaje.</li><li><strong>Establecer el idioma de respuesta:</strong> Elige tu idioma.</li></ul>\n¿Cuál de estas opciones te gustaría que hiciera?",
+    "inputPlaceholder": "Mensaje",
+    "userMessage": "Ayúdame a traducir Juan 3:16",
+    "botResponse": "<p style=\"margin-bottom:8px;\">¡Bienvenido! Soy <strong>BT Servant</strong>, tu asistente de traducción bíblica. 🙂</p><p style=\"margin-bottom:8px;\">¡Me encantaría ayudarte a traducir <strong>Juan 3:16</strong>!</p><p style=\"margin-bottom:8px;\">Antes de comenzar la traducción, necesito guiarte primero por la etapa de <strong>Comprender</strong>. Esta es una parte importante del proceso de traducción: necesitas comprender a fondo un pasaje antes de poder traducirlo fielmente.</p><p style=\"margin-bottom:6px;\">El proceso que utilizo se llama <strong>UTC</strong> (por sus siglas en inglés):</p><ul style=\"padding-left:20px;list-style:disc;color:#2a2a2a;\"><li>Comprender el pasaje</li><li>Traducir el pasaje</li><li>Verificar la traducción</li></ul>",
+    "browserPlaceholder": "¿Cómo puedo ayudarte hoy?"
+  },
+  "church": {
+    "label": "Únete a la iglesia global",
+    "heading": "En todo el mundo, las iglesias trabajan juntas para<br>comprender, traducir y verificar, y así compartir la Palabra de Dios.",
+    "cta": "Comenzar a aprender"
+  },
+  "deeper": {
+    "label": "¿Quieres profundizar más?",
+    "desc": "Foundations BT es solo el comienzo. Si deseas seguir aprendiendo, estos dos recursos exploran a fondo los principios y la práctica de la traducción bíblica.",
+    "items": [
+      {
+        "title": "translationCore",
+        "desc": "Herramientas y recursos para apoyar y fortalecer la calidad de la traducción bíblica."
+      },
+      {
+        "title": "Traducción Bíblica Basada en la Iglesia",
+        "desc": "Conoce más sobre el modelo de traducción bíblica basado en la iglesia y cómo las iglesias locales lideran este trabajo."
+      }
+    ]
+  }
+}

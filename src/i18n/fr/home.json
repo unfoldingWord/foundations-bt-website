@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "title": "Foundations BT — La traduction biblique commence par la compréhension",
+    "description": "Un cadre simple pour comprendre la traduction biblique : comprendre, traduire et vérifier. Commencez avec des vidéos narratives gratuites, une conversation guidée et un cours vidéo."
+  },
+  "hero": {
+    "before": "La traduction biblique commence par la ",
+    "highlight": "compréhension",
+    "after": "",
+    "desc": "Un cadre simple pour comprendre la traduction biblique.",
+    "ctaStart": "Commencer à apprendre",
+    "ctaExplore": "Découvrir le cadre"
+  },
+  "why": {
+    "heading": "Tout processus de traduction biblique fidèle repose sur trois principes fondamentaux.",
+    "phases": [
+      {
+        "name": "Comprendre",
+        "desc": "Découvrir le sens des Écritures — ce que le texte signifiait pour son public d'origine."
+      },
+      {
+        "name": "Traduire",
+        "desc": "Communiquer ce sens dans une autre langue, de façon claire, naturelle et fidèle."
+      },
+      {
+        "name": "Vérifier",
+        "desc": "Confirmer la fidélité et valider l'usage de la langue pour que la communauté fasse confiance à la traduction."
+      }
+    ]
+  },
+  "activities": {
+    "title": "Les six activités du cadre",
+    "items": [
+      {
+        "title": "Partager les Écritures",
+        "desc": "Rendre le texte disponible dans la langue maternelle."
+      },
+      {
+        "title": "Comprendre le sens",
+        "desc": "Découvrir ensemble ce que le texte signifie."
+      },
+      {
+        "title": "Valider l'usage de la langue",
+        "desc": "S'assurer que la langue est naturelle et claire."
+      },
+      {
+        "title": "Confirmer la fidélité",
+        "desc": "Vérifier que la traduction reflète fidèlement le sens original."
+      },
+      {
+        "title": "Communiquer le sens",
+        "desc": "Partager le message traduit avec d'autres."
+      },
+      {
+        "title": "Enregistrer la traduction",
+        "desc": "Documenter et conserver la traduction."
+      }
+    ]
+  },
+  "learn": {
+    "heading": "Quatre façons de commencer",
+    "cards": [
+      {
+        "title": "La série Tano",
+        "desc": "Découvrez les fondements de la traduction biblique avec <em>The Tano Story Series: When the Church Translates</em> — sept vidéos narratives captivantes d'environ cinq minutes chacune, disponibles en 12 langues.",
+        "cta": "Voir la série"
+      },
+      {
+        "title": "BT Servant",
+        "desc": "Apprenez avec BT Servant à travers une conversation guidée. BT Servant vous aide à comprendre et à appliquer les principes d'une traduction biblique fidèle.",
+        "cta": "Essayer BT Servant"
+      },
+      {
+        "title": "Open Bible Stories",
+        "desc": "Commencez avec 50 récits bibliques, de la Création à l'Apocalypse. Une ressource simple mais puissante pour la formation de disciples et l'évangélisation.",
+        "cta": "Découvrir les récits"
+      },
+      {
+        "title": "Cours vidéo Foundations BT",
+        "desc": "Un parcours guidé en sept sessions courtes, avec des questions de réflexion et la série Tano. Vous découvrirez les principes qui guident une traduction biblique fidèle.",
+        "cta": "Suivre le cours"
+      }
+    ]
+  },
+  "coach": {
+    "label": "Votre accompagnateur de traduction",
+    "heading": "BT Servant",
+    "desc": "Apprenez la traduction biblique à travers une conversation guidée. BT Servant vous aide à comprendre, traduire et vérifier avec un accompagnement fiable, au moment où vous en avez besoin. Il suffit de demander.<br><br>Essayez BT Servant sur WhatsApp, Telegram, Signal ou sur le web.",
+    "cta": "Essayer BT Servant"
+  },
+  "chat": {
+    "today": "Aujourd'hui",
+    "bubble": "Je suis là pour vous aider dans les tâches générales de traduction biblique. Voici ce que je peux faire :\n<ul style=\"padding-left:12px;margin:5px 0;list-style:disc;\"><li style=\"margin-bottom:2px;\"><strong>Résumer un passage :</strong> Livres, chapitres ou versets.</li><li style=\"margin-bottom:2px;\"><strong>Conseils sur le processus FIA :</strong> Expliquer ou appliquer les étapes.</li><li style=\"margin-bottom:2px;\"><strong>Aides à la traduction :</strong> Difficultés courantes.</li><li style=\"margin-bottom:2px;\"><strong>Mots-clés :</strong> Termes clés d'un passage.</li><li><strong>Définir la langue de réponse :</strong> Choisissez votre langue.</li></ul>\nLaquelle de ces options souhaitez-vous ?",
+    "inputPlaceholder": "Message",
+    "userMessage": "Aidez-moi à traduire Jean 3:16",
+    "botResponse": "<p style=\"margin-bottom:8px;\">Bienvenue ! Je suis <strong>BT Servant</strong>, votre assistant de traduction biblique. 🙂</p><p style=\"margin-bottom:8px;\">Je serai heureux de vous aider à traduire <strong>Jean 3:16</strong> !</p><p style=\"margin-bottom:8px;\">Avant de nous lancer dans la traduction, je dois d'abord parcourir avec vous l'étape <strong>Comprendre</strong>. C'est une partie importante du processus de traduction — vous devez comprendre en profondeur un passage avant de pouvoir le traduire fidèlement.</p><p style=\"margin-bottom:6px;\">Le processus que j'utilise s'appelle <strong>UTC</strong> (de l'anglais Understand, Translate, Check) :</p><ul style=\"padding-left:20px;list-style:disc;color:#2a2a2a;\"><li>Comprendre le passage</li><li>Traduire le passage</li><li>Vérifier la traduction</li></ul>",
+    "browserPlaceholder": "Comment puis-je vous aider aujourd'hui ?"
+  },
+  "church": {
+    "label": "Rejoignez l'Église mondiale",
+    "heading": "Partout dans le monde, des Églises collaborent pour<br>comprendre, traduire et vérifier afin de partager la Parole de Dieu.",
+    "cta": "Commencer à apprendre"
+  },
+  "deeper": {
+    "label": "Envie d'aller plus loin ?",
+    "desc": "Foundations BT n'est qu'un début. Si vous souhaitez aller plus loin, ces deux ressources approfondissent les principes et la pratique de la traduction biblique.",
+    "items": [
+      {
+        "title": "translationCore",
+        "desc": "Des outils et des ressources pour soutenir et renforcer la qualité de la traduction biblique."
+      },
+      {
+        "title": "Traduction de la Bible par l'Église locale",
+        "desc": "Découvrez ce modèle de traduction de la Bible et comment les Églises locales ouvrent la voie."
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "skipToContent": "মূল বিষয়বস্তুতে যান",
+  "languageLabel": "ভাষা",
+  "nav": {
+    "framework": "কাঠামো",
+    "btServant": "BT Servant",
+    "start": "শেখা শুরু করুন"
+  },
+  "footer": {
+    "initiativePrefix": "",
+    "initiativeSuffix": "-এর একটি উদ্যোগ",
+    "license": "সমস্ত সম্পদ CC BY-SA লাইসেন্সের অধীনে বিনামূল্যে পাওয়া যায়।",
+    "contact": "যোগাযোগ করুন"
+  }
+}

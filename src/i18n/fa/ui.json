@@ -1,0 +1,15 @@
+{
+  "skipToContent": "پرش به محتوا",
+  "languageLabel": "زبان",
+  "nav": {
+    "framework": "چارچوب",
+    "btServant": "BT Servant",
+    "start": "شروع یادگیری"
+  },
+  "footer": {
+    "initiativePrefix": "ابتکاری از ",
+    "initiativeSuffix": "",
+    "license": "همهٔ منابع تحت مجوز CC BY-SA به‌رایگان در دسترس‌اند.",
+    "contact": "تماس با ما"
+  }
+}

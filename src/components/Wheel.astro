@@ -1,0 +1,60 @@
+---
+// The understand → translate → check wheel, drawn at build time with the
+// geometry the static page's script used (it drew both wheels in the browser
+// and redrew them on every language change). main.js only adds the hover/tap
+// behaviour of the framework diagram.
+interface Props {
+  id: string;
+  labels: string[];
+  style: string;
+  /** Segment outline and centre colour: the background behind the wheel. */
+  stroke?: string;
+  center?: string;
+  /** The segment highlighted before anyone interacts (framework wheel only). */
+  active?: number;
+}
+const { id, labels, style, stroke = '#fff', center = '#fff', active } = Astro.props;
+
+const CX = 250, CY = 252, RO = 192, RI = 95, RM = (RO + RI) / 2;
+const p2c = (r: number, a: number) => {
+  const rad = ((a - 90) * Math.PI) / 180;
+  return { x: CX + r * Math.cos(rad), y: CY + r * Math.sin(rad) };
+};
+const f = (p: { x: number; y: number }) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+function segPath(s: number, e: number) {
+  const hb = 11, ht = 15, hw = 18;
+  const eB = e - hb, laf = eB - s > 180 ? 1 : 0;
+  return `M${f(p2c(RO, s))} A${RO},${RO} 0 ${laf} 1 ${f(p2c(RO, eB))} L${f(p2c(RO + hw, eB))} L${f(p2c(RM, e + ht))} L${f(p2c(RI - hw, eB))} L${f(p2c(RI, eB))} A${RI},${RI} 0 ${laf} 0 ${f(p2c(RI, s))} L${f(p2c(RM, s + ht))} Z`;
+}
+// 24px as designed; a label too long for its segment (Indonesian
+// "Menerjemahkan") shrinks to stay inside it. The top segment has more room,
+// and the left one is the narrowest at its label's height (Dutch "Controleren").
+function labelSize(text: string, i: number) {
+  const chars = [...text.replace(/\p{M}/gu, '')].length;
+  const room = i === 0 ? 220 : i === 2 && chars > 10 ? 110 : 130;
+  return Math.min(24, Math.round(((room / 0.57) / Math.max(chars, 1)) * 10) / 10);
+}
+const SEGS = [
+  { fill: '#70C9CC', s: -55, e: 65, la: 0, na: 48 },
+  { fill: '#E59D33', s: 65, e: 185, la: 125, na: 168 },
+  { fill: '#31ADE3', s: 185, e: 305, la: 245, na: 288 },
+];
+const segs = SEGS.map((s, i) => ({ ...s, d: segPath(s.s, s.e), lp: p2c(RM, s.la), np: p2c(RM, s.na), label: labels[i], size: labelSize(labels[i], i) }));
+const state = (i: number) =>
+  active === undefined ? '' : i === active ? `opacity:1;filter:drop-shadow(0 0 12px ${SEGS[i].fill}AA);` : 'opacity:0.5;';
+---
+<svg id={id} viewBox="0 0 500 500" style={style}>
+  <circle cx={CX} cy={CY} r={RI - 4} fill={center} />
+  {segs.map((s, i) => <path d={s.d} fill={s.fill} stroke={stroke} stroke-width="7" stroke-linejoin="round" style={`paint-order:stroke;${state(i)}`} class="wheel-seg" data-seg={i} />)}
+  {segs.map((s, i) => (
+    <g class="seg-txt" style="pointer-events:none;">
+      <text x={s.lp.x.toFixed(1)} y={s.lp.y.toFixed(1)} text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size={s.size} font-weight="800">{s.label}</text>
+      <text x={s.np.x.toFixed(1)} y={s.np.y.toFixed(1)} text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="50" font-weight="300">{i + 1}</text>
+    </g>
+  ))}
+  <g stroke="#ECECEC" stroke-width="8" stroke-linejoin="round" style="pointer-events:none;">
+    <path d="M250,200 L302,229 L250,258 L198,229 Z" fill="#70C9CC" />
+    <path d="M198,229 L250,258 L250,316 L198,287 Z" fill="#31ADE3" />
+    <path d="M302,229 L250,258 L250,316 L302,287 Z" fill="#E59D33" />
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+{
+  "skipToContent": "Ruka hadi maudhui",
+  "languageLabel": "Lugha",
+  "nav": {
+    "framework": "Mfumo",
+    "btServant": "BT Servant",
+    "start": "Anza Kujifunza"
+  },
+  "footer": {
+    "initiativePrefix": "Mpango wa ",
+    "initiativeSuffix": "",
+    "license": "Rasilimali zote zinapatikana bure chini ya leseni ya CC BY-SA.",
+    "contact": "Wasiliana Nasi"
+  }
+}
