@@ -10,7 +10,8 @@
 //             via = [{ u, set, x, y, z, f, sy }] extra camera keys (set-local when `set` is given; {d:{...}, m:{...}} per aspect)
 //             cross = progress at which the doorway or window is crossed (default: from the distances)
 // tod         [when, name or 0..6]; when = '<section id>:<progress>' | 'c03:<progress>' | seconds
-// look        [when, { mountains, hills, lights, sun: [x], moon: [x, y] }] backdrop accents
+// look        [when, { mint, mountains, hills, lights, sun: [x], moon: [x, y] }] backdrop accents; eased from key to key.
+//             Give every key the same names: a name left out takes the value of the neighbouring key.
 export default {
   fps: 24,
   sets: [
@@ -53,5 +54,18 @@ export default {
     ['overture:0', 'morning'], ['mai:0', 0.35], ['table:0.3', 'midday'], ['team:0.9', 1.15], ['translate:0.4', 'afternoon'],
     ['check:0.8', 2.15], ['tea:0.3', 'golden'], ['tea:0.8', 3.1], ['c08:0.6', 'dusk'], ['celebrate:0.25', 'night'], ['celebrate:0.8', 5.1], ['onward:0.2', 'deepNight'],
   ],
-  look: [],
+  look: [                                                                    // the sun stays on the left, where the painted light comes from
+    ['overture:0', { mint: 0.75, hills: 0.95, mountains: 1, sun: [-400] }],   // blue-green far hills for the bay
+    ['overture:1', { mint: 0.75, hills: 0.95, mountains: 1, sun: [-400] }],
+    ['church:0', { mint: 0.55, hills: 1, mountains: 1, sun: [-400] }],   // the far shore of the same bay
+    ['church:1', { mint: 0.55, hills: 1, mountains: 1, sun: [-400] }],
+    ['mai:0', { mint: 0, hills: 1, mountains: 1, sun: [-400] }],   // yellow-green country
+    ['team:0', { mint: 0, hills: 1, mountains: 1, sun: [-400] }],
+    ['c05:0.1', { mint: 0.5, hills: 1, mountains: 1, sun: [-400] }],   // the shore of team, then the bay of translate
+    ['c06:0', { mint: 0.5, hills: 1, mountains: 1, sun: [-400] }],
+    ['check:0', { mint: 0, hills: 1, mountains: 1, sun: [-400] }],
+    ['tea:0', { mint: 0, hills: 1, mountains: 0.75, sun: [-400] }],   // lower mountains leave room for the evening sky
+    ['c08:0.6', { mint: 0, hills: 1, mountains: 0.75, sun: [-400] }],
+    ['c09:0', { mint: 0, hills: 1, mountains: 1, sun: [-400] }],   // full height again: the stars of onward follow this skyline
+  ],
 };

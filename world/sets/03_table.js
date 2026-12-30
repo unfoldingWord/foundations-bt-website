@@ -61,7 +61,7 @@ export default function (S) {
     if (q.flow > 0.01) K.waterStream(ctx, now[0], K.lerp(now[1], top, q.tail), gx, K.lerp(now[1], top + GS * 2, q.head), { t: env.t, w: s(14), color: '#6CCBE0' });
     K.props.glass(ctx, P, gx, gy, GS, { level: q.level, t: env.t, stir: q.flow * q.head });
     K.person(ctx, P, mx, my, mh, me(tip));
-    who(ctx, P, TZ, 898, 950, 'maiWoman', { pose: 'sit+cup', prop: 'cup', view: 'side', dir: 1, t: env.t, cushion: '#C2607C', headTilt: 9, look: 0.6, expr: DOWN('smile') });
+    who(ctx, P, TZ, 950 - M(env, 52), 950, 'maiWoman', { pose: 'sit+cup', prop: 'cup', view: 'side', dir: 1, t: env.t, cushion: '#C2607C', headTilt: 9, look: 0.6, expr: DOWN('smile') });
   });
   S.layer(1150, 'lamp', (ctx, P, env) => K.hangLamp(ctx, P, ...at(1150, 806, 8), 2.3 * sz(1150), { t: env.t }));
   // things on the floor nearer to the door: passed on the way in, and what lies under the words in 9:16
@@ -75,9 +75,9 @@ export default function (S) {
     P.blob(ctx, ...q(0, 612), 270, 40, '#5E3420', 0.35);
     P.fill(ctx, band(560, 665, -1, 1), '#2A7F78', { mottle: 0.5, streak: 0.4, inner: (c) => { for (const [a, b, col] of [[568, 575, '#F0D2A0'], [580, 596, '#A8425E'], [602, 606, '#F0D2A0'], [615, 619, '#F0D2A0'], [626, 642, '#A8425E'], [648, 655, '#F0D2A0']]) { c.fillStyle = col; c.fill(band(a, b, -2, 2)); } } });
   }, { near: 24 });
-  S.layer(700, 'sandals', (ctx, P) => {                        // left at the door
-    const k = 1000 / 700, one = (X, Y, a, c) => { ctx.save(); ctx.translate(X, Y); ctx.scale(k, k * 0.62); ctx.rotate(a); P.blob(ctx, 2, 4, 15, 31, '#4E2A1E', 0.4); P.fill(ctx, K.spline([[-9, -21], [0, -29], [10, -21], [8, 3], [8, 23], [0, 29], [-8, 23], [-7, 2]], true, 0.9), c, { mottle: 0.5, inner: (q) => P.blob(q, -2, -12, 6, 10, K.light(c, 0.4), 0.6) }); P.fill(ctx, K.spline([[-11, -6], [0, -17], [12, -6], [11, 2], [0, -9], [-10, 2]], true, 0.6), K.dark(c, 0.5), { mottle: 0.4 }); ctx.restore(); };
-    for (const [x, y, a, c] of [[70, 0, 0.12, '#5E3A5E'], [102, 3, 0.02, '#5E3A5E'], [160, 18, -0.2, '#8A3A55'], [193, 12, -0.06, '#8A3A55'], [252, -2, 0.1, '#7A4A2E'], [286, 4, 0.24, '#7A4A2E']]) one(fl(700, x + 34)[0], fl(700, x)[1] + y * k, a, c);
+  S.layer(700, 'sandals', (ctx, P) => {                        // left at the door, lying on the mat
+    const k = 1000 / 700, one = (X, Y, a, c) => { ctx.save(); ctx.translate(X, Y); ctx.scale(k, k * 0.42); ctx.rotate(a); P.blob(ctx, 2, 4, 15, 31, '#4E2A1E', 0.4); P.fill(ctx, K.spline([[-9, -21], [0, -29], [10, -21], [8, 3], [8, 23], [0, 29], [-8, 23], [-7, 2]], true, 0.9), c, { mottle: 0.5, inner: (q) => P.blob(q, -2, -12, 6, 10, K.light(c, 0.4), 0.6) }); P.fill(ctx, K.spline([[-11, -6], [0, -17], [12, -6], [11, 2], [0, -9], [-10, 2]], true, 0.6), K.dark(c, 0.5), { mottle: 0.4 }); ctx.restore(); };
+    for (const [x, y, a, c] of [[70, 0, 0.12, '#5E3A5E'], [102, 3, 0.02, '#5E3A5E'], [160, 8, -0.2, '#8A3A55'], [193, 4, -0.06, '#8A3A55'], [252, -2, 0.1, '#7A4A2E'], [286, 4, 0.24, '#7A4A2E']]) one(fl(700, x + 34)[0], fl(616, 0)[1] + y * k * 0.7, a, c);
   }, { near: 24 });
   S.layer(560, 'jars', (ctx, P) => {                           // by the door: 9:16 sees much floor on the way in; they are out of the picture at the hero shot
     const k = 1000 / 560, at2 = (x, z) => [fl(560, x)[0], fl(z, 0)[1]];
@@ -91,14 +91,15 @@ export default function (S) {
   S.layer(1000, 'air', (ctx, P, env) => K.dust(ctx, ...at(1000, 800, 200), 700 * sz(1000), 500 * sz(1000), env.t, { alpha: 0.4, size: 1.3 }));
 
   // from outside in the sun the room looks dark; it opens to the eye as the camera comes near (and until then the four on the road are not seen twice)
-  const shade = (env) => 1 - (env.aspect === 'm' ? K.smooth(0.61, 0.74, env.into) : K.smooth(0.56, 0.7, env.into));
+  const shade = (env) => 1 - (env.aspect === 'm' ? K.smooth(0.61, 0.74, env.into) : K.smooth(0.59, 0.71, env.into));
   S.layer(40, 'shade', (ctx, P, env) => { ctx.save(); ctx.globalAlpha *= shade(env); ctx.fillStyle = '#7A4636'; ctx.fillRect(-9000, -9000, 20000, 20000); ctx.restore(); }, { dist: 1000, when: (env) => shade(env) > 0.004 });
 
   S.shot('d', 'in', { x: 4, y: -6, z: 200 });
   S.shot('d', 'hero', { ...CAM, x: 30, z: 458 });
-  S.shot('d', 'rise', { x: 190, y: -196, z: 660, sy: -0.05 }, 0.87);   // up over their heads first, then forward
+  S.shot('d', 'hold', { x: 42, y: -6, z: 495, sy: -0.083 });
+  S.shot('d', 'rise', { x: 190, y: -52, z: 704, sy: -0.09 }, 0.906);   // forward at eye level, all faces in the picture, then quickly up over them: every face passes the edge within a third of a second
   S.shot('d', 'out', { x: 330, y: -225, z: 1100, sy: 0 });
-  S.shot('m', 'in', { x: 60, y: -6, z: 200, sy: -0.1 });
+  S.shot('m', 'in', { x: 135, y: -6, z: 265, sy: -0.1 });
   S.shot('m', 'hero', { x: 214, y: 0, z: 382, sy: -0.13 });
   S.shot('m', 'rise', { x: 285, y: -200, z: 610, sy: -0.09 }, 0.87);
   S.shot('m', 'out', { x: 330, y: -232, z: 1100, sy: 0 });
