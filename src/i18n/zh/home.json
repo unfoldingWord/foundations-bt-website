@@ -1,13 +1,13 @@
 {
   "meta": {
     "title": "Foundations BT — 圣经翻译始于理解",
-    "description": "一个简单易懂的框架，帮助你理解圣经翻译：理解、翻译和核查。你可以从免费的故事视频、引导式对话和视频课程开始学习。"
+    "description": "一个简单的框架，帮助你理解圣经翻译：理解、翻译和核查。你可以从免费的故事视频、引导式对话和视频课程开始学习。"
   },
   "hero": {
     "before": "圣经翻译始于",
     "highlight": "理解",
     "after": "",
-    "desc": "一个简单易懂的圣经翻译框架。",
+    "desc": "一个简单的框架，帮助你理解圣经翻译。",
     "ctaStart": "开始学习",
     "ctaExplore": "探索框架"
   },
@@ -67,17 +67,17 @@
       },
       {
         "title": "BT Servant",
-        "desc": "通过引导式对话与 BT Servant 一起学习。BT Servant 帮助你理解并应用忠实圣经翻译的原则。",
+        "desc": "通过引导式对话与 BT Servant 一起学习。BT Servant 帮助你理解并应用忠实翻译圣经的原则。",
         "cta": "试用 BT Servant"
       },
       {
-        "title": "开放圣经故事",
-        "desc": "从创世记到启示录，共50个圣经故事。是门徒训练和传福音的简单而有力的资源。",
+        "title": "Open Bible Stories",
+        "desc": "先从50个圣经故事入手，内容从创世到启示录。这是一份简单而有力的资源，可用于门徒训练和传福音。",
         "cta": "浏览故事"
       },
       {
         "title": "Foundations BT 视频课程",
-        "desc": "由七节短课、反思问题和塔诺故事系列组成的引导式学习之旅。你将发现指导忠实圣经翻译的各项原则。",
+        "desc": "由七节短课、思考题和塔诺故事系列组成的引导式学习之旅。你将认识忠实翻译圣经的各项指导原则。",
         "cta": "观看课程"
       }
     ]
@@ -85,20 +85,20 @@
   "coach": {
     "label": "你的翻译教练",
     "heading": "BT Servant",
-    "desc": "通过引导式对话学习圣经翻译。BT Servant 在你需要的时候，以可信赖的指导帮助你理解、翻译和核查。尽管开口询问。<br><br>可在 WhatsApp、Telegram、Signal 或网页上试用 BT Servant。",
+    "desc": "通过引导式对话学习圣经翻译。BT Servant 在你需要的时候，以可信赖的指导帮助你理解、翻译和核查。尽管问吧。<br><br>可在 WhatsApp、Telegram、Signal 或网页上试用 BT Servant。",
     "cta": "试用 BT Servant"
   },
   "chat": {
     "today": "今天",
-    "bubble": "我在这里协助处理一般的圣经翻译任务。以下是我能做的：\n<ul style=\"padding-left:12px;margin:5px 0;list-style:disc;\"><li style=\"margin-bottom:2px;\"><strong>总结经文：</strong> 书卷、章节或经文。</li><li style=\"margin-bottom:2px;\"><strong>FIA 流程指导：</strong> 讲解或应用相关步骤。</li><li style=\"margin-bottom:2px;\"><strong>翻译帮助：</strong> 常见的翻译难题。</li><li style=\"margin-bottom:2px;\"><strong>关键词：</strong> 经文中的关键术语。</li><li><strong>设置回复语言：</strong> 选择你的语言。</li></ul>\n你想让我做哪一项？",
+    "bubble": "我可以协助你完成一般的圣经翻译工作。以下是我能做的：\n<ul style=\"padding-left:12px;margin:5px 0;list-style:disc;\"><li style=\"margin-bottom:2px;\"><strong>总结经文：</strong>书卷、章或节。</li><li style=\"margin-bottom:2px;\"><strong>FIA 流程指导：</strong>讲解或应用相关步骤。</li><li style=\"margin-bottom:2px;\"><strong>翻译辅助：</strong>常见的翻译难题。</li><li style=\"margin-bottom:2px;\"><strong>关键词：</strong>经文中的关键术语。</li><li><strong>设置回复语言：</strong>选择你的语言。</li></ul>\n你想让我做哪一项？",
     "inputPlaceholder": "消息",
     "userMessage": "帮我翻译约翰福音3:16",
-    "botResponse": "<p style=\"margin-bottom:8px;\">欢迎！我是 <strong>BT Servant</strong>，你的圣经翻译助手。🙂</p><p style=\"margin-bottom:8px;\">我很乐意帮你翻译 <strong>约翰福音3:16</strong>！</p><p style=\"margin-bottom:8px;\">在开始翻译之前，我需要先带你了解<strong>理解</strong>这个阶段。这是翻译过程中重要的一环——在能够忠实翻译一段经文之前，你需要先深入理解它。</p><p style=\"margin-bottom:6px;\">我使用的流程叫做 <strong>UTC</strong>：</p><ul style=\"padding-left:20px;list-style:disc;color:#2a2a2a;\"><li>理解经文</li><li>翻译经文</li><li>核查译文</li></ul>",
-    "browserPlaceholder": "今天我能帮你什么？"
+    "botResponse": "<p style=\"margin-bottom:8px;\">欢迎！我是 <strong>BT Servant</strong>，你的圣经翻译助手。🙂</p><p style=\"margin-bottom:8px;\">我很乐意帮你翻译<strong>约翰福音3:16</strong>！</p><p style=\"margin-bottom:8px;\">在开始翻译之前，我需要先带你走过<strong>理解</strong>这个阶段。这是翻译过程中重要的一环——在能够忠实翻译一段经文之前，你需要先深入理解它。</p><p style=\"margin-bottom:6px;\">我使用的流程叫做 <strong>UTC</strong>（英文 Understand、Translate、Check 的首字母）：</p><ul style=\"padding-left:20px;list-style:disc;color:#2a2a2a;\"><li>理解经文</li><li>翻译经文</li><li>核查译文</li></ul>",
+    "browserPlaceholder": "今天有什么可以帮你的？"
   },
   "church": {
     "label": "加入全球教会",
-    "heading": "世界各地的教会正携手合作，<br>通过理解、翻译和核查来分享上帝的话语。",
+    "heading": "世界各地的教会正携手合作，<br>通过理解、翻译和核查来分享神的话语。",
     "cta": "开始学习"
   },
   "deeper": {
@@ -110,8 +110,8 @@
         "desc": "支持并提升圣经翻译质量的工具与资源。"
       },
       {
-        "title": "教会主导的圣经翻译",
-        "desc": "了解以教会为中心的翻译模式，以及本地教会如何引领这项事工。"
+        "title": "以教会为本的圣经翻译",
+        "desc": "进一步了解以教会为本的圣经翻译模式，以及本地教会如何引领这项事工。"
       }
     ]
   }

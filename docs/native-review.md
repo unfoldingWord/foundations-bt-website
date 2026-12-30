@@ -18,17 +18,8 @@ Read the **Current** column as a speaker, not against the English. Strings marke
 |---|---|---|
 | (none yet) | | |
 
-## Questions for reviewers
+## AI review, December 2026
 
-An AI review in December 2026 raised these about strings that came from the previous site. They were **not** changed.
+All 17 translated locales were reviewed and edited by AI against the wording on churchbased.bible, openbiblestories.org, btservant.ai and translationcore.com (Amharic and Assamese have no edition there, so they were checked against common church vocabulary instead). This does not replace a native review. [translation-review.md](translation-review.md) records, per locale, the form of address, the terms used against the reference sites, every string changed and why, and the questions that only a native reader can settle. Start a native review from that list.
 
-- **ru** `activities.title` says "six stages" rather than "six activities"; `deeper.items[1].title` reads as "ecclesiastical" rather than "church-based".
-- **ar** `deeper.items[1].title`: the same "ecclesiastical" nuance.
-- **zh** `hero.desc` loses "for understanding"; `learn.cards[2].desc` says Genesis, not Creation, to Revelation.
-- **id, hi** `chat.bubble`, last line, asks what the user wants to do rather than what they want the assistant to do.
-- **sw** `learn.cards[0].title`: "Hadithi za Tano" can read as "stories of five".
-- **as** `church.*` uses words that suggest the church building; `deeper.items[0].desc` says "standard" where the English says "quality".
-- **bn** the Check phase has one name in `why.phases` and another in `coach`, `chat` and `church`.
-- **am** mixes informal and polite address.
-
-For the new locales: **my** first (is "သစ္စာရှိသော" right for a faithful translation?), **ur** "برادری" for community, **nl** "Controleren" for the Check phase, and in all five, the UTC initials do not match the translated phase names.
+The questions this file used to list were handled in that pass or carried into that document.
