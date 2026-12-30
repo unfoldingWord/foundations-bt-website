@@ -18,7 +18,7 @@ export const DEFINITION =
 
 /** When the page's content last changed (YYYY-MM-DD): the WebPage
  *  dateModified and the sitemap lastmod. Update it when the copy changes. */
-export const PAGE_UPDATED = { home: '2026-12-29' } as const;
+export const PAGE_UPDATED = { home: '2026-12-30' } as const;
 
 /** English copy (src/i18n/en/), for the English-only machine-readable files. */
 export const EN = content<any>('en', 'home');

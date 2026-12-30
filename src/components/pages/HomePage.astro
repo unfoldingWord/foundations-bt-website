@@ -4,10 +4,17 @@
 // src/i18n/{locale}/home.json and the two wheels are drawn at build time by
 // Wheel.astro. The anchors #explore-the-framework and #learn are linked from
 // other sites (openbiblestories.org): keep them.
+//
+// The page opens with the Tano scroll world (World.astro), which carries the
+// <h1> and the two buttons the hero used to. The hero's wheel now opens the
+// section that follows it.
 import Base from '../../layouts/Base.astro';
 import Wheel from '../Wheel.astro';
+import World from '../World.astro';
 import { byCode } from '../../i18n/config';
 import { content } from '../../i18n/content';
+import { loadFilm } from '../../lib/world';
+import { storyParts } from '../../lib/story';
 
 interface Props { locale: string }
 const { locale } = Astro.props;
@@ -16,23 +23,24 @@ const wheelLabels: string[] = t.why.phases.map((p: any) => p.name);
 // The framework diagram and the chat mockups keep a left-to-right layout in
 // every language; the text inside them follows the language.
 const rtl = byCode(locale).dir === 'rtl' ? 'rtl' : undefined;
+// The one picture the first screen needs: the first frame of the film, in the
+// orientation the visitor is holding.
+const opening = loadFilm().sections[0].first;
 ---
-<Base locale={locale} slug="home" title={t.meta.title} description={t.meta.description} ogImageAlt={`Foundations BT: ${wheelLabels.join(', ')}`}>
+<Base locale={locale} slug="home" title={t.meta.title} description={t.meta.description} ogImageAlt={`Foundations BT: ${wheelLabels.join(', ')}`} parts={storyParts(locale, Astro.site!)}>
+<Fragment slot="head">
+<link rel="preload" as="image" href={opening.d} media="(orientation: landscape)" fetchpriority="high" />
+<link rel="preload" as="image" href={opening.m} media="(orientation: portrait)" fetchpriority="high" />
+<link rel="stylesheet" href="/assets/css/world.css" />
+</Fragment>
 
-<!-- HERO -->
-<section class="hero">
-  <h1><span set:html={t.hero.before} /><span style="color:#31ADE3;" set:html={t.hero.highlight} /><span set:html={t.hero.after} /></h1>
-  <Wheel id="hero-wheel" labels={wheelLabels} style="width:100%;max-width:580px;display:block;margin:2rem auto 1.5rem;" stroke="#014263" center="#014263" />
-  <p class="hero-desc" set:html={t.hero.desc} />
-  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem;">
-    <a href="#learn" class="btn-primary" set:html={t.hero.ctaStart} />
-    <a href="#explore-the-framework" class="btn-secondary" set:html={t.hero.ctaExplore} />
-  </div>
-</section>
+<!-- THE TANO STORY: a scroll world (replaces the hero; keeps its h1 and buttons) -->
+<World locale={locale} after="the-framework" />
 
-<!-- WHY THE WHEEL MATTERS -->
-<section>
+<!-- WHY THE WHEEL MATTERS (opens with the wheel that was in the hero) -->
+<section id="the-framework">
   <div class="inner">
+    <Wheel id="hero-wheel" labels={wheelLabels} style="width:100%;max-width:460px;display:block;margin:0 auto 2rem;" />
     <h2 style="margin-bottom:2.5rem;" set:html={t.why.heading} />
     <div class="why-cards">
       <div class="why-card wc-t">

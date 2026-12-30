@@ -5,6 +5,7 @@ import {
   EN, EN_UI, LEARN_URLS, DEEPER_URLS, PHASE_ACTIVITIES, PAGE_UPDATED, plainText,
 } from '../data/site';
 import { locales, defaultLocale, localePath } from '../i18n/config';
+import { story } from './story';
 
 export function textResponse(body: string): Response {
   return new Response(body, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
@@ -19,6 +20,30 @@ const framework = () =>
     })
     .join('\n');
 const learn = () => EN.learn.cards.map((c: any, i: number) => `- [${c.title}](${LEARN_URLS[i]}): ${plainText(c.desc)}`).join('\n');
+// The Tano story, the scroll world at the top of the page: every section's
+// words, its still picture and, for the seven episodes, the video.
+const storyHeading = (s: { eyebrow: string; title: string }) => `${s.eyebrow}: ${s.title}`;
+const storyFull = () =>
+  story('en')
+    .slice(1)
+    .map((s) =>
+      [
+        `### ${storyHeading(s)}`,
+        `![${s.label}](${s.image})`,
+        s.body,
+        s.tags.length ? s.tags.join(' · ') : '',
+        s.video ? `[${plainText(EN.world.watch)}](${s.video})` : '',
+      ]
+        .filter(Boolean)
+        .join('\n\n')
+    )
+    .join('\n\n');
+const storyEpisodes = () =>
+  story('en')
+    .filter((s) => s.video)
+    .map((s) => `- [${storyHeading(s)}](${s.video}): ${s.body}`)
+    .join('\n');
+
 const deeper = () => EN.deeper.items.map((d: any, i: number) => `- [${d.title}](${DEEPER_URLS[i]}): ${plainText(d.desc)}`).join('\n');
 
 export function homeMarkdown(): string {
@@ -29,6 +54,12 @@ export function homeMarkdown(): string {
 URL: ${url('/')} — last updated ${PAGE_UPDATED.home} — publisher: ${PUBLISHER_NAME}
 
 ${plainText(EN.hero.desc)}
+
+## ${plainText(EN.world.railLabel)}
+
+${story('en')[0].body}
+
+${storyFull()}
 
 ## The framework
 
@@ -75,6 +106,12 @@ The page is published in ${locales.length} languages. English is at the root; th
     .filter((l) => l.code !== defaultLocale)
     .map((l) => `[${l.name}](${url(localePath(l.code, 'home'))})`)
     .join(', ')}. This file and /llms-full.txt are in English.
+
+## ${plainText(EN.world.railLabel)}
+
+${story('en')[0].body} The page tells the story in ten scenes; seven of them are the episodes of the video series:
+
+${storyEpisodes()}
 
 ## The framework
 
