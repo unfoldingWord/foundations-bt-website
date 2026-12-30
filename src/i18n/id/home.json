@@ -12,7 +12,7 @@
     "ctaExplore": "Jelajahi Kerangka Kerja"
   },
   "why": {
-    "heading": "Setiap proses penerjemahan Alkitab yang setia dibangun atas tiga prinsip dasar.",
+    "heading": "Setiap proses penerjemahan Alkitab yang setia dibangun di atas tiga prinsip dasar.",
     "phases": [
       {
         "name": "Memahami",
@@ -24,7 +24,7 @@
       },
       {
         "name": "Memeriksa",
-        "desc": "Pastikan kesetiaan terjemahan dan sahkan penggunaan bahasanya, sehingga komunitas mempercayai terjemahan tersebut."
+        "desc": "Pastikan kesetiaan terjemahan dan sahkan penggunaan bahasanya, sehingga komunitas memercayai terjemahan tersebut."
       }
     ]
   },
@@ -62,7 +62,7 @@
     "cards": [
       {
         "title": "Seri Cerita Tano",
-        "desc": "Temukan dasar-dasar penerjemahan Alkitab melalui <em>The Tano Story Series: When the Church Translates</em> — tujuh video berbasis cerita yang menarik, masing-masing sekitar lima menit, tersedia dalam 12 bahasa.",
+        "desc": "Temukan dasar-dasar penerjemahan Alkitab melalui <em>The Tano Story Series: When the Church Translates</em> — tujuh video cerita yang menarik, masing-masing sekitar lima menit, tersedia dalam 12 bahasa.",
         "cta": "Tonton Serinya"
       },
       {
@@ -73,28 +73,28 @@
       {
         "title": "Open Bible Stories",
         "desc": "Mulailah dengan 50 kisah Alkitab dari Penciptaan hingga Wahyu. Sumber daya yang sederhana namun kuat untuk pemuridan dan penginjilan.",
-        "cta": "Jelajahi Kisah-kisahnya"
+        "cta": "Jelajahi Kisah-Kisahnya"
       },
       {
         "title": "Kursus Video Foundations BT",
-        "desc": "Perjalanan belajar terpandu tujuh sesi dengan sesi singkat, pertanyaan renungan, dan Seri Cerita Tano. Anda akan menemukan prinsip-prinsip yang memandu penerjemahan Alkitab yang setia.",
-        "cta": "Tonton Kursusnya"
+        "desc": "Perjalanan belajar terpandu dalam tujuh sesi singkat, dengan pertanyaan renungan dan Seri Cerita Tano. Anda akan menemukan prinsip-prinsip yang memandu penerjemahan Alkitab yang setia.",
+        "cta": "Ikuti Kursusnya"
       }
     ]
   },
   "coach": {
     "label": "Pelatih Penerjemahan Anda",
     "heading": "BT Servant",
-    "desc": "Pelajari penerjemahan Alkitab melalui percakapan terpandu. BT Servant membantu Anda memahami, menerjemahkan, dan memeriksa dengan bimbingan yang dapat dipercaya, kapan pun Anda membutuhkannya. Tinggal tanya.<br><br>Coba BT Servant di WhatsApp, Telegram, Signal, atau web.",
+    "desc": "Pelajari penerjemahan Alkitab melalui percakapan terpandu. BT Servant membantu Anda memahami, menerjemahkan, dan memeriksa dengan bimbingan tepercaya, tepat saat Anda membutuhkannya. Tanyakan saja.<br><br>Coba BT Servant di WhatsApp, Telegram, Signal, atau web.",
     "cta": "Coba BT Servant"
   },
   "chat": {
     "today": "Hari ini",
-    "bubble": "Saya di sini untuk membantu tugas-tugas umum penerjemahan Alkitab. Berikut yang bisa saya lakukan:\n<ul style=\"padding-left:12px;margin:5px 0;list-style:disc;\"><li style=\"margin-bottom:2px;\"><strong>Meringkas suatu bagian:</strong> Kitab, pasal, atau ayat.</li><li style=\"margin-bottom:2px;\"><strong>Panduan proses FIA:</strong> Menjelaskan atau menerapkan langkah-langkah.</li><li style=\"margin-bottom:2px;\"><strong>Bantuan penerjemahan:</strong> Tantangan umum.</li><li style=\"margin-bottom:2px;\"><strong>Kata kunci:</strong> Istilah penting dalam suatu bagian.</li><li><strong>Atur bahasa respons:</strong> Pilih bahasa Anda.</li></ul>\nMana dari pilihan ini yang ingin Anda lakukan?",
+    "bubble": "Saya di sini untuk membantu tugas-tugas umum penerjemahan Alkitab. Berikut yang bisa saya lakukan:\n<ul style=\"padding-left:12px;margin:5px 0;list-style:disc;\"><li style=\"margin-bottom:2px;\"><strong>Meringkas suatu bagian Alkitab:</strong> Kitab, pasal, atau ayat.</li><li style=\"margin-bottom:2px;\"><strong>Panduan proses FIA:</strong> Menjelaskan atau menerapkan langkah-langkahnya.</li><li style=\"margin-bottom:2px;\"><strong>Bantuan penerjemahan:</strong> Tantangan umum.</li><li style=\"margin-bottom:2px;\"><strong>Kata kunci:</strong> Istilah penting dalam suatu bagian.</li><li><strong>Mengatur bahasa jawaban:</strong> Pilih bahasa Anda.</li></ul>\nMana di antara pilihan ini yang Anda ingin saya lakukan?",
     "inputPlaceholder": "Pesan",
     "userMessage": "Bantu saya menerjemahkan Yohanes 3:16",
-    "botResponse": "<p style=\"margin-bottom:8px;\">Selamat datang! Saya <strong>BT Servant</strong>, asisten penerjemahan Alkitab Anda. 🙂</p><p style=\"margin-bottom:8px;\">Saya ingin membantu Anda menerjemahkan <strong>Yohanes 3:16</strong>!</p><p style=\"margin-bottom:8px;\">Sebelum kita mulai menerjemahkan, saya perlu memandu Anda melalui tahap <strong>Memahami</strong> terlebih dahulu. Ini adalah bagian penting dari proses penerjemahan — Anda perlu memahami suatu bagian secara mendalam sebelum dapat menerjemahkannya dengan setia.</p><p style=\"margin-bottom:6px;\">Proses yang saya gunakan disebut <strong>UTC</strong>:</p><ul style=\"padding-left:20px;list-style:disc;color:#2a2a2a;\"><li>Memahami bagian tersebut</li><li>Menerjemahkan bagian tersebut</li><li>Memeriksa terjemahan</li></ul>",
-    "browserPlaceholder": "Bagaimana saya bisa membantu Anda hari ini?"
+    "botResponse": "<p style=\"margin-bottom:8px;\">Selamat datang! Saya <strong>BT Servant</strong>, asisten penerjemahan Alkitab Anda. 🙂</p><p style=\"margin-bottom:8px;\">Dengan senang hati saya akan membantu Anda menerjemahkan <strong>Yohanes 3:16</strong>!</p><p style=\"margin-bottom:8px;\">Sebelum kita mulai menerjemahkan, saya perlu memandu Anda melalui tahap <strong>Memahami</strong> terlebih dahulu. Ini adalah langkah penting dalam proses penerjemahan — Anda perlu memahami suatu bagian Alkitab secara mendalam sebelum dapat menerjemahkannya dengan setia.</p><p style=\"margin-bottom:6px;\">Proses yang saya gunakan disebut <strong>UTC</strong> (dari bahasa Inggris: Understand, Translate, Check):</p><ul style=\"padding-left:20px;list-style:disc;color:#2a2a2a;\"><li>Memahami bagian tersebut</li><li>Menerjemahkan bagian tersebut</li><li>Memeriksa terjemahan</li></ul>",
+    "browserPlaceholder": "Apa yang bisa saya bantu hari ini?"
   },
   "church": {
     "label": "Bergabunglah dengan Gereja Global",
@@ -103,15 +103,15 @@
   },
   "deeper": {
     "label": "Ingin lebih mendalami?",
-    "desc": "Foundations BT baru permulaan. Jika Anda ingin menjelajah lebih jauh, dua sumber daya ini akan membawa Anda lebih dalam ke prinsip dan praktik penerjemahan Alkitab.",
+    "desc": "Foundations BT barulah permulaan. Jika Anda ingin menjelajah lebih jauh, dua sumber daya ini akan menolong Anda mendalami prinsip dan praktik penerjemahan Alkitab.",
     "items": [
       {
         "title": "translationCore",
-        "desc": "Alat dan sumber daya untuk mendukung dan memperkuat kualitas penerjemahan Alkitab."
+        "desc": "Alat dan sumber daya untuk mendukung dan meningkatkan kualitas penerjemahan Alkitab."
       },
       {
         "title": "Penerjemahan Alkitab Berbasis Gereja",
-        "desc": "Pelajari model penerjemahan berbasis gereja dan bagaimana gereja lokal memimpin pekerjaan ini."
+        "desc": "Pelajari lebih lanjut tentang model penerjemahan Alkitab berbasis gereja dan bagaimana gereja-gereja lokal memimpin pekerjaan ini."
       }
     ]
   }

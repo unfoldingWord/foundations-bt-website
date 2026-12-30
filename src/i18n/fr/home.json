@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Foundations BT — La traduction biblique commence par la compréhension",
-    "description": "Un cadre simple pour comprendre la traduction biblique : comprendre, traduire et vérifier. Commencez avec des vidéos narratives gratuites, une conversation guidée et un cours vidéo."
+    "description": "Un cadre simple pour comprendre la traduction biblique : comprendre, traduire et vérifier. Commencez avec des vidéos narratives gratuites, une conversation guidée et un cours vidéo."
   },
   "hero": {
     "before": "La traduction biblique commence par la ",
@@ -12,7 +12,7 @@
     "ctaExplore": "Découvrir le cadre"
   },
   "why": {
-    "heading": "Tout processus fidèle de traduction biblique repose sur trois principes fondamentaux.",
+    "heading": "Tout processus de traduction biblique fidèle repose sur trois principes fondamentaux.",
     "phases": [
       {
         "name": "Comprendre",
@@ -72,7 +72,7 @@
       },
       {
         "title": "Open Bible Stories",
-        "desc": "Commencez avec 50 récits bibliques, de la Création à l'Apocalypse. Une ressource simple et puissante pour le discipulat et l'évangélisation.",
+        "desc": "Commencez avec 50 récits bibliques, de la Création à l'Apocalypse. Une ressource simple mais puissante pour la formation de disciples et l'évangélisation.",
         "cta": "Découvrir les récits"
       },
       {
@@ -90,11 +90,11 @@
   },
   "chat": {
     "today": "Aujourd'hui",
-    "bubble": "Je suis ici pour vous aider dans les tâches générales de traduction biblique. Voici ce que je peux faire :\n<ul style=\"padding-left:12px;margin:5px 0;list-style:disc;\"><li style=\"margin-bottom:2px;\"><strong>Résumer un passage :</strong> Livres, chapitres ou versets.</li><li style=\"margin-bottom:2px;\"><strong>Conseils sur le processus FIA :</strong> Expliquer ou appliquer les étapes.</li><li style=\"margin-bottom:2px;\"><strong>Aides à la traduction :</strong> Difficultés courantes.</li><li style=\"margin-bottom:2px;\"><strong>Mots-clés :</strong> Termes clés d'un passage.</li><li><strong>Définir la langue de réponse :</strong> Choisissez votre langue.</li></ul>\nLaquelle de ces options souhaitez-vous ?",
+    "bubble": "Je suis là pour vous aider dans les tâches générales de traduction biblique. Voici ce que je peux faire :\n<ul style=\"padding-left:12px;margin:5px 0;list-style:disc;\"><li style=\"margin-bottom:2px;\"><strong>Résumer un passage :</strong> Livres, chapitres ou versets.</li><li style=\"margin-bottom:2px;\"><strong>Conseils sur le processus FIA :</strong> Expliquer ou appliquer les étapes.</li><li style=\"margin-bottom:2px;\"><strong>Aides à la traduction :</strong> Difficultés courantes.</li><li style=\"margin-bottom:2px;\"><strong>Mots-clés :</strong> Termes clés d'un passage.</li><li><strong>Définir la langue de réponse :</strong> Choisissez votre langue.</li></ul>\nLaquelle de ces options souhaitez-vous ?",
     "inputPlaceholder": "Message",
-    "userMessage": "Aide-moi à traduire Jean 3:16",
-    "botResponse": "<p style=\"margin-bottom:8px;\">Bienvenue ! Je suis <strong>BT Servant</strong>, votre assistant de traduction biblique. 🙂</p><p style=\"margin-bottom:8px;\">J'aimerais vous aider à traduire <strong>Jean 3:16</strong> !</p><p style=\"margin-bottom:8px;\">Avant de nous lancer dans la traduction, je dois d'abord vous guider à travers l'étape <strong>Comprendre</strong>. C'est une partie importante du processus de traduction — vous devez comprendre en profondeur un passage avant de pouvoir le traduire fidèlement.</p><p style=\"margin-bottom:6px;\">Le processus que j'utilise s'appelle <strong>UTC</strong> :</p><ul style=\"padding-left:20px;list-style:disc;color:#2a2a2a;\"><li>Comprendre le passage</li><li>Traduire le passage</li><li>Vérifier la traduction</li></ul>",
-    "browserPlaceholder": "Comment puis-je vous aider aujourd'hui ?"
+    "userMessage": "Aidez-moi à traduire Jean 3:16",
+    "botResponse": "<p style=\"margin-bottom:8px;\">Bienvenue ! Je suis <strong>BT Servant</strong>, votre assistant de traduction biblique. 🙂</p><p style=\"margin-bottom:8px;\">Je serai heureux de vous aider à traduire <strong>Jean 3:16</strong> !</p><p style=\"margin-bottom:8px;\">Avant de nous lancer dans la traduction, je dois d'abord parcourir avec vous l'étape <strong>Comprendre</strong>. C'est une partie importante du processus de traduction — vous devez comprendre en profondeur un passage avant de pouvoir le traduire fidèlement.</p><p style=\"margin-bottom:6px;\">Le processus que j'utilise s'appelle <strong>UTC</strong> (de l'anglais Understand, Translate, Check) :</p><ul style=\"padding-left:20px;list-style:disc;color:#2a2a2a;\"><li>Comprendre le passage</li><li>Traduire le passage</li><li>Vérifier la traduction</li></ul>",
+    "browserPlaceholder": "Comment puis-je vous aider aujourd'hui ?"
   },
   "church": {
     "label": "Rejoignez l'Église mondiale",
@@ -102,7 +102,7 @@
     "cta": "Commencer à apprendre"
   },
   "deeper": {
-    "label": "Envie d'aller plus loin ?",
+    "label": "Envie d'aller plus loin ?",
     "desc": "Foundations BT n'est qu'un début. Si vous souhaitez aller plus loin, ces deux ressources approfondissent les principes et la pratique de la traduction biblique.",
     "items": [
       {
@@ -110,8 +110,8 @@
         "desc": "Des outils et des ressources pour soutenir et renforcer la qualité de la traduction biblique."
       },
       {
-        "title": "Traduction biblique fondée sur l'Église",
-        "desc": "Découvrez le modèle de traduction fondé sur l'Église et comment les Églises locales en sont les moteurs."
+        "title": "Traduction de la Bible par l'Église locale",
+        "desc": "Découvrez ce modèle de traduction de la Bible et comment les Églises locales ouvrent la voie."
       }
     ]
   }

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Foundations BT — Bijbelvertaling begint met begrijpen",
-    "description": "Een eenvoudig raamwerk om Bijbelvertaling te begrijpen: begrijpen, vertalen en controleren. Begin met gratis verhalende video’s, een begeleid gesprek en een videocursus."
+    "description": "Een eenvoudig raamwerk dat laat zien hoe Bijbelvertaling werkt: begrijpen, vertalen en controleren. Begin met gratis verhalende video’s, een begeleid gesprek en een videocursus."
   },
   "hero": {
     "before": "Bijbelvertaling begint met ",
@@ -12,7 +12,7 @@
     "ctaExplore": "Bekijk het raamwerk"
   },
   "why": {
-    "heading": "Elk getrouw proces van Bijbelvertaling rust op drie basisprincipes.",
+    "heading": "Elke getrouwe Bijbelvertaling rust op drie basisprincipes.",
     "phases": [
       {
         "name": "Begrijpen",
@@ -85,15 +85,15 @@
   "coach": {
     "label": "Jouw vertaalcoach",
     "heading": "BT Servant",
-    "desc": "Leer Bijbelvertalen in een begeleid gesprek. BT Servant helpt je te begrijpen, te vertalen en te controleren, met betrouwbare begeleiding, precies wanneer je die nodig hebt. Vraag het gewoon.<br><br>Probeer BT Servant op WhatsApp, Telegram, Signal of het web.",
+    "desc": "Leer Bijbelvertalen in een begeleid gesprek. BT Servant helpt je bij het begrijpen, vertalen en controleren, met betrouwbare begeleiding, precies wanneer je die nodig hebt. Vraag het gewoon.<br><br>Probeer BT Servant op WhatsApp, Telegram, Signal of het web.",
     "cta": "Probeer BT Servant"
   },
   "chat": {
     "today": "Vandaag",
-    "bubble": "Ik help je graag met algemene taken bij het Bijbelvertalen. Dit kan ik voor je doen:\n<ul style=\"padding-left:12px;margin:5px 0;list-style:disc;\"><li style=\"margin-bottom:2px;\"><strong>Een tekstgedeelte samenvatten:</strong> Boeken, hoofdstukken of verzen.</li><li style=\"margin-bottom:2px;\"><strong>Hulp bij het FIA-proces:</strong> Stappen uitleggen of toepassen.</li><li style=\"margin-bottom:2px;\"><strong>Vertaalhulp:</strong> Veelvoorkomende moeilijkheden.</li><li style=\"margin-bottom:2px;\"><strong>Kernwoorden:</strong> Belangrijke begrippen in een tekstgedeelte.</li><li><strong>Antwoordtaal instellen:</strong> Kies je taal.</li></ul>\nWat zal ik voor je doen?",
+    "bubble": "Ik help je graag met algemene taken bij het Bijbelvertalen. Dit kan ik voor je doen:\n<ul style=\"padding-left:12px;margin:5px 0;list-style:disc;\"><li style=\"margin-bottom:2px;\"><strong>Een tekstgedeelte samenvatten:</strong> Boeken, hoofdstukken of verzen.</li><li style=\"margin-bottom:2px;\"><strong>Hulp bij het FIA-proces:</strong> Stappen uitleggen of toepassen.</li><li style=\"margin-bottom:2px;\"><strong>Vertaalhulp:</strong> Veelvoorkomende moeilijkheden.</li><li style=\"margin-bottom:2px;\"><strong>Kernwoorden:</strong> Belangrijke begrippen in een tekstgedeelte.</li><li><strong>Antwoordtaal instellen:</strong> Kies je taal.</li></ul>\nWat hiervan zal ik voor je doen?",
     "inputPlaceholder": "Bericht",
     "userMessage": "Help me Johannes 3:16 te vertalen",
-    "botResponse": "<p style=\"margin-bottom:8px;\">Welkom! Ik ben <strong>BT Servant</strong>, je assistent voor Bijbelvertaling. 🙂</p><p style=\"margin-bottom:8px;\">Ik help je graag om <strong>Johannes 3:16</strong> te vertalen!</p><p style=\"margin-bottom:8px;\">Voordat we gaan vertalen, wil ik eerst de fase <strong>Begrijpen</strong> met je doorlopen. Dit is een belangrijk deel van het vertaalproces — je moet een tekstgedeelte grondig begrijpen voordat je het getrouw kunt vertalen.</p><p style=\"margin-bottom:6px;\">Het proces dat ik gebruik heet <strong>UTC</strong>:</p><ul style=\"padding-left:20px;list-style:disc;color:#2a2a2a;\"><li>Het tekstgedeelte begrijpen</li><li>Het tekstgedeelte vertalen</li><li>De vertaling controleren</li></ul>",
+    "botResponse": "<p style=\"margin-bottom:8px;\">Welkom! Ik ben <strong>BT Servant</strong>, je assistent voor Bijbelvertaling. 🙂</p><p style=\"margin-bottom:8px;\">Ik help je graag om <strong>Johannes 3:16</strong> te vertalen!</p><p style=\"margin-bottom:8px;\">Voordat we gaan vertalen, wil ik eerst de fase <strong>Begrijpen</strong> met je doorlopen. Dit is een belangrijk deel van het vertaalproces — je moet een tekstgedeelte grondig begrijpen voordat je het getrouw kunt vertalen.</p><p style=\"margin-bottom:6px;\">Het proces dat ik gebruik heet <strong>UTC</strong> (Engels: Understand, Translate, Check):</p><ul style=\"padding-left:20px;list-style:disc;color:#2a2a2a;\"><li>Het tekstgedeelte begrijpen</li><li>Het tekstgedeelte vertalen</li><li>De vertaling controleren</li></ul>",
     "browserPlaceholder": "Hoe kan ik je vandaag helpen?"
   },
   "church": {
@@ -107,7 +107,7 @@
     "items": [
       {
         "title": "translationCore",
-        "desc": "Hulpmiddelen en bronnen om de kwaliteit van Bijbelvertalingen te ondersteunen en te versterken."
+        "desc": "Hulpmiddelen en bronnen om de kwaliteit van Bijbelvertalingen te bewaken en te verbeteren."
       },
       {
         "title": "Kerkgebaseerde Bijbelvertaling",

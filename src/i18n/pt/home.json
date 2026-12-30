@@ -85,16 +85,16 @@
   "coach": {
     "label": "Seu Treinador de Tradução",
     "heading": "BT Servant",
-    "desc": "Aprenda tradução bíblica por meio de uma conversa guiada. O BT Servant ajuda você a entender, traduzir e verificar com orientação confiável, exatamente quando precisar. É só perguntar.<br><br>Experimente o BT Servant no WhatsApp, Telegram, Signal ou pela web.",
+    "desc": "Aprenda tradução bíblica por meio de uma conversa guiada. O BT Servant ajuda você a compreender, traduzir e verificar com orientação confiável, exatamente quando precisar. É só perguntar.<br><br>Experimente o BT Servant no WhatsApp, Telegram, Signal ou pela web.",
     "cta": "Experimentar o BT Servant"
   },
   "chat": {
     "today": "Hoje",
-    "bubble": "Estou aqui para ajudar com tarefas gerais de tradução bíblica. Veja o que posso fazer:\n<ul style=\"padding-left:12px;margin:5px 0;list-style:disc;\"><li style=\"margin-bottom:2px;\"><strong>Resumir uma passagem:</strong> Livros, capítulos ou versículos.</li><li style=\"margin-bottom:2px;\"><strong>Orientação do processo FIA:</strong> Explicar ou aplicar as etapas.</li><li style=\"margin-bottom:2px;\"><strong>Ajudas de tradução:</strong> Desafios comuns.</li><li style=\"margin-bottom:2px;\"><strong>Palavras-chave:</strong> Termos-chave de uma passagem.</li><li><strong>Definir idioma de resposta:</strong> Escolha seu idioma.</li></ul>\nQual dessas opções você gostaria que eu fizesse?",
+    "bubble": "Estou aqui para ajudar com tarefas gerais de tradução bíblica. Veja o que posso fazer:\n<ul style=\"padding-left:12px;margin:5px 0;list-style:disc;\"><li style=\"margin-bottom:2px;\"><strong>Resumir uma passagem:</strong> Livros, capítulos ou versículos.</li><li style=\"margin-bottom:2px;\"><strong>Orientação sobre o processo FIA:</strong> Explicar ou aplicar as etapas.</li><li style=\"margin-bottom:2px;\"><strong>Ajudas de tradução:</strong> Desafios comuns.</li><li style=\"margin-bottom:2px;\"><strong>Palavras-chave:</strong> Termos-chave de uma passagem.</li><li><strong>Definir idioma de resposta:</strong> Escolha seu idioma.</li></ul>\nQual dessas tarefas você gostaria que eu fizesse?",
     "inputPlaceholder": "Mensagem",
-    "userMessage": "Ajude-me a traduzir João 3:16",
-    "botResponse": "<p style=\"margin-bottom:8px;\">Bem-vindo! Eu sou o <strong>BT Servant</strong>, seu assistente de tradução bíblica. 🙂</p><p style=\"margin-bottom:8px;\">Terei prazer em ajudá-lo a traduzir <strong>João 3:16</strong>!</p><p style=\"margin-bottom:8px;\">Antes de começarmos a tradução, preciso guiá-lo primeiro pela etapa de <strong>Compreender</strong>. Essa é uma parte importante do processo de tradução — você precisa compreender profundamente uma passagem antes de poder traduzi-la fielmente.</p><p style=\"margin-bottom:6px;\">O processo que uso é chamado <strong>UTC</strong>:</p><ul style=\"padding-left:20px;list-style:disc;color:#2a2a2a;\"><li>Compreender a passagem</li><li>Traduzir a passagem</li><li>Verificar a tradução</li></ul>",
-    "browserPlaceholder": "Como posso ajudá-lo hoje?"
+    "userMessage": "Preciso de ajuda para traduzir João 3:16",
+    "botResponse": "<p style=\"margin-bottom:8px;\">Boas-vindas! Eu sou o <strong>BT Servant</strong>, seu assistente de tradução bíblica. 🙂</p><p style=\"margin-bottom:8px;\">Vai ser um prazer ajudar você a traduzir <strong>João 3:16</strong>!</p><p style=\"margin-bottom:8px;\">Antes de começarmos a tradução, preciso primeiro guiar você pela etapa de <strong>Compreender</strong>. Essa é uma parte importante do processo de tradução — você precisa compreender profundamente uma passagem antes de poder traduzi-la fielmente.</p><p style=\"margin-bottom:6px;\">O processo que uso se chama <strong>UTC</strong> (do inglês Understand, Translate, Check):</p><ul style=\"padding-left:20px;list-style:disc;color:#2a2a2a;\"><li>Compreender a passagem</li><li>Traduzir a passagem</li><li>Verificar a tradução</li></ul>",
+    "browserPlaceholder": "Como posso ajudar você hoje?"
   },
   "church": {
     "label": "Junte-se à Igreja Global",
@@ -103,15 +103,15 @@
   },
   "deeper": {
     "label": "Quer ir mais fundo?",
-    "desc": "Foundations BT é apenas o começo. Se você quiser explorar mais, estes dois recursos aprofundam os princípios e a prática da tradução bíblica.",
+    "desc": "O Foundations BT é apenas o começo. Se você quiser explorar mais, estes dois recursos aprofundam os princípios e a prática da tradução bíblica.",
     "items": [
       {
         "title": "translationCore",
         "desc": "Ferramentas e recursos para apoiar e fortalecer a qualidade da tradução bíblica."
       },
       {
-        "title": "Tradução Bíblica Baseada na Igreja",
-        "desc": "Conheça o modelo de tradução baseado na igreja e como as igrejas locais estão à frente desse trabalho."
+        "title": "Tradução da Bíblia Baseada na Igreja",
+        "desc": "Conheça a tradução da Bíblia baseada na igreja e veja como as igrejas locais estão à frente desse trabalho."
       }
     ]
   }
