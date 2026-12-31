@@ -41,9 +41,12 @@ neighbouring places), `--guides` (caption zone, subject zone, horizon), `--label
 ## Publishing
 
 ```
-node world/render.mjs film --publish --aspect d --out public/assets/world
-node world/render.mjs film --publish --aspect m --out public/assets/world
+node world/render.mjs film --publish --aspect d --crf 26 --out public/assets/world
+node world/render.mjs film --publish --aspect m --crf 29 --out public/assets/world
 ```
+
+The film in `public/assets/world/` was published with exactly these two commands: 19 clips per format, 51 MB in 16:9 and 24 MB in
+9:16, the largest clip 4.5 MB. On this 4-core machine the 16:9 run took about 35 minutes and the 9:16 run about 19.
 
 Each run writes `d/` or `m/` (one mp4 per clip), `first/` (each clip's exact first frame), `still/` (hero pictures), `last/` (the
 very last frame of the film, one picture) and `manifest.json`. In the manifest only the last section has the field

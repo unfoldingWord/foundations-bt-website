@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "fps": 24,
+  "placeholder": false,
+  "sections": [
+    {
+      "id": "overture",
+      "duration": 7,
+      "clip": {
+        "d": "d/s00.mp4",
+        "m": "m/s00.mp4"
+      },
+      "first": {
+        "d": "first/d/s00.webp",
+        "m": "first/m/s00.webp"
+      },
+      "still": {
+        "d": "still/d/s00.webp",
+        "m": "still/m/s00.webp"
+      }
+    },
+    {
+      "id": "church",
+      "duration": 7,
+      "clip": {
+        "d": "d/s01.mp4",
+        "m": "m/s01.mp4"
+      },
+      "first": {
+        "d": "first/d/s01.webp",
+        "m": "first/m/s01.webp"
+      },
+      "still": {
+        "d": "still/d/s01.webp",
+        "m": "still/m/s01.webp"
+      }
+    },
+    {
+      "id": "mai",
+      "duration": 7,
+      "clip": {
+        "d": "d/s02.mp4",
+        "m": "m/s02.mp4"
+      },
+      "first": {
+        "d": "first/d/s02.webp",
+        "m": "first/m/s02.webp"
+      },
+      "still": {
+        "d": "still/d/s02.webp",
+        "m": "still/m/s02.webp"
+      }
+    },
+    {
+      "id": "table",
+      "duration": 7,
+      "clip": {
+        "d": "d/s03.mp4",
+        "m": "m/s03.mp4"
+      },
+      "first": {
+        "d": "first/d/s03.webp",
+        "m": "first/m/s03.webp"
+      },
+      "still": {
+        "d": "still/d/s03.webp",
+        "m": "still/m/s03.webp"
+      }
+    },
+    {
+      "id": "team",
+      "duration": 7,
+      "clip": {
+        "d": "d/s04.mp4",
+        "m": "m/s04.mp4"
+      },
+      "first": {
+        "d": "first/d/s04.webp",
+        "m": "first/m/s04.webp"
+      },
+      "still": {
+        "d": "still/d/s04.webp",
+        "m": "still/m/s04.webp"
+      }
+    },
+    {
+      "id": "translate",
+      "duration": 7,
+      "clip": {
+        "d": "d/s05.mp4",
+        "m": "m/s05.mp4"
+      },
+      "first": {
+        "d": "first/d/s05.webp",
+        "m": "first/m/s05.webp"
+      },
+      "still": {
+        "d": "still/d/s05.webp",
+        "m": "still/m/s05.webp"
+      }
+    },
+    {
+      "id": "check",
+      "duration": 7,
+      "clip": {
+        "d": "d/s06.mp4",
+        "m": "m/s06.mp4"
+      },
+      "first": {
+        "d": "first/d/s06.webp",
+        "m": "first/m/s06.webp"
+      },
+      "still": {
+        "d": "still/d/s06.webp",
+        "m": "still/m/s06.webp"
+      }
+    },
+    {
+      "id": "tea",
+      "duration": 7,
+      "clip": {
+        "d": "d/s07.mp4",
+        "m": "m/s07.mp4"
+      },
+      "first": {
+        "d": "first/d/s07.webp",
+        "m": "first/m/s07.webp"
+      },
+      "still": {
+        "d": "still/d/s07.webp",
+        "m": "still/m/s07.webp"
+      }
+    },
+    {
+      "id": "celebrate",
+      "duration": 7,
+      "clip": {
+        "d": "d/s08.mp4",
+        "m": "m/s08.mp4"
+      },
+      "first": {
+        "d": "first/d/s08.webp",
+        "m": "first/m/s08.webp"
+      },
+      "still": {
+        "d": "still/d/s08.webp",
+        "m": "still/m/s08.webp"
+      }
+    },
+    {
+      "id": "onward",
+      "duration": 7,
+      "clip": {
+        "d": "d/s09.mp4",
+        "m": "m/s09.mp4"
+      },
+      "first": {
+        "d": "first/d/s09.webp",
+        "m": "first/m/s09.webp"
+      },
+      "still": {
+        "d": "still/d/s09.webp",
+        "m": "still/m/s09.webp"
+      },
+      "last": {
+        "d": "last/d/s09.webp",
+        "m": "last/m/s09.webp"
+      }
+    }
+  ],
+  "connectors": [
+    {
+      "duration": 4,
+      "clip": {
+        "d": "d/c01.mp4",
+        "m": "m/c01.mp4"
+      },
+      "first": {
+        "d": "first/d/c01.webp",
+        "m": "first/m/c01.webp"
+      }
+    },
+    {
+      "duration": 4,
+      "clip": {
+        "d": "d/c02.mp4",
+        "m": "m/c02.mp4"
+      },
+      "first": {
+        "d": "first/d/c02.webp",
+        "m": "first/m/c02.webp"
+      }
+    },
+    {
+      "duration": 5,
+      "clip": {
+        "d": "d/c03.mp4",
+        "m": "m/c03.mp4"
+      },
+      "first": {
+        "d": "first/d/c03.webp",
+        "m": "first/m/c03.webp"
+      }
+    },
+    {
+      "duration": 4,
+      "clip": {
+        "d": "d/c04.mp4",
+        "m": "m/c04.mp4"
+      },
+      "first": {
+        "d": "first/d/c04.webp",
+        "m": "first/m/c04.webp"
+      }
+    },
+    {
+      "duration": 4,
+      "clip": {
+        "d": "d/c05.mp4",
+        "m": "m/c05.mp4"
+      },
+      "first": {
+        "d": "first/d/c05.webp",
+        "m": "first/m/c05.webp"
+      }
+    },
+    {
+      "duration": 4,
+      "clip": {
+        "d": "d/c06.mp4",
+        "m": "m/c06.mp4"
+      },
+      "first": {
+        "d": "first/d/c06.webp",
+        "m": "first/m/c06.webp"
+      }
+    },
+    {
+      "duration": 4,
+      "clip": {
+        "d": "d/c07.mp4",
+        "m": "m/c07.mp4"
+      },
+      "first": {
+        "d": "first/d/c07.webp",
+        "m": "first/m/c07.webp"
+      }
+    },
+    {
+      "duration": 4,
+      "clip": {
+        "d": "d/c08.mp4",
+        "m": "m/c08.mp4"
+      },
+      "first": {
+        "d": "first/d/c08.webp",
+        "m": "first/m/c08.webp"
+      }
+    },
+    {
+      "duration": 4,
+      "clip": {
+        "d": "d/c09.mp4",
+        "m": "m/c09.mp4"
+      },
+      "first": {
+        "d": "first/d/c09.webp",
+        "m": "first/m/c09.webp"
+      }
+    }
+  ]
+}
