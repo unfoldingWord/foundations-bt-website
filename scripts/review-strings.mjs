@@ -72,6 +72,8 @@ for (const locale of locales) {
     const loc = Object.fromEntries(flatten(JSON.parse(readFileSync(locFile, 'utf8'))));
     lines.push(`## ${page}.json`, '', '| Key | English | Current | Suggested |', '| --- | --- | --- | --- |');
     for (const [key, source] of Object.entries(en)) {
+      // Section ids of the scroll world are routing values, not wording.
+      if (/\.id$/.test(key)) continue;
       const current = loc[key] ?? '';
       const flags = [];
       if (/\{[a-z]+\}/i.test(source)) flags.push('[placeholder]');

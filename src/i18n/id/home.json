@@ -11,6 +11,119 @@
     "ctaStart": "Mulai Belajar",
     "ctaExplore": "Jelajahi Kerangka Kerja"
   },
+  "world": {
+    "railLabel": "Cerita Tano",
+    "skip": "Lewati cerita",
+    "hint": "Gulir untuk mengikuti cerita",
+    "watch": "Tonton episode ini",
+    "sections": [
+      {
+        "id": "overture",
+        "label": "Cerita Tano",
+        "eyebrow": "Cerita Tano",
+        "title": "",
+        "body": "Ikuti gereja di Tano saat mereka belajar menerjemahkan Alkitab ke dalam bahasa mereka sendiri.",
+        "tags": []
+      },
+      {
+        "id": "church",
+        "label": "Sebuah gereja lahir",
+        "eyebrow": "Belum lama ini, di Tano",
+        "title": "Kabar Baik mulai berakar.",
+        "body": "Orang Tano menerima Kabar Baik tentang Yesus dengan sukacita, dan lahirlah sebuah gereja. Namun, Alkitab yang mereka miliki hanya sedikit dan ditulis dalam bahasa perantara, dengan kata-kata yang sulit dipahami. Maka para pemimpin mereka mulai berdoa.",
+        "tags": []
+      },
+      {
+        "id": "mai",
+        "label": "Dapatkah kita menerjemahkan?",
+        "eyebrow": "Episode 1",
+        "title": "Dapatkah kita menerjemahkan Alkitab?",
+        "body": "Dua pemimpin pergi ke Mai untuk meminta gereja di sana menerjemahkan Alkitab bagi mereka. Jawabannya mengejutkan mereka: “Kami tidak dapat mengerjakannya untuk Saudara, tetapi kami dapat membantu memperlengkapi Saudara untuk menerjemahkannya sendiri.”",
+        "tags": [
+          "Kita dapat menerjemahkan Alkitab"
+        ],
+        "episode": 1
+      },
+      {
+        "id": "table",
+        "label": "Apa itu penerjemahan?",
+        "eyebrow": "Episode 2",
+        "title": "Apa itu penerjemahan?",
+        "body": "Saat makan bersama, orang Mai menuangkan air dari kendi ke dalam cangkir. Bentuk air itu berubah, tetapi air itu tetap air. Seperti itulah penerjemahan membawa makna: bentuknya boleh berubah agar maknanya tetap sama.",
+        "tags": [
+          "Jangan mengurangi makna",
+          "Jangan menambah makna",
+          "Jangan mengubah makna"
+        ],
+        "episode": 2
+      },
+      {
+        "id": "team",
+        "label": "Bagaimana memulai?",
+        "eyebrow": "Episode 3",
+        "title": "Bagaimana kita memulai?",
+        "body": "Yesus pernah berbicara tentang menghitung biaya sebelum membangun menara, maka orang Tano membuat rencana dengan cermat. Siapa yang akan menerjemahkan? Untuk siapa? Alat apa yang sudah kita miliki? Pada akhir hari itu, banyak orang dari komunitas mereka telah bergabung dalam pekerjaan ini.",
+        "tags": [
+          "Bentuk tim",
+          "Kenali komunitas Anda",
+          "Gunakan yang ada"
+        ],
+        "episode": 3
+      },
+      {
+        "id": "translate",
+        "label": "Bagaimana menerjemahkan?",
+        "eyebrow": "Episode 4",
+        "title": "Bagaimana kita menerjemahkan?",
+        "body": "Berulang kali mereka mendengarkan kisah Yesus dan angin ribut. Mereka bertanya, mempelajari latar belakangnya, dan menimbang setiap kata. Baru setelah memahami bagian Alkitab itu, mereka menyampaikannya dalam bahasa mereka sendiri.",
+        "tags": [
+          "Memahami",
+          "Menerjemahkan"
+        ],
+        "episode": 4
+      },
+      {
+        "id": "check",
+        "label": "Apakah terjemahannya baik?",
+        "eyebrow": "Episode 5",
+        "title": "Bagaimana kita tahu terjemahan ini berkualitas?",
+        "body": "Tim itu pergi berdua-dua untuk membagikan draf kepada keluarga, tetangga, dan anak-anak, lalu meminta mereka menceritakannya kembali. Dari apa yang didengarnya, tim dapat memperbaiki terjemahan itu. Seorang pria yang mendengar kisah itu minta dibaptis.",
+        "tags": [
+          "Memeriksa",
+          "Dapat dipercaya",
+          "Jelas",
+          "Wajar"
+        ],
+        "episode": 5
+      },
+      {
+        "id": "tea",
+        "label": "Sudah siap dibagikan?",
+        "eyebrow": "Episode 6",
+        "title": "Bagaimana kita tahu terjemahan ini siap dibagikan?",
+        "body": "Tentangan datang, dan keraguan pun muncul. Orang Mai menunjuk ke kebun teh di Tano: kebun ditanami, dirawat, dipanen, dan hasilnya dibagikan, lalu dirawat lagi. Begitu juga terjemahan: diuji, diperbaiki, dibagikan, dan terus dirawat.",
+        "tags": [],
+        "episode": 6
+      },
+      {
+        "id": "celebrate",
+        "label": "Bagaimana membagikan?",
+        "eyebrow": "Episode 7",
+        "title": "Bagaimana kita membagikan terjemahan Alkitab?",
+        "body": "Injil Lukas telah selesai dan digunakan. Orang percaya dari Jima dan Talu datang untuk ikut merayakannya dan meminta bantuan untuk menerjemahkan Alkitab ke dalam bahasa mereka sendiri. Orang Mai berkata kepada orang Tano, “Kami yakin Saudaralah yang sebaiknya membimbing mereka, seperti kami telah membimbing Saudara.”",
+        "tags": [],
+        "episode": 7
+      },
+      {
+        "id": "onward",
+        "label": "Bagian dari misi Allah",
+        "eyebrow": "Ketika gereja menerjemahkan",
+        "title": "Lebih dari sekadar proyek",
+        "body": "Orang Tano akhirnya memahami penerjemahan Alkitab bukan sebagai proyek yang harus diselesaikan, melainkan sebagai bagian dari misi Allah untuk memberitakan Injil, memuridkan orang, dan menguatkan gereja.",
+        "tags": []
+      }
+    ]
+  },
   "why": {
     "heading": "Setiap proses penerjemahan Alkitab yang setia dibangun di atas tiga prinsip dasar.",
     "phases": [

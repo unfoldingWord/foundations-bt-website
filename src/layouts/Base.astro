@@ -6,6 +6,9 @@
 //   locale — locale code ('en', 'es', …)
 //   slug   — 'home': drives the canonical, hreflang and the language switcher
 //   title, description, ogImageAlt — this locale's <head> values
+//   parts  — optional JSON-LD nodes for the WebPage's hasPart (the story)
+//
+// Slot "head": extra <head> elements for one page (a stylesheet, a preload).
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { PAGE_UPDATED, SITE_NAME, PUBLISHER_NAME } from '../data/site';
@@ -19,9 +22,10 @@ interface Props {
   title: string;
   description: string;
   ogImageAlt: string;
+  parts?: unknown[];
 }
 
-const { locale, slug, title, description, ogImageAlt } = Astro.props;
+const { locale, slug, title, description, ogImageAlt, parts } = Astro.props;
 const def = byCode(locale);
 const ui = content<any>(locale, 'ui');
 const path = localePath(locale, slug);
@@ -32,7 +36,7 @@ const fontHref = fontHrefFor(locale);
 const graph = serializeGraph([
   organizationNode(),
   websiteNode(),
-  webPageNode(canonical, title, description, PAGE_UPDATED[slug], def.tag),
+  webPageNode(canonical, title, description, PAGE_UPDATED[slug], def.tag, parts),
 ]);
 // Open Graph locales are language_TERRITORY (es_MX, fr_FR, zh_CN), set per
 // locale in src/i18n/config.ts; the BCP-47 tags stay on lang and hreflang.
@@ -53,7 +57,7 @@ const localeMeta = JSON.stringify({
 <html lang={def.tag} dir={def.dir} data-script={def.script}>
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
@@ -89,6 +93,7 @@ const localeMeta = JSON.stringify({
 {fontHref && <link rel="stylesheet" href={fontHref} />}
 
 <link rel="stylesheet" href="/assets/css/main.css" />
+<slot name="head" />
 
 <!-- The interface-language preference (/assets/js/locale.js). In <head> and
      not deferred: a visitor whose language has its own copy of this page is

@@ -45,7 +45,7 @@
   var overlay=document.getElementById('fw-connectors');
   function drawConnectors(){
     if(!overlay)return;
-    if(window.innerWidth<=768){overlay.innerHTML='';return;}
+    if(window.innerWidth<=960){overlay.innerHTML='';return;}
     var wr=fwWrap.getBoundingClientRect();
     overlay.setAttribute('viewBox','0 0 '+wr.width.toFixed(0)+' '+wr.height.toFixed(0));
     var ws=document.getElementById('six-wheel').getBoundingClientRect();

@@ -35,3 +35,16 @@
 /assets/fonts/*
   ! Cache-Control
   Cache-Control: public, no-cache, s-maxage=86400
+
+# The film of the scroll world. The page asks for every clip and still with a
+# hash of its bytes in the URL (?v=…, src/lib/world.ts), so a re-rendered file
+# gets a new URL: these can be cached for a year like the images.
+/assets/world/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# The manifest keeps its name when the film changes. The page does not fetch
+# it (it is read at build time), but whatever does must not get an old one.
+/assets/world/manifest.json
+  ! Cache-Control
+  Cache-Control: public, no-cache, s-maxage=86400

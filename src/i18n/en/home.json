@@ -11,6 +11,119 @@
     "ctaStart": "Start Learning",
     "ctaExplore": "Explore the Framework"
   },
+  "world": {
+    "railLabel": "The Tano Story",
+    "skip": "Skip the story",
+    "hint": "Scroll to follow the story",
+    "watch": "Watch this episode",
+    "sections": [
+      {
+        "id": "overture",
+        "label": "The Tano Story",
+        "eyebrow": "The Tano Story",
+        "title": "",
+        "body": "Follow the church in Tano as they learn to translate the Bible into their own language.",
+        "tags": []
+      },
+      {
+        "id": "church",
+        "label": "A church is born",
+        "eyebrow": "Not long ago, in Tano",
+        "title": "The Good News took root.",
+        "body": "The people of Tano received the Good News about Jesus with joy, and a church was born. But the few Bibles they had were in a trade language, and the words were hard to understand. So their leaders began to pray.",
+        "tags": []
+      },
+      {
+        "id": "mai",
+        "label": "Can we translate?",
+        "eyebrow": "Episode 1",
+        "title": "Can we translate the Bible?",
+        "body": "Two leaders travelled to Mai to ask the church there to translate the Bible for them. The answer surprised them: “We cannot do the work for you, but we can help equip you to do the translation yourself.”",
+        "tags": [
+          "We can translate the Bible"
+        ],
+        "episode": 1
+      },
+      {
+        "id": "table",
+        "label": "What is translation?",
+        "eyebrow": "Episode 2",
+        "title": "What is translation?",
+        "body": "Over a shared meal, the Mai poured water from a jug into a cup. The shape of the water changed, but it was still water. Translation carries meaning the same way: the form may change so that the meaning stays the same.",
+        "tags": [
+          "Do not remove meaning",
+          "Do not add meaning",
+          "Do not change meaning"
+        ],
+        "episode": 2
+      },
+      {
+        "id": "team",
+        "label": "How do we start?",
+        "eyebrow": "Episode 3",
+        "title": "How do we get started?",
+        "body": "Jesus spoke of counting the cost before building a tower, so the Tano planned carefully. Who will translate? Who is it for? What tools do we already have? By the end of the day, many from the community had joined the work.",
+        "tags": [
+          "Build a team",
+          "Know your people",
+          "Use what you have"
+        ],
+        "episode": 3
+      },
+      {
+        "id": "translate",
+        "label": "How do we translate?",
+        "eyebrow": "Episode 4",
+        "title": "How do we translate?",
+        "body": "They listened to the story of Jesus and the storm again and again. They asked questions, studied its setting and weighed each word. Only when they understood the passage did they put it into their own language.",
+        "tags": [
+          "Understand",
+          "Translate"
+        ],
+        "episode": 4
+      },
+      {
+        "id": "check",
+        "label": "Is it a good translation?",
+        "eyebrow": "Episode 5",
+        "title": "How do we know it is a quality translation?",
+        "body": "The team went out in pairs to share the draft with family, neighbours and children, and asked them to retell it. What they heard helped them improve the translation. One man who heard the story asked to be baptized.",
+        "tags": [
+          "Check",
+          "Trustworthy",
+          "Clear",
+          "Natural"
+        ],
+        "episode": 5
+      },
+      {
+        "id": "tea",
+        "label": "Is it ready to share?",
+        "eyebrow": "Episode 6",
+        "title": "How do we know it is ready to share?",
+        "body": "Opposition came, and with it doubt. The Mai pointed to the tea farms of Tano: a field is planted, tended, harvested and shared, and then tended again. A translation is tested, improved and shared in the same way, and its care does not end.",
+        "tags": [],
+        "episode": 6
+      },
+      {
+        "id": "celebrate",
+        "label": "How do we share?",
+        "eyebrow": "Episode 7",
+        "title": "How do we share Bible translation?",
+        "body": "The Gospel of Luke was finished and in use. Believers from Jima and Talu came to celebrate, and to ask for help translating the Bible into their own languages. The Mai said to the Tano, “We believe you should guide them as we guided you.”",
+        "tags": [],
+        "episode": 7
+      },
+      {
+        "id": "onward",
+        "label": "Part of God’s mission",
+        "eyebrow": "When the church translates",
+        "title": "More than a project",
+        "body": "The Tano came to understand Bible translation not as a project to be completed, but as part of God’s mission to share the Gospel, make disciples, and strengthen the church.",
+        "tags": []
+      }
+    ]
+  },
   "why": {
     "heading": "Every faithful Bible translation process is built on three foundational principles.",
     "phases": [

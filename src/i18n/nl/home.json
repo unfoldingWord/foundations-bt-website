@@ -11,6 +11,119 @@
     "ctaStart": "Begin met leren",
     "ctaExplore": "Bekijk het raamwerk"
   },
+  "world": {
+    "railLabel": "Het verhaal van Tano",
+    "skip": "Sla het verhaal over",
+    "hint": "Scroll om het verhaal te volgen",
+    "watch": "Bekijk deze aflevering",
+    "sections": [
+      {
+        "id": "overture",
+        "label": "Het verhaal van Tano",
+        "eyebrow": "Het verhaal van Tano",
+        "title": "",
+        "body": "Volg de kerk in Tano terwijl ze de Bijbel leert vertalen in haar eigen taal.",
+        "tags": []
+      },
+      {
+        "id": "church",
+        "label": "Er ontstaat een kerk",
+        "eyebrow": "Nog niet lang geleden, in Tano",
+        "title": "Het goede nieuws schoot wortel.",
+        "body": "De mensen in Tano ontvingen het goede nieuws over Jezus met blijdschap, en er ontstond een kerk. Maar de paar Bijbels die ze hadden, waren in een handelstaal geschreven en de woorden waren moeilijk te begrijpen. Daarom begonnen hun leiders te bidden.",
+        "tags": []
+      },
+      {
+        "id": "mai",
+        "label": "Kunnen wij vertalen?",
+        "eyebrow": "Aflevering 1",
+        "title": "Kunnen wij de Bijbel vertalen?",
+        "body": "Twee leiders reisden naar Mai om de kerk daar te vragen de Bijbel voor hen te vertalen. Het antwoord verraste hen: “Wij kunnen het werk niet voor jullie doen, maar we kunnen jullie wel helpen en toerusten om zelf te vertalen.”",
+        "tags": [
+          "Wij kunnen de Bijbel vertalen"
+        ],
+        "episode": 1
+      },
+      {
+        "id": "table",
+        "label": "Wat is vertalen?",
+        "eyebrow": "Aflevering 2",
+        "title": "Wat is vertalen?",
+        "body": "Tijdens een gezamenlijke maaltijd goten de Mai water uit een kan in een beker. De vorm van het water veranderde, maar het bleef water. Zo brengt ook een vertaling betekenis over: de vorm kan veranderen, zodat de betekenis hetzelfde blijft.",
+        "tags": [
+          "Geen betekenis weglaten",
+          "Geen betekenis toevoegen",
+          "De betekenis niet veranderen"
+        ],
+        "episode": 2
+      },
+      {
+        "id": "team",
+        "label": "Hoe beginnen we?",
+        "eyebrow": "Aflevering 3",
+        "title": "Hoe gaan we van start?",
+        "body": "Jezus sprak over het berekenen van de kosten voordat je een toren bouwt. Daarom maakten de Tano een zorgvuldig plan. Wie gaan er vertalen? Voor wie is het? Welke hulpmiddelen hebben we al? Aan het eind van de dag deden velen uit de gemeenschap mee.",
+        "tags": [
+          "Vorm een team",
+          "Ken je gemeenschap",
+          "Gebruik wat je hebt"
+        ],
+        "episode": 3
+      },
+      {
+        "id": "translate",
+        "label": "Hoe vertalen we?",
+        "eyebrow": "Aflevering 4",
+        "title": "Hoe vertalen we?",
+        "body": "Steeds opnieuw luisterden ze naar het verhaal van Jezus en de storm. Ze stelden vragen, verdiepten zich in de achtergrond en wogen elk woord. Pas toen ze het tekstgedeelte begrepen, gaven ze het weer in hun eigen taal.",
+        "tags": [
+          "Begrijpen",
+          "Vertalen"
+        ],
+        "episode": 4
+      },
+      {
+        "id": "check",
+        "label": "Is het een goede vertaling?",
+        "eyebrow": "Aflevering 5",
+        "title": "Hoe weten we of het een goede vertaling is?",
+        "body": "Het team ging twee aan twee op pad, deelde de eerste versie met familie, buren en kinderen en vroeg hun het verhaal na te vertellen. Wat ze hoorden, hielp hen de vertaling te verbeteren. Een man die het verhaal hoorde, vroeg of hij gedoopt mocht worden.",
+        "tags": [
+          "Controleren",
+          "Betrouwbaar",
+          "Helder",
+          "Natuurlijk"
+        ],
+        "episode": 5
+      },
+      {
+        "id": "tea",
+        "label": "Klaar om te delen?",
+        "eyebrow": "Aflevering 6",
+        "title": "Hoe weten we of het klaar is om te delen?",
+        "body": "Er kwam tegenstand, en daarmee ook twijfel. De Mai wezen op de theevelden van Tano: een veld wordt beplant, verzorgd en geoogst, de thee wordt gedeeld, en daarna wordt het veld weer verzorgd. Zo wordt ook een vertaling gecontroleerd, verbeterd en gedeeld, en de zorg ervoor houdt niet op.",
+        "tags": [],
+        "episode": 6
+      },
+      {
+        "id": "celebrate",
+        "label": "Hoe delen we het?",
+        "eyebrow": "Aflevering 7",
+        "title": "Hoe delen we Bijbelvertaling met anderen?",
+        "body": "Het evangelie van Lucas was klaar en werd gebruikt. Gelovigen uit Jima en Talu kwamen om mee te vieren en om hulp te vragen bij het vertalen van de Bijbel in hun eigen taal. De Mai zeiden tegen de Tano: “Wij geloven dat jullie hen moeten begeleiden, zoals wij jullie hebben begeleid.”",
+        "tags": [],
+        "episode": 7
+      },
+      {
+        "id": "onward",
+        "label": "Onderdeel van Gods missie",
+        "eyebrow": "Als de kerk vertaalt",
+        "title": "Meer dan een project",
+        "body": "De Tano gingen inzien dat Bijbelvertaling geen project is dat je afrondt, maar een onderdeel van Gods missie om het evangelie te delen, discipelen te maken en de kerk te versterken.",
+        "tags": []
+      }
+    ]
+  },
   "why": {
     "heading": "Elke getrouwe Bijbelvertaling rust op drie basisprincipes.",
     "phases": [

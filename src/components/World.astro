@@ -1,0 +1,137 @@
+---
+// The Tano scroll world: the top of the home page. A pre-rendered camera
+// flight through the Tano story, scrubbed by scroll, with the story's words as
+// HTML over it.
+//
+// This markup is the whole story, in order, with one still picture per
+// section. Without JavaScript (and without the "world-js" class the inline
+// script below sets) world.css lays it out as a readable stack. With
+// JavaScript, /assets/js/world.js pins the stage and plays the film behind
+// the same headings and paragraphs.
+//
+// The film's file names come from public/assets/world/manifest.json
+// through src/lib/world.ts; the words from src/i18n/{locale}/home.json
+// (`world`, plus the existing `hero` strings for the h1 and its buttons);
+// accents, pacing and episode links from src/data/world.ts.
+import { loadFilm, FRAME } from '../lib/world';
+import { STORY, CONNECTOR_SCROLL, SEAM_CROSSFADE, episodeUrl, episodeLocale } from '../data/world';
+import { LEARN_URLS } from '../data/site';
+import { byCode, defaultLocale } from '../i18n/config';
+import { content } from '../i18n/content';
+
+interface Props {
+  locale: string;
+  /** id of the first block after the world: where "Skip the story" goes. */
+  after: string;
+}
+const { locale, after } = Astro.props;
+const t = content<any>(locale, 'home');
+const w = t.world;
+const film = loadFilm();
+
+// A locale without its own story strings shows the English ones
+// (src/i18n/content.ts). Say so in the markup, so a screen reader pronounces
+// them as English and a right-to-left page sets them left to right. (Never on
+// a positioned element itself: its inset-inline-* would follow its own dir.)
+const english = locale !== defaultLocale && JSON.stringify(w) === JSON.stringify(content<any>(defaultLocale, 'home').world);
+const en = english ? { lang: 'en', dir: 'ltr' } : {};
+
+const last = film.sections.length - 1;
+const sections = film.sections.map((f, i) => {
+  const s = w.sections.find((x: any) => x.id === f.id);
+  if (!s) throw new Error(`src/i18n: no world.sections entry with id "${f.id}"`);
+  const place = STORY[f.id];
+  if (s.tags.length !== place.tags.length) throw new Error(`src/data/world.ts: "${f.id}" has ${place.tags.length} tag tones for ${s.tags.length} tags`);
+  return {
+    ...f,
+    ...place,
+    s,
+    i,
+    tones: place.tags.map((tone) => (tone === 'accent' ? place.accent : tone)),
+    // The overture's picture is the film's first frame: it is what the stage
+    // shows on landing, so it is the one image this page preloads.
+    picture: i === 0 ? f.first : f.still,
+    watch: s.episode ? episodeUrl(locale, s.episode) : null,
+  };
+});
+const units = sections.reduce((sum, s) => sum + s.scroll, 0) + film.connectors.length * CONNECTOR_SCROLL;
+const watchLang = byCode(episodeLocale(locale)).tag;
+const pageLang = byCode(locale).tag;
+
+// What world.js needs to know about the film. Escaped so no string can close
+// the <script> element.
+const data = JSON.stringify({
+  fps: film.fps,
+  sections: film.sections.map(({ id, clip, first, still, last }) => ({ id, clip, first, still, last })),
+  connectors: film.connectors.map(({ clip, first }) => ({ clip, first })),
+}).replace(/</g, '\\u003c');
+---
+<script is:inline>document.documentElement.classList.add('world-js');</script>
+<div class="world" data-world data-connector-scroll={CONNECTOR_SCROLL} data-crossfade={SEAM_CROSSFADE} data-placeholder={film.placeholder ? 'true' : undefined} style={`--world-units:${+units.toFixed(4)}`}>
+  <div class="world-stage">
+    <a class="world-skip" href={`#${after}`}><span {...en} set:html={w.skip} /></a>
+    <div class="world-film" aria-hidden="true"></div>
+    <div class="world-progress" aria-hidden="true"><span></span></div>
+
+    {sections.map(({ id, s, i, accent, tones, scroll, linger, people, picture, watch }) => (
+      <article class={`world-section world-tone-${accent}`} id={`story-${id}`} data-section={id} data-scroll={scroll} data-linger={linger} data-people-d={people.d.join(' ')} data-people-m={people.m.join(' ')}>
+        <picture class="world-still">
+          <source media="(orientation: portrait)" srcset={picture.m} width={FRAME.m.width} height={FRAME.m.height} />
+          <img src={picture.d} width={FRAME.d.width} height={FRAME.d.height} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding={i === 0 ? 'sync' : 'async'} fetchpriority={i === 0 ? 'high' : undefined} />
+        </picture>
+        {/* The card is a window: when the words are taller than the room they
+            have, world.js lets the page's scroll carry .world-card__in past it. */}
+        <div class="world-card"><div class="world-card__in">
+          <div class="world-card__head">
+            <p class="world-eyebrow" {...en} set:html={s.eyebrow} />
+            {i === 0
+              ? <h1 class="world-title world-title--page" id={`story-${id}-title`}><span set:html={t.hero.before} /><span class="world-title__mark" set:html={t.hero.highlight} /><span set:html={t.hero.after} /></h1>
+              : <h2 class="world-title" id={`story-${id}-title`} {...en} set:html={s.title} />}
+          </div>
+          <div class="world-card__text">
+            {i === 0 && <p class="world-lede" set:html={t.hero.desc} />}
+            <p class="world-body" {...en} set:html={s.body} />
+            {s.tags.length > 0 && (
+              <ul class="world-tags" {...en}>
+                {s.tags.map((tag: string, k: number) => <li class={`world-tag world-tag-${tones[k]}`} set:html={tag} />)}
+              </ul>
+            )}
+          </div>
+          {watch && (
+            <p class="world-more" {...en}>
+              <a class="world-watch" href={watch} target="_blank" rel="noopener" hreflang={watchLang !== pageLang ? watchLang : undefined} aria-describedby={`story-${id}-title`}><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="6 3 21 12 6 21 6 3" fill="currentColor" /></svg><span set:html={w.watch} /></a>
+            </p>
+          )}
+          {i === 0 && (
+            <div class="world-cta">
+              <a href="#learn" class="btn-primary" set:html={t.hero.ctaStart} />
+              <a href="#explore-the-framework" class="world-btn" set:html={t.hero.ctaExplore} />
+            </div>
+          )}
+          {i === last && (
+            <div class="world-cta">
+              <a href={LEARN_URLS[0]} target="_blank" rel="noopener" class="btn-primary" set:html={t.learn.cards[0].cta} />
+              <a href="#explore-the-framework" class="world-btn" set:html={t.hero.ctaExplore} />
+            </div>
+          )}
+        </div></div>
+        {/* world.js stands it at the foot of the stage where it is clear of
+            everything else, or moves it into the foot of the card where the
+            words are a sheet. (The wrapper is what is positioned: `en` may
+            set a dir, see above.) */}
+        {i === 0 && <div class="world-hint"><p {...en} set:html={w.hint} /><i aria-hidden="true"></i></div>}
+      </article>
+    ))}
+
+    <nav class="world-rail" aria-label={w.railLabel} lang={english ? 'en' : undefined}>
+      <ol>
+        {sections.map(({ id, s, accent }) => (
+          <li><a class={`world-rail__dot world-tone-${accent}`} href={`#story-${id}`}><span class="world-rail__label"><span {...en} set:html={s.label} /></span><i aria-hidden="true"></i></a></li>
+        ))}
+      </ol>
+    </nav>
+  </div>
+  <div class="world-track" aria-hidden="true"></div>
+  <script is:inline type="application/json" class="world-data" set:html={data} />
+</div>
+<script is:inline defer src="/assets/js/world.js" onerror="document.documentElement.classList.remove('world-js')"></script>

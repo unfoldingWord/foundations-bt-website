@@ -11,6 +11,119 @@
     "ctaStart": "Comenzar a aprender",
     "ctaExplore": "Explorar el marco"
   },
+  "world": {
+    "railLabel": "La historia de Tano",
+    "skip": "Saltar la historia",
+    "hint": "Desplázate para seguir la historia",
+    "watch": "Ver este episodio",
+    "sections": [
+      {
+        "id": "overture",
+        "label": "La historia de Tano",
+        "eyebrow": "La historia de Tano",
+        "title": "",
+        "body": "Sigue a la iglesia de Tano mientras aprende a traducir la Biblia a su propio idioma.",
+        "tags": []
+      },
+      {
+        "id": "church",
+        "label": "Nace una iglesia",
+        "eyebrow": "No hace mucho, en Tano",
+        "title": "Las buenas nuevas echaron raíces.",
+        "body": "La gente de Tano recibió con gozo las buenas nuevas de Jesús, y nació una iglesia. Pero las pocas Biblias que tenían estaban en un idioma usado para el comercio, y las palabras eran difíciles de entender. Entonces sus líderes comenzaron a orar.",
+        "tags": []
+      },
+      {
+        "id": "mai",
+        "label": "¿Podemos traducir?",
+        "eyebrow": "Episodio 1",
+        "title": "¿Podemos traducir la Biblia?",
+        "body": "Dos líderes viajaron a Mai para pedirle a la iglesia de allí que les tradujera la Biblia. La respuesta los sorprendió: “No podemos hacer el trabajo por ustedes, pero podemos ayudar a capacitarlos para que ustedes mismos hagan la traducción”.",
+        "tags": [
+          "Podemos traducir la Biblia"
+        ],
+        "episode": 1
+      },
+      {
+        "id": "table",
+        "label": "¿Qué es la traducción?",
+        "eyebrow": "Episodio 2",
+        "title": "¿Qué es la traducción?",
+        "body": "Mientras compartían una comida, los hermanos de Mai vertieron agua de una jarra en un vaso. La forma del agua cambió, pero seguía siendo agua. La traducción transmite el significado de la misma manera: la forma puede cambiar para que el significado siga siendo el mismo.",
+        "tags": [
+          "No quitar significado",
+          "No añadir significado",
+          "No cambiar el significado"
+        ],
+        "episode": 2
+      },
+      {
+        "id": "team",
+        "label": "¿Cómo empezamos?",
+        "eyebrow": "Episodio 3",
+        "title": "¿Cómo empezamos?",
+        "body": "Jesús habló de calcular el costo antes de construir una torre, así que los creyentes de Tano planificaron con cuidado. ¿Quién traducirá? ¿Para quién es? ¿Qué herramientas ya tenemos? Al final del día, muchos de la comunidad se habían sumado al trabajo.",
+        "tags": [
+          "Formar un equipo",
+          "Conocer a tu comunidad",
+          "Usar lo que tienes"
+        ],
+        "episode": 3
+      },
+      {
+        "id": "translate",
+        "label": "¿Cómo traducimos?",
+        "eyebrow": "Episodio 4",
+        "title": "¿Cómo traducimos?",
+        "body": "Escucharon la historia de Jesús y la tormenta una y otra vez. Hicieron preguntas, estudiaron el contexto y pensaron bien cada palabra. Solo cuando comprendieron el pasaje lo expresaron en su propio idioma.",
+        "tags": [
+          "Comprender",
+          "Traducir"
+        ],
+        "episode": 4
+      },
+      {
+        "id": "check",
+        "label": "¿Es una buena traducción?",
+        "eyebrow": "Episodio 5",
+        "title": "¿Cómo sabemos que es una traducción de calidad?",
+        "body": "Los miembros del equipo salieron de dos en dos para compartir el borrador con familiares, vecinos y niños, y les pidieron que ellos mismos contaran la historia. Lo que oyeron los ayudó a mejorar la traducción. Un hombre que oyó la historia pidió ser bautizado.",
+        "tags": [
+          "Verificar",
+          "Confiable",
+          "Clara",
+          "Natural"
+        ],
+        "episode": 5
+      },
+      {
+        "id": "tea",
+        "label": "¿Está lista para compartir?",
+        "eyebrow": "Episodio 6",
+        "title": "¿Cómo sabemos que está lista para compartir?",
+        "body": "Llegó la oposición, y con ella la duda. Los hermanos de Mai pusieron como ejemplo los campos de té de Tano: un campo se planta, se cuida, se cosecha y se comparte, y luego se vuelve a cuidar. De la misma manera, una traducción se pone a prueba, se mejora y se comparte, y su cuidado no termina.",
+        "tags": [],
+        "episode": 6
+      },
+      {
+        "id": "celebrate",
+        "label": "¿Cómo compartimos?",
+        "eyebrow": "Episodio 7",
+        "title": "¿Cómo compartimos la traducción bíblica?",
+        "body": "El Evangelio de Lucas estaba terminado y en uso. Creyentes de Jima y Talu vinieron a celebrar y a pedir ayuda para traducir la Biblia a sus propios idiomas. La iglesia de Mai le dijo a la de Tano: “Creemos que ustedes deben guiarlos como nosotros los guiamos a ustedes”.",
+        "tags": [],
+        "episode": 7
+      },
+      {
+        "id": "onward",
+        "label": "Parte de la misión de Dios",
+        "eyebrow": "Cuando la iglesia traduce",
+        "title": "Más que un proyecto",
+        "body": "Los creyentes de Tano llegaron a comprender la traducción bíblica no como un proyecto que se termina, sino como parte de la misión de Dios de compartir el evangelio, hacer discípulos y fortalecer a la iglesia.",
+        "tags": []
+      }
+    ]
+  },
   "why": {
     "heading": "Todo proceso fiel de traducción bíblica se basa en tres principios fundamentales.",
     "phases": [

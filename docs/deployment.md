@@ -16,6 +16,8 @@ To recreate it: Workers & Pages → Create → Pages → Connect to Git → `unf
 - Production branch `main`
 - Build command `npm run build`, output directory `dist`, root directory: the repository root
 
+**The film must be committed.** The host only runs `npm run build`, so everything in `public/assets/world/` (the clips, the stills and `manifest.json`) has to be in the repository. Without it the build stops with "manifest.json is missing". With the placeholder film (`"placeholder": true` in the manifest) previews build, with a warning in the log, but the production branch does not: `src/lib/world.ts` stops the build when `CF_PAGES_BRANCH` is `main`, and on a production build at Netlify. If the production branch is ever renamed, change it there too.
+
 The first production build failed because `main` had no `package.json`, and it stays that way until the Astro site is on `main`. Every other branch gets a preview, which Cloudflare marks `noindex`.
 
 ## 2. Go live

@@ -13,7 +13,7 @@ nav{background:#014263;padding:0 3rem;display:flex;align-items:center;justify-co
 .nav-cta{background:#E59D33;color:#fff!important;padding:8px 20px;border-radius:7px;font-weight:700!important;}
 
 /* ── BUTTONS ── */
-.btn-primary{background:#E59D33;color:#fff;font-size:14px;font-weight:800;padding:13px 32px;border-radius:8px;display:inline-block;}
+.btn-primary{background:#E59D33;color:#014263;font-size:14px;font-weight:800;padding:13px 32px;border-radius:8px;display:inline-block;}
 .btn-secondary{background:rgba(255,255,255,0.12);color:#fff;font-size:14px;font-weight:700;padding:13px 32px;border-radius:8px;border:1px solid rgba(255,255,255,0.35);display:inline-block;}
 .btn-teal{background:#31ADE3;color:#fff;font-size:14px;font-weight:700;padding:11px 24px;border-radius:8px;display:inline-block;}
 .btn-link{color:#014263;font-size:13px;font-weight:800;border:1px solid #014263;padding:8px 18px;border-radius:7px;display:inline-block;}
@@ -172,6 +172,18 @@ footer{background:#1A1714;padding:2.5rem 3rem;display:flex;align-items:center;ju
 
 
 /* ── RESPONSIVE ── */
+/* The framework diagram stacks up to 960px: side by side it is wider than the
+   page below about 890px in English and 936px in Russian, the longest.
+   (main.js draws its connector lines above the same width.) */
+@media (max-width: 960px) {
+  .fw-mid-row{flex-wrap:wrap;justify-content:center;}
+  .fw-side-left,.fw-side-right{flex-direction:row;flex-wrap:wrap;gap:0.5rem;width:100%;align-items:center;justify-content:center;}
+  .fw-wheel-wrap{width:100%;order:-1;}
+  .fw-top-row{flex-wrap:wrap;}
+  .fw-chip{max-width:100%;display:none;}
+  .fw-chip.fw-active{display:flex;}
+  #fw-connectors{display:none;}
+}
 @media (max-width: 768px) {
   nav{padding:0 1.25rem;}
   .nav-links{gap:0.75rem;}
@@ -184,13 +196,6 @@ footer{background:#1A1714;padding:2.5rem 3rem;display:flex;align-items:center;ju
   .why-cards{grid-template-columns:1fr;gap:1rem;}
   .six-grid{grid-template-columns:1fr;}
   .learn-grid{grid-template-columns:1fr;gap:1.25rem;}
-  .fw-mid-row{flex-wrap:wrap;justify-content:center;}
-  .fw-side-left,.fw-side-right{flex-direction:row;flex-wrap:wrap;gap:0.5rem;width:100%;align-items:center;justify-content:center;}
-  .fw-wheel-wrap{width:100%;order:-1;}
-  .fw-top-row{flex-wrap:wrap;}
-  .fw-chip{max-width:100%;display:none;}
-  .fw-chip.fw-active{display:flex;}
-  #fw-connectors{display:none;}
   .sec-amber>div{padding:3rem 1.5rem!important;}
   .go-deeper-grid{grid-template-columns:1fr!important;}
   .bt-mockup-wrap{flex-direction:column;align-items:center!important;}
@@ -214,7 +219,9 @@ footer{background:#1A1714;padding:2.5rem 3rem;display:flex;align-items:center;ju
 }
 
 /* ============================================================
-   Everything above is the static page's stylesheet, unchanged.
+   Everything above is the static page's stylesheet. Changed since: the
+   ink of .btn-primary (white on amber was 2.3:1) and the width at which
+   the framework diagram stacks.
    Below: localization (src/i18n/) and accessibility additions.
    ============================================================ */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
@@ -243,6 +250,18 @@ footer{background:#1A1714;padding:2.5rem 3rem;display:flex;align-items:center;ju
   .lang-switcher__code{display:inline;}
 }
 
+/* The header's two text links do not fit beside the logo, the language and the
+   button below about 560px. */
+@media (max-width:600px){.nav-links > a:not(.nav-cta){display:none;}}
+/* The narrowest phones, and a page zoomed to 400%: a tighter header. */
+@media (max-width:360px){
+  nav{padding:0 0.5rem;}
+  .nav-brand{gap:6px;}
+  .nav-brand .name{font-size:16px;}
+  .nav-links{gap:0.5rem;}
+  .nav-cta{padding:8px 12px;}
+}
+
 /* ── SCRIPTS ── Nunito Sans has no Urdu or Burmese; the stack in `body`
    already names the Noto face for the other scripts. The files are
    self-hosted packs (scripts/build-font-css.mjs), one per script. */
@@ -260,3 +279,12 @@ html[data-script="nastaliq"] *{letter-spacing:0!important;}
 /* ── RIGHT TO LEFT ── (ar, fa, ur): what the page writes with left/right */
 [dir="rtl"] .go-deeper-grid a{text-align:right!important;}
 [dir="rtl"] ul[style*="padding-left"]{padding-left:0!important;padding-right:16px!important;}
+
+/* ── ANCHORS AND FOCUS ── Whatever the browser scrolls to (an #anchor, a
+   focused link) stops below the sticky header instead of under it. */
+html{scroll-padding-top:64px;}
+
+/* ── SAFE AREAS ── The viewport is "viewport-fit=cover" (Base.astro) so the
+   scroll world can keep its words clear of a phone's home indicator. That
+   also lets the page run under a landscape notch, so keep it out, as before. */
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);}

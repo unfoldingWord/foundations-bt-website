@@ -9,3 +9,6 @@ dist/
 
 # Generated per-script font packs (scripts/build-font-css.mjs)
 public/assets/fonts/
+
+# Screenshots written by scripts/world-qa.mjs
+world-qa/

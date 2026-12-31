@@ -39,7 +39,21 @@ export function websiteNode() {
   };
 }
 
-export function webPageNode(url: string, name: string, description: string, dateModified: string, inLanguage = 'en') {
+/** One place in the Tano story (the scroll world at the top of the page), as
+ *  a part of the WebPage. Only what the page itself says. */
+export function storyPartNode(pageUrl: string, part: { id: string; name: string; text: string; position: number; video?: string }) {
+  return {
+    '@type': 'WebPageElement',
+    '@id': `${pageUrl}#story-${part.id}`,
+    url: `${pageUrl}#story-${part.id}`,
+    position: part.position,
+    name: part.name,
+    description: part.text,
+    ...(part.video ? { isBasedOn: part.video } : {}),
+  };
+}
+
+export function webPageNode(url: string, name: string, description: string, dateModified: string, inLanguage = 'en', hasPart?: unknown[]) {
   return {
     '@type': 'WebPage',
     '@id': `${url}#webpage`,
@@ -51,6 +65,7 @@ export function webPageNode(url: string, name: string, description: string, date
     author: { '@id': PUBLISHER_ID },
     publisher: { '@id': PUBLISHER_ID },
     dateModified,
+    ...(hasPart?.length ? { hasPart } : {}),
   };
 }
 
