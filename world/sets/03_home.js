@@ -15,6 +15,16 @@ function lastPiece(env) {
   return [[door.x, 690, w0], on(0), on(1), on(1.6)];
 }
 
+// The yard's path below the doorstep. As the camera comes near, the meadow's crest slides down over the yard. Each point is the place (yard px) and width where the middle of
+// the meadow's road (1042, 866, width 200) covers the yard at one moment, so the two pieces meet at every moment. The two formats have different cameras, so each has its own points.
+// If the camera of c03, the meadow's crest or the first points of its road change, work these out again: q = (1540 - cz) / (960 - cz), X = 960 + (cx + (82 * 0.96 - cx) * q) / 1.54,
+// Y = 540 + (cy + (325.5 * 0.96 - cy) * q) / 1.54, width = 200 * 0.96 * q / 1.54 (cx, cy, cz = camera in this set); then a few px of correction, because K.ribbon tilts its
+// edges on a slanting path: what must meet is the two edges, not the middle.
+const YARD_PATH = {
+  d: [[1058, 805, 155], [1056, 841, 182], [1053, 890, 219], [1047, 1007, 308], [1040, 1136, 404], [1020, 1500, 678]],
+  m: [[1073, 809, 153], [1082, 842, 179], [1096, 885, 211], [1115, 952, 261], [1132, 1019, 311], [1164, 1150, 409], [1276, 1540, 696]],
+};
+
 export default function (S) {
   // haze: this country is seen from far off, behind Mai, for a long time. With full haze it stood there as a flat mint band; so the layers take about half of it, the near ones more.
   // ---------------- behind the house: a hill with a far town, the village on its slope ----------------
@@ -51,9 +61,9 @@ export default function (S) {
   // ---------------- the yard in front of the door ----------------
   const yard = [[-1500, 706], [-300, 712], [400, 716], [780, 719], [1057, 720], [1400, 719], [2000, 712], [3400, 700]];
   S.layer(1540, 'yard', (ctx, P, env) => {
-    // the path begins behind the ridge, square to the doorstep; where the meadow's crest crosses it (y 870 to 1000) it has the place and width of the meadow's road
+    // the path begins behind the ridge, square to the doorstep, and then follows YARD_PATH, so that it meets the meadow's road at the meadow's crest
     const g = K.ground(ctx, P, yard, 0, '#8FD150', { color2: '#48A548', depth: 230 }); ctx.save(); ctx.clip(g);
-    K.road(ctx, P, [[door.x, 690, 130], [door.x, 738, 138], [1050, 800, 162], [1062, 868, 200], [1074, 937, 250], [1108, 1016, 318], [1120, 1300, 620]]); ctx.restore();
+    K.road(ctx, P, [[door.x, 690, 130], [door.x, 738, 138], ...YARD_PATH[env.aspect === 'm' ? 'm' : 'd']]); ctx.restore();
     K.hillMarks(ctx, P, yard, { seed: 64, depth: 240, cell: 90, size: 0.55, scallop: 0.35, tuft: 0.9, flower: 0.4, avoid: (x, y) => Math.abs(x - 1060) < 100 + (y - 719) * 0.6 || y < 730 });
     K.props.plantPot(ctx, P, 950, 732, 1.55, { seed: 2 }); K.props.pot(ctx, P, 912, 738, 1.25, { color: '#C9774A' }); K.props.jug(ctx, P, 1160, 733, 1.45, {}); K.props.pot(ctx, P, 1196, 737, 1.6, { color: '#A8536A' });
     // washing on two posts, beside the house
@@ -66,7 +76,7 @@ export default function (S) {
   S.layer(960, 'meadow', (ctx, P, env) => {
     K.teardrop(ctx, P, 110, 862, 430, { seed: 41, color: '#3A9649' }); K.teardrop(ctx, P, -60, 862, 330, { seed: 44, color: '#58A848' }); K.roundTree(ctx, P, 1900, 862, 440, { seed: 20, shape: 'dome' });
     const g = K.ground(ctx, P, m1, 0, '#A2DA55', { color2: '#52AC4A', depth: 300 }); ctx.save(); ctx.clip(g);
-    K.road(ctx, P, [[1042, 838, 192], [1042, 880, 202], [1034, 908, 222], [1012, 950, 262], [985, 1060, 370], [1010, 1240, 560], [1090, 1560, 900], [1150, 2300, 1500]]); ctx.restore();
+    K.road(ctx, P, [[1042, 838, 192], [1042, 880, 202], [1034, 908, 222], [1012, 950, 262], [985, 1060, 370], [1010, 1240, 560], [1090, 1560, 900], [1150, 2300, 1500]], { seed: 23418 }); ctx.restore();   // this seed has only light paint and no pebbles at the crest, so no line shows across the path there
     K.hillMarks(ctx, P, m1, { seed: 14, depth: 380, cell: 120, size: 0.8, tuft: 0.9, flower: 0.5, rock: 0.12, bush: 0.12, color: '#4FA246', avoid: (x, y) => Math.abs(x - 1030) < 170 + (y - 860) * 0.8 });
     for (const [x, y, w, h, c, q] of [[560, 930, 300, 86, '#2F8048', 4], [330, 1010, 360, 110, '#256F45', 5], [1480, 940, 320, 92, '#2F8048', 4], [1730, 1030, 380, 120, '#256F45', 6]]) K.fgBush(ctx, P, x, y, w, h, { seed: x, t: env.t, color: c, flowers: q });
     K.rocks(ctx, P, 1290, 926, 110, 7); K.grass(ctx, P, 690, 948, 130, 70, { seed: 3, t: env.t });

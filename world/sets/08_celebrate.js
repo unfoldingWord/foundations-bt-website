@@ -31,11 +31,15 @@ const WAY = {
 
 // THE PATH ON, from the clearing over two slopes to the next place. Its top on the far hill goes where the crest road of `onward` is seen to arrive: [camera z, x, width] in set units.
 const ON = { d: [[843, 390, 58], [1489, 417, 69], [2140, 441, 76], [2668, 432, 86], [3246, 388, 100], [3849, 412, 107]], m: [[813, 455, 59], [1514, 474, 70], [2169, 493, 77], [2697, 481, 86], [3270, 435, 101], [3867, 464, 107]] };
+// Below that it follows the line on which the crest of the middle hill slides over it (camera c09:0 to 0.35), at the width ONMID has on that crest, as in WAY: moving ONMID's second point or the camera needs new lines.
+const ONFOLD = { d: [[394, 210, 184], [400, 420, 250], [395, 548, 275], [391, 784, 323], [384, 1206, 411], [375, 1889, 558], [343, 4384, 1103]], m: [[388, 210, 184], [373, 420, 250], [376, 553, 277], [373, 715, 310], [366, 907, 350], [352, 1247, 422], [317, 1998, 585], [168, 5042, 1256]] };
 const onward = (S, env) => {
   const T = ON[env.aspect], z = K.clamp(env.cam.z - S.origin[2], T[0][0], T[5][0]), i = Math.min(4, T.findIndex((q, j) => j === 5 || z <= T[j + 1][0])), u = (z - T[i][0]) / (T[i + 1][0] - T[i][0]), x = K.lerp(T[i][1], T[i + 1][1], u), w = K.lerp(T[i][2], T[i + 1][2], u);
-  return [[x - 4, -110, w * 0.8], [x, -58, w], [470, 50, 118], [392, 210, 172], [440, 480, 262], [372, 1000, 430], [400, 2400, 800]];
+  return [[x - 4, -110, w * 0.8], [x, -58, w], [470, 50, 118], ...ONFOLD[env.aspect]];
 };
-const ONMID = [[268, 110, 110], [264, 152, 130], [226, 245, 172], [292, 420, 240], [240, 800, 390], [260, 1700, 700]];
+const ONMID = [[266, 110, 114], [264, 161, 130], [244, 262, 172], [292, 420, 240], [240, 800, 390], [260, 1700, 700]];
+// a soft tone along a road at depth z: [y in set units, alpha], so that two pieces are equally bright where one slides over the other
+const toneTo = (ctx, path, z, color, T) => { const Y = (y) => at(z, 0, y)[1], a = Y(T[0][0]), b = Y(T[T.length - 1][0]), g = ctx.createLinearGradient(0, a, 0, b); for (const [y, k] of T) g.addColorStop((Y(y) - a) / (b - a), K.rgba(color, k)); ctx.save(); ctx.clip(path); ctx.fillStyle = g; ctx.fillRect(-4000, a, 10000, b - a); ctx.restore(); };
 const roadTo = (z, pts) => pts.map(([x, y, w]) => [...at(z, x, y), (w * 1000) / z]);
 
 export default function (S) {
@@ -63,7 +67,7 @@ export default function (S) {
   S.layer(4300, 'farHill', (ctx, P, env) => {
     K.ground(ctx, P, far, 0, '#8CC46A', { color2: '#5AA35A', depth: 150 });
     K.hillMarks(ctx, P, far, { seed: 3, depth: 130, cell: 130, size: 0.7, tree: 0.25, treeH: [26, 54], treeColor: '#3E8F55', bush: 0.25, avoid: (x, y) => Math.abs(x - 1060) < 60 });
-    above(ctx, env, far, () => K.road(ctx, P, roadTo(4300, onward(S, env)), { color: '#BDBB8A', seed: 37, grass: false }));
+    above(ctx, env, far, () => toneTo(ctx, K.road(ctx, P, roadTo(4300, onward(S, env)), { color: '#BDBB8A', seed: 37, grass: false }), 4300, '#F6F0C4', [[470, 0], [590, 0.26], [700, 0.5], [890, 0.5], [1040, 0.26], [1470, 0.16], [2400, 0]]));
     K.hillLights(ctx, P, far, { t: env.t, seed: 9, spacing: 380, size: 2.2, chance: 0.6, depth: [20, 60] });
     // low growth on both sides of the path, seen when the camera flies over this slope
     if (env.cam.z - S.origin[2] > 300) for (const [x, y, w, h, k, f] of [[178, 92, 120, 40, 2, 0], [262, 102, 80, 24, 4, 0], [-150, 128, 86, 28, 6, 0], [-226, 140, 140, 46, 8, 2], [250, 226, 170, 54, 10, 3], [372, 240, 104, 32, 12, 0], [-330, 262, 190, 60, 14, 0], [-196, 284, 90, 26, 5, 0]]) { const X = 960 + 98 + Math.sign(x) * Math.max(Math.abs(x), w * 0.55 + 20 + y * 0.12), Y = K.ridgeY(far, X) + y; if (env.vis(X, Y, w)) K.fgBush(ctx, P, X, Y, w, h, { seed: k + 80, flowers: f, kind: k % 2 ? 'blades' : 'lobes', t: env.t, color: '#1C5641' }); }
@@ -75,7 +79,7 @@ export default function (S) {
     tr(-1700, 170, 3); tr(-1350, 120, 5, K.treeGroup); tr(-820, 100, 8); tr(1080, 110, 9); tr(1420, 150, 12, K.treeGroup); tr(1980, 190, 15); tr(2700, 170, 18); tr(-2700, 190, 21, K.treeGroup);
     K.ground(ctx, P, mid, 0, '#6DB45E', { color2: '#43935A', depth: 170 }); K.hillMarks(ctx, P, mid, { seed: 8, depth: 150, bush: 0.35, size: 0.9, tree: 0.12, treeH: [40, 80], avoid: (x) => Math.abs(x - 1056) < 90 });
     K.village(ctx, P, 960 + 1500 / 2.7, 690, { rows: 3, rowH: 32, stepX: 24, scale: 0.46, xEnd: 960 + 2700 / 2.7, gap: 0.45, seed: 21, vis: env.vis }); for (const side of [{ x1: 850 }, { x0: 1270 }]) K.hillLights(ctx, P, mid, { t: env.t, seed: 4, spacing: 420, size: 3, chance: 0.7, depth: [30, 90], ...side });   // no houses where the path runs
-    above(ctx, env, mid, () => K.road(ctx, P, roadTo(2700, ONMID), { color: '#BDBB8A', seed: 38, grass: false }));
+    above(ctx, env, mid, () => toneTo(ctx, K.road(ctx, P, roadTo(2700, ONMID), { color: '#BDBB8A', seed: 38, grass: false }), 2700, '#7E8A62', [[150, 0.22], [185, 0.2], [260, 0]]));
     groves(ctx, P, env, mid, 8, 1, 960 + 258 / 2.7, 5, 1, (x, y) => x > 1440 && x < 2010 && y < 730);   // nothing on the roofs of the houses
   });
   // ---------------- big dark trees on both sides of the clearing ----------------
@@ -170,7 +174,7 @@ export default function (S) {
       for (const [x, dy, w, h, k] of [[-66, 42, 20, 15, 21], [-54, 45, 26, 25, 22], [-41, 43, 18, 17, 23], [-24, 55, 16, 11, 24], [-13, 53, 20, 17, 25]]) { P.blob(ctx, ...at(830, FX + x, G + dy - 1), w * 0.8, 6, '#123F30', 0.5); near(x, dy, w, h, k); } near(112, 66, 44, 20, 28); K.rock(ctx, P, ...at(830, FX - 96, G + 62), 34, 16, 4); near(-94, 64, 44, 9, 30); near(-120, 84, 170, 52, 23, 4); near(200, 96, 190, 60, 24, 5); near(-34, 112, 60, 30, 25);  near(-60, 150, 210, 62, 26, 5); near(80, 172, 120, 40, 27);
     }
     one(ctx, P, 830, ring(env, 134, 124), 'taluMan', { ...o, dir: -1, headTurn: 150, glow: { side: -1, power: 0.7 } }, m ? 6 : 34, m ? H : H * 1.5);
-    one(ctx, P, 830, ring(env, -248, -112), K.extra('tano', 14, { who: 'man', color: '#6E3A5E' }), { ...o, dir: 1, headTurn: 150, glow: { side: 1, power: 0.7 } }, m ? 8 : 34, m ? H : H * 1.5);
+    one(ctx, P, 830, ring(env, -345, -112), K.extra('tano', 14, { who: 'man', color: '#6E3A5E' }), { ...o, dir: 1, headTurn: 150, glow: { side: 1, power: 0.7 } }, m ? 8 : 34, m ? H : H * 1.5);
   }, { near: 24, lit: false });
   const lawn = ridgeAt(750, [[-5000, 300], [-700, 308], [-260, 326], [150, 318], [420, 330], [1000, 306], [5000, 300]]);
   S.layer(750, 'lawn', (ctx, P, env) => {                                  // drawn by hand: K.foreground makes too many small plants for a layer that is seen from far away as well

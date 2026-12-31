@@ -77,7 +77,7 @@ function way(ctx, P, T, sd = 5) {
       if (r() < 0.6) { c.fillStyle = K.rgba('#A8A05E', 0.55); c.beginPath(); c.ellipse(m + r.range(-0.4, 0.4) * w, y, w * r.range(0.018, 0.045), w * r.range(0.01, 0.02), 0, 0, 6.3); c.fill(); }
     }
   } });
-  for (const [a, b, y] of list.slice(n0 + 2)) for (const [x, d] of [[a, -1], [b, 1]]) if (r() < 0.45) K.tuft(ctx, x + d * r.range(0, 0.04) * (b - a), y + r.range(-2, 5), K.clamp((b - a) * 0.14, 3, 15) * r.range(0.7, 1.2), r() < 0.5 ? '#5FAE4B' : '#A9DB62', { seed: Math.floor(r() * 999), alpha: 0.9 });
+  if (!T.bare) for (const [a, b, y] of list.slice(n0 + 2)) for (const [x, d] of [[a, -1], [b, 1]]) if (r() < 0.45) K.tuft(ctx, x + d * r.range(0, 0.04) * (b - a), y + r.range(-2, 5), K.clamp((b - a) * 0.14, 3, 15) * r.range(0.7, 1.2), r() < 0.5 ? '#5FAE4B' : '#A9DB62', { seed: Math.floor(r() * 999), alpha: 0.9 });
 }
 const W = 96, WX = { d: { hillB: 150, hillC: 20, near: 130, front: 20, mid: -100, village: 0 }, m: { hillB: 60, hillC: 0, near: 90, front: 45, mid: -100, village: 0 } };   // where the road goes over each crest (set x)
 const WAYS = {}; for (const a of ['d', 'm']) {
@@ -93,11 +93,12 @@ const WAYS = {}; for (const a of ['d', 'm']) {
 }
 
 { const e = WAYS.m.front.eR, y = e[0][1]; WAYS.m.front.eR = e.map((q) => [q[0] + 6 * K.clamp(1 - (q[1] - y) / 90, 0, 1), q[1]]); }   // the phone's hero stands still over this crest: there the right edges of both pieces meet
+WAYS.m.people.bare = true;   // its only tuft in sight would stand on the open road, beside the bush, all through the phone's hero
 
 /**
  * A meadow on a near layer, as in the videos: smooth sunny ground with a rolling fold or two, a road, brushed strokes, slim trees, and only a few low clumps.
  * o: size (nearest clump), reach (how far under the ridge things go), folds [[[x, y under the ridge], ...], ...], road [[x, y under the ridge, width]],
- * trees [[x, y under the ridge, height, seed, color], ...], add [[x, y under the ridge, w, h, flowers], ...], few (share of cells with a clump), colors
+ * trees [[x, y under the ridge, height, seed, color], ...], add [[x, y under the ridge, w, h, flowers, bare: no grass at its right foot (a road is there)], ...], few (share of cells with a clump), colors
  */
 function meadow(ctx, P, env, ridge, o) {
   const { size, reach, seed, way: T } = o, t = env.t, v = env.view, y0 = T ? T.lead[0][1] + T.lead[0][2] * 0.25 : K.ridgeY(ridge, o.road[0][0]), R = T ? null : o.road.map((q) => [q[0], y0 + q[1], q[2]]);
@@ -118,7 +119,7 @@ function meadow(ctx, P, env, ridge, o) {
   const Z = size / 110;
   K.hillMarks(ctx, P, ridge, { seed: seed + 2, depth: reach, cell: size * 2.1, size: Z, color: K.mix(o.color2, '#2F8650', 0.3), light: '#D3F07C', scallop: 0.6, mound: 0.45, tuft: 0.9, flower: 0.4, tree: o.tree || 0, treeH: [50 * Z, 104 * Z], treeColor: K.mix(o.color2, '#2F8650', 0.45), avoid: (x, y) => !off(x, y, size * 1.25) });
   const L = [];
-  for (const [x, dy, w, h, n] of o.add || []) L.push([y0 + dy, () => { K.fgBush(ctx, P, x, y0 + dy, w, h, { seed: x, color: '#1F6B4A', flowers: n, t }); K.grass(ctx, P, x + w * 0.42, y0 + dy + 3, w * 0.6, h * 0.8, { seed: x, t, colors: ['#2F8650', '#1F6B42', '#3E9B4A', '#17573F'] }); }]);
+  for (const [x, dy, w, h, n, bare] of o.add || []) L.push([y0 + dy, () => { K.fgBush(ctx, P, x, y0 + dy, w, h, { seed: x, color: '#1F6B4A', flowers: n, t }); if (!bare) K.grass(ctx, P, x + w * 0.42, y0 + dy + 3, w * 0.6, h * 0.8, { seed: x, t, colors: ['#2F8650', '#1F6B42', '#3E9B4A', '#17573F'] }); }]);
   for (const [x, dy, h, sd, c] of o.trees || []) L.push([y0 + dy, () => { P.blob(ctx, x, y0 + dy, h * 0.34, h * 0.045, '#2F7A3C', 0.5); K.teardrop(ctx, P, x, y0 + dy, h, { seed: sd, color: c || '#3A9649' }); }]);
   for (let j = 0, u = 0.12; u < (o.deep || (env.aspect === 'm' ? 1.9 : 1.02)); j++, u = u * 1.4 + 0.12) {
     const k = size * (0.4 + 0.4 * u), gap = k * 7;
@@ -221,7 +222,7 @@ export default function (S) {
   const hide = (env) => [640, 24, 250, K.lerp(180, 88, K.smooth(0.9, 2.2, env.s)), 6];
   S.layer(860, 'front', (ctx, P, env) => meadow(ctx, P, env, bank, { seed: 5, size: 80, reach: 300, few: 0.4, color: '#97D04A', color2: '#58A843',
     way: WAYS[env.aspect].front,
-    add: env.aspect === 'm' ? [[1310, 296, 190, 96, 7], [800, 214, 110, 50, 4], [905, 12, 124, 36, 6], [1090, 4, 44, 16, 0], ...(env.s < 4 ? [hide(env)] : [])] : [hide(env), [1302, 46, 130, 54, 4]] }), { near: 18 });
+    add: env.aspect === 'm' ? [[1310, 296, 190, 96, 7], [800, 214, 110, 50, 4], [905, 12, 124, 36, 6, true], [1090, 4, 44, 16, 0], ...(env.s < 4 ? [hide(env)] : [])] : [hide(env), [1302, 46, 130, 54, 4]] }), { near: 18 });
   S.layer(640, 'near', (ctx, P, env) => meadow(ctx, P, env, near, { seed: 17, size: 130, reach: 620, tree: 0.14, folds: [[[-1600, 150], [-200, 190], [500, 120], [1100, 210], [1900, 110], [3600, 180]]], color: '#93CE4A', color2: '#52A344',
     way: WAYS[env.aspect].near, ...(env.aspect === 'm' ? { trees: [[330, 330, 470, 23, '#2F8A4B'], [150, 440, 360, 5, '#3E9B4A'], [1730, 560, 540, 9, '#3A9649']], add: [[1560, 640, 330, 140, 5], [380, 860, 420, 170, 6], [1640, 1250, 480, 200, 7]] } : {}) }), { near: 16 });
 

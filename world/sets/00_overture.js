@@ -46,6 +46,8 @@ const HILLSIDE = [...LOW.map((q, i) => ({ y: q[1], house: q, seed: 60 + i * 7 })
 
 // The hills are mint in the wide view of the bay. On the way to the church they take on the warm green of its meadow.
 const warm = (env, cold, sunny) => K.mix(cold, sunny, K.smooth(0, 0.36, env.away));
+// K.ground seeds its brush patches with its colour unless told otherwise, so a colour that warms would reshuffle them on every frame: hold the seed of the cold colour
+const patches = (ridge, cold) => Math.min(...ridge.map((q) => q[1])) + K.mix(cold, cold, 0);
 
 // ---------------- the way to the church: one road over three hills ----------------
 // Each piece starts where the piece behind it goes down behind this crest, as seen from the camera of this frame, and eases back to its own course. pts: [x, y, width], far to near.
@@ -58,18 +60,25 @@ function roadAt(pts, y) {                                      // centre and wid
   const [a, b] = [s[i], s[i + 1]], u = K.clamp((y - a[1]) / (b[1] - a[1] || 1)), v = (i + u) / 6, j = Math.min(pts.length - 2, Math.floor(v));
   return { x: K.lerp(a[0], b[0], u), w: K.lerp(pts[j][2], pts[j + 1][2], v - j) };
 }
-function meet(env, own, ridge, z, ease, wMin, back, bz, bd = bz) {
+// bend (0 to 1): the piece goes over the crest in the direction of the piece behind it and only then turns into its own course, so that no corner sticks up at the join
+function meet(env, own, ridge, z, ease, wMin, back, bz, bd = bz, bend = 0) {
   const c = env.cam, d = z - c.z, e = bz - c.z; if (d < 20 || e < 20) return own;
   // follow the piece behind, carried over to this layer, until it dips under the ridge
   const k = (d * bd) / (e * z), q = K.sample(back.map((p) => [p[0], p[1]]), false, 12), n = q.length;
-  const at = (i) => { const X = 960 + (((((q[i][0] - 960) * bd) / 1000 - c.x) * d) / e + c.x) * (1000 / z), Y = 540 + (((((q[i][1] - 540) * bd) / 1000 - c.y) * d) / e + c.y) * (1000 / z), v = i / 12, j = Math.min(back.length - 2, Math.floor(v)); return { X, w: K.lerp(back[j][2], back[j + 1][2], v - j), f: Y - K.ridgeY(ridge, X) }; };
-  let r = at(0); for (let i = 1; i < n && r.f < 0; i++) { const g = at(i), m = g.f > 0 ? r.f / (r.f - g.f) : 1; r = { X: K.lerp(r.X, g.X, m), w: K.lerp(r.w, g.w, m), f: g.f }; }
+  const at = (i) => { const X = 960 + (((((q[i][0] - 960) * bd) / 1000 - c.x) * d) / e + c.x) * (1000 / z), Y = 540 + (((((q[i][1] - 540) * bd) / 1000 - c.y) * d) / e + c.y) * (1000 / z), v = i / 12, j = Math.min(back.length - 2, Math.floor(v)); return { X, Y, w: K.lerp(back[j][2], back[j + 1][2], v - j), f: Y - K.ridgeY(ridge, X) }; };
+  let r = at(0), v = 0; for (let i = 1; i < n && r.f < 0; i++) { const g = at(i), m = g.f > 0 ? r.f / (r.f - g.f) : 1; v = i - 1 + m; r = { X: K.lerp(r.X, g.X, m), w: K.lerp(r.w, g.w, m), f: g.f }; }
   const X = K.clamp(r.X, own[1][0] - 60, own[1][0] + 60), Y = K.ridgeY(ridge, X);
   const o = roadAt(own, Y), W = Math.max(wMin, r.w * k), u = ease * 0.14;
-  return [[X, Y - u, W * 0.97], [X, Y, W]].concat(own.filter((p) => p[1] > Y + u).map(([x, y, w]) => { const f = 1 - K.smooth(Y, Y + ease, y); return [x + (X - o.x) * f, y, w * K.lerp(1, W / o.w, f)]; }));
+  let head = [[X, Y - u, W * 0.97], [X, Y, W]];
+  if (bend > 0) {
+    const i = Math.floor(v), way = (j) => { const a = at(Math.max(0, j - 2)), b = at(Math.min(n - 1, j + 2)); return [b.X - a.X, b.Y - a.Y]; }, a = way(i), b = way(Math.min(n - 1, i + 1));
+    const dx = K.lerp(a[0], b[0], v - i), dy = K.lerp(a[1], b[1], v - i), l = Math.hypot(dx, dy) || 1, tx = (dx / l) * bend, ty = K.lerp(1, dy / l, bend);
+    head = [[X - tx * u, Y - ty * u, W * 0.97], [X, Y, W], [X + tx * W * 0.3, Y + ty * W * 0.3 + bend * W * 0.12, W]];
+  }
+  return head.concat(own.filter((p) => p[1] > Y + u).map(([x, y, w]) => { const f = 1 - K.smooth(Y, Y + ease, y); return [x + (X - o.x) * f, y, w * K.lerp(1, W / o.w, f)]; }));
 }
 const farRoad = (env) => meet(env, FAR_ROAD, farHill, 5000, 70, 13, CHURCH_ROAD, 6050, 1000);
-const backRoad = (env) => meet(env, BACK_ROAD, backHill, 4300, 90, 9, farRoad(env), 5000);
+const backRoad = (env) => meet(env, BACK_ROAD, backHill, 4300, 90, 9, farRoad(env), 5000, 5000, K.smooth(0.05, 0.25, env.away));
 
 // two soft strokes: a gull
 function gull(ctx, x, y, s, flap, color) {
@@ -132,25 +141,25 @@ const FIELD = (c, P, rows, color) => { for (const [x0, y0, x1, y1, w] of rows) {
 export default function (S) {
   // ---------------- far shore: mint hills with blue-green strokes, cypresses, two low houses ----------------
   S.layer(5000, 'farHill', (ctx, P, env) => {
-    K.ground(ctx, P, farHill, 0, warm(env, '#8ED9A0', '#A2D955'), { color2: warm(env, '#5FBF80', '#5BB44E'), depth: 170, light: warm(env, '#C4F0B4', '#D0EC7E'), shade: warm(env, '#3FA58A', '#4BA453'), inner: (c) => { K.road(c, P, farRoad(env), { grass: false, seed: 8 }); FIELD(c, P, [0, 1, 2, 3, 4].map((i) => [900 - i * 8, 612 + i * 11, 1046 - i * 6, 606 + i * 13, 4]), '#5FBF7A'); } });
+    K.ground(ctx, P, farHill, 0, warm(env, '#8ED9A0', '#A2D955'), { seed: patches(farHill, '#8ED9A0'), color2: warm(env, '#5FBF80', '#5BB44E'), depth: 170, light: warm(env, '#C4F0B4', '#D0EC7E'), shade: warm(env, '#3FA58A', '#4BA453'), inner: (c) => { K.road(c, P, farRoad(env), { grass: false, seed: 8 }); FIELD(c, P, [0, 1, 2, 3, 4].map((i) => [900 - i * 8, 612 + i * 11, 1046 - i * 6, 606 + i * 13, 4]), '#5FBF7A'); } });
     K.hillMarks(ctx, P, farHill, { seed: 14, depth: 110, cell: 120, size: 0.45, color: warm(env, '#3F9C96', '#4A9F48'), light: warm(env, '#CDF3BC', '#D8F08C'), tree: 0.4, treeH: [34, 78], treeColor: warm(env, '#2F9A7C', '#3A9649'), tuft: 0.4, mound: 0.4, avoid: (x, y) => x > 850 && x < 1290 && y > 560 });
+    meadow(ctx, P, 1090, 655, 230, 110, 34, 3.4, 75, env.t);   // before the trees and houses, which stand in front of its flowers
     dress(ctx, P, [['round', 930, 660, 36, 51, '#58B47C'], ['round', 872, 636, 30, 52, '#66BC82'], ['tear', 1112, 668, 34, 53, '#3FA57A'], ['tear', 1126, 684, 44, 54, '#4FAE80'], ['round', 1096, 742, 42, 55, '#58B47C'], ['bush', 1064, 640, 9, 56, '#3FA57A'], ['bush', 980, 610, 8, 57, '#4FAE80']]);
     dress(ctx, P, [['slim', 930, 602, 40, 3], ['slim', 948, 606, 30, 4], ['house', 1190, 628, 26, 5], ['round', 1240, 634, 44, 6, '#58B47C'], ['house', 1010, 678, 28, 8], ['tear', 990, 680, 42, 9, '#3FA57A'], ['bush', 1060, 682, 11, 2, '#3FA57A'], ['round', 880, 668, 40, 11, '#58B47C'], ['tear', 1290, 662, 50, 12, '#3FA57A']]);
     // the slope the camera skims over: an orchard, a flock and a flower meadow, small because they are seen at five times this size
     dress(ctx, P, [['round', 1012, 606, 26, 61, '#4FAE70'], ['round', 1038, 612, 30, 62, '#58B47C'], ['round', 1064, 607, 24, 63, '#5DB872'], ['tear', 1212, 604, 34, 64, '#3FA57A'], ['round', 1052, 648, 30, 65, '#4FAE70'], ['tear', 1127, 650, 30, 66, '#3E9F6A'], ['round', 1180, 700, 38, 67, '#58B47C'], ['tear', 1020, 720, 44, 68, '#3FA57A'], ['bush', 1150, 604, 6, 69, '#3FA57A'], ['bush', 1002, 640, 7, 70, '#3E9F6A'], ['bush', 1148, 672, 8, 71, '#3FA57A'], ['bush', 1076, 700, 9, 72, '#3E9F6A']]);
     for (const [x, y, d, g] of [[1078, 628, 1, 1], [1092, 624, -1, 0], [1104, 631, 1, 1], [1116, 625, 1, 0]]) K.props.sheep(ctx, P, x, y, 0.27, { dir: d, graze: g, t: env.t + x });
-    meadow(ctx, P, 1090, 655, 230, 110, 34, 3.4, 75, env.t);
   });
   // ---------------- the village hill, in two depths behind the shore ----------------
   S.layer(4300, 'villageTop', (ctx, P, env) => {
-    K.ground(ctx, P, backHill, 0, warm(env, '#93D987', '#9BD658'), { color2: warm(env, '#58B56A', '#56AF4E'), depth: 420, light: warm(env, '#CDF0A4', '#D0EC7E'), shade: warm(env, '#45A066', '#46A050'), inner: (c) => { K.road(c, P, backRoad(env), { grass: false, seed: 9 }); FIELD(c, P, [0, 1, 2, 3, 4, 5].map((i) => [930 - i * 14, 648 + i * 11, 1040 - i * 8, 634 + i * 12, 4]), '#4FA862'); } });
+    K.ground(ctx, P, backHill, 0, warm(env, '#93D987', '#9BD658'), { seed: patches(backHill, '#93D987'), color2: warm(env, '#58B56A', '#56AF4E'), depth: 420, light: warm(env, '#CDF0A4', '#D0EC7E'), shade: warm(env, '#45A066', '#46A050'), inner: (c) => { K.road(c, P, backRoad(env), { grass: false, seed: 9 }); FIELD(c, P, [0, 1, 2, 3, 4, 5].map((i) => [930 - i * 14, 648 + i * 11, 1040 - i * 8, 634 + i * 12, 4]), '#4FA862'); } });
     K.hillMarks(ctx, P, backHill, { seed: 21, depth: 300, cell: 130, size: 0.6, color: warm(env, '#459F6A', '#46A048'), bush: 0.3, scallop: 0.3, tree: 0.1, treeH: [40, 70], treeColor: '#3E9C68' });
     dress(ctx, P, [['round', 985, 612, 40, 21], ['round', 1034, 596, 34, 22, '#4FA85C'], ['tear', 1108, 634, 38, 23], ['slim', 1130, 576, 34, 24], ['bush', 1090, 656, 11, 25], ['house', 1128, 660, 30, 27], ['bush', 1160, 663, 10, 28], ['tear', 905, 696, 42, 29], ['bush', 1010, 674, 12, 30], ['round', 1000, 712, 44, 31, '#4FA85C']]);
     K.village(ctx, P, 1150, 590, { rows: 8, rowH: 62, stepX: 78, scale: 0.9, seed: 311, xEnd: 2900, gap: 0.52, ridge: backHill, vis: env.vis });
     K.smoke(ctx, P, 1404, 306, 130, env.t, { w: 8, seed: 2, alpha: 0.5, color: '#F1FAF4' });
   });
   S.layer(3700, 'villageMid', (ctx, P, env) => {
-    K.ground(ctx, P, midHill, 0, warm(env, '#80CE76', '#8FD04E'), { color2: warm(env, '#44A65A', '#4CA94A'), depth: 380, light: warm(env, '#BCE88E', '#C8EA78'), inner: (c) => K.ribbon(c, P, [[760, 960, 40], [1020, 820, 26], [1230, 742, 18], [1190, 700, 13], [1090, 668, 10], [1170, 644, 7], [1150, 612, 5], [1200, 590, 3]], '#E3E0A4') });
+    K.ground(ctx, P, midHill, 0, warm(env, '#80CE76', '#8FD04E'), { seed: patches(midHill, '#80CE76'), color2: warm(env, '#44A65A', '#4CA94A'), depth: 380, light: warm(env, '#BCE88E', '#C8EA78'), inner: (c) => K.ribbon(c, P, [...(env.aspect === 'm' ? [[1560, 900, 40], [1400, 800, 26]] : [[760, 960, 40], [1020, 820, 26]]), [1230, 742, 18], [1190, 700, 13], [1090, 668, 10], [1170, 644, 7], [1150, 612, 5], [1200, 590, 3]], '#E3E0A4') });
     K.hillMarks(ctx, P, midHill, { seed: 33, depth: 300, cell: 120, size: 0.6, color: '#3C9556', bush: 0.3, scallop: 0.3 });
     K.house(ctx, P, 1010, 652, 84, 42, { seed: 91, door: 'rect', doorX: 0.7, doorW: 11, doorH: 18, windows: [[0.25, 0.6]], winSize: 9 }); K.house(ctx, P, 1106, 636, 70, 60, { seed: 93, door: null, windows: [[0.3, 0.66], [0.7, 0.4]], winSize: 9, slant: 0.2 });
     dress(ctx, P, [['round', 960, 660, 42, 41, '#55AE55'], ['tear', 990, 650, 40, 42], ['bush', 1070, 660, 10, 43], ['slim', 1192, 640, 44, 44], ['slim', 1206, 644, 32, 45]]);
@@ -159,7 +168,7 @@ export default function (S) {
   });
   // ---------------- the shore: lower houses, cliff, beach, bay, boats ----------------
   S.layer(3100, 'bay', (ctx, P, env) => {
-    K.ground(ctx, P, shore, 0, warm(env, '#7CCB72', '#8ACD50'), { color2: warm(env, '#48A958', '#4BA84A'), depth: 260, light: warm(env, '#B6E796', '#C4EA74') });
+    K.ground(ctx, P, shore, 0, warm(env, '#7CCB72', '#8ACD50'), { seed: patches(shore, '#7CCB72'), color2: warm(env, '#48A958', '#4BA84A'), depth: 260, light: warm(env, '#B6E796', '#C4EA74') });
     K.hillMarks(ctx, P, shore, { seed: 8, depth: 280, cell: 110, size: 0.6, color: '#3C9556', bush: 0.25, scallop: 0.4 });
     K.house(ctx, P, 96, 624, 196, 70, { seed: 5, door: null, windows: [[0.16, 0.66], [0.27, 0.6], [0.86, 0.62]], winSize: 13, color: '#F7CC94' });
     K.house(ctx, P, 470, 626, 124, 48, { seed: 9, door: 'rect', doorX: 0.7, doorW: 14, doorH: 20, windows: [[0.2, 0.62], [0.42, 0.62]], winSize: 10, color: '#F7CC94' });

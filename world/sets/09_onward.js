@@ -26,7 +26,7 @@ export default function (S) {
   const mist = (ctx, P, ridge, dy, a, env, h = 46) => K.emissive(() => { for (let i = 0; i < 9; i++) { const x = -1300 + i * 560 + 160 * K.hash(i, 3, h) + K.sway(env.t, 14, 14, i * 0.3); P.blob(ctx, x, K.ridgeY(ridge, x) + dy, 520, h, '#3F8583', 0.55 * a * env.night); } });
   const hill = (ctx, P, env, ridge, near, near2, seed, o = {}) => {
     const w = 0.75 * far(env), color = K.mix(near, '#62A858', w), color2 = K.mix(near2, '#3A8450', w);
-    K.ground(ctx, P, ridge, 0, color, { color2, depth: o.depth || 170, inner: (c) => { moonlit(ridge, o.moon || 0.34, env, o.w)(c, P); if (o.sheen) sheen(env, 700, 880, 8, 13, 0.3, 500)(c, P); if (o.path) K.ribbon(c, P, o.path, '#D8D6A6'); } });
+    K.ground(ctx, P, ridge, 0, color, { seed: '0' + near, color2, depth: o.depth || 170, inner: (c) => { moonlit(ridge, o.moon || 0.34, env, o.w)(c, P); if (o.sheen) sheen(env, 700, 880, 8, 13, 0.3, 500)(c, P); if (o.path) K.ribbon(c, P, o.path, '#D8D6A6'); } });
     K.hillMarks(ctx, P, ridge, { seed, depth: o.marks || 140, cell: o.cell || 150, size: o.size || 0.7, tree: o.tree || 0.18, treeH: o.treeH || [22, 46], treeColor: '#2F8058', bush: 0.25, tuft: 0.2, scallop: 0.16, avoid: o.avoid });
   };
   // a fire that people sit round, far away: the same celebration on another hill

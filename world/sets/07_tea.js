@@ -153,7 +153,7 @@ export default function (S) {
   const far = ridgeAt(4500, [[-9000, -260], [-5200, -420], [-3400, -330], [-2000, -120], [-700, 20], [300, 60], [1100, -20], [2300, -330], [3700, -620], [5600, -700], [9000, -500]]);
   S.layer(4500, 'far', (ctx, P, env) => {
     const dim = K.smooth(0.1, 0.4, env.away), to = (a, b) => K.mix(a, b, dim);     // on the way out this is the last field before the night valley: it goes as dark as the first slope there
-    K.ground(ctx, P, far, 0, to('#C9DE7E', '#4F9650'), { color2: to('#7DB45C', '#23694A'), depth: 260, brush: 0.7, light: to('#EDEBA0', '#6DAE5A') });
+    K.ground(ctx, P, far, 0, to('#C9DE7E', '#4F9650'), { seed: '0#C9DE7E', color2: to('#7DB45C', '#23694A'), depth: 260, brush: 0.7, light: to('#EDEBA0', '#6DAE5A') });   // a fixed seed: the colour changes on the way out, and the brush patches must not change place with it
     above(ctx, env, far, () => trodden(ctx, P, [[WAY.far]], 5, false, to(EARTH, '#C9BE8C')));
     if (env.away > 0) fringe(ctx, env, far, 7 * K.smooth(0, 0.25, env.away), 6, [WAY.far[1][0], 10], [to('#7DB04C', '#2F7A48'), to('#C6D66A', '#5FA04E')]);
     const g = roadGap(WAY.far, 0.56, 4);
@@ -191,11 +191,12 @@ export default function (S) {
     const m = env.aspect === 'm', tx = m ? 1350 : 1476; K.roundTree(ctx, P, tx + 64, K.ridgeY(slope, tx + 64) + 8, 74, { seed: 5, color: '#4F9446', shadow: false }); K.shadeTree(ctx, P, tx, K.ridgeY(slope, tx) + 8, 132, { seed: 7, color: '#5B9A45', widthK: 1.25, shade: 0 });   // the old tree on the crest, whole against the evening sky
     field(ctx, P, env, slope, { hide: hidden(env, 2050, 2050, 1380, 330), rows: 14, first: 12, gap: 21, grow: 1.1, seed: 5, depth: 420, fringe: 7, road: roadsOf(S, env).slope, restRoad: WAY.slope[m ? 1 : 0], who: {
       3: who('tano', 3, m ? 1400 : 1440, 62, { dir: -1, who: 'woman' }), 5: who('tano', 8, m ? 1368 : 1290, 68, { who: 'man', phase: 0.4 }), 7: who('mai', 4, 1545, 72, { dir: -1, who: 'woman', phase: 0.1 }),
-      8: who('tano', 12, 700, 76, { who: 'woman', phase: 0.7 }) }, dusk: () => { P.wash(ctx, 1000, 380, 1330, 860, '#1E5C52', 0, 0.5); P.wash(ctx, 560, 0, 1060, 0, '#FFE08A', 0.34, 0); } });
+      8: who('tano', 12, 700, 76, { who: 'woman', phase: 0.7 }) }, dusk: () => { const u = K.smooth(4.9, 6.1, env.s), l = (a, b) => K.lerp(a, b, u);   // as the camera comes near, the shade draws back to the slope on the right: across the path it would end in a line at the crest of the rows
+        P.wash(ctx, l(1000, 1250), 380, l(1330, 1700), l(860, 560), '#1E5C52', 0, 0.5); P.wash(ctx, 560, 0, 1060, 0, '#FFE08A', l(0.34, 0.1), 0); } });
   });
   // warm air between the slope and the near rows: the low sun comes from the left
   S.layer(1700, 'air', (ctx, P, env) => {
-    const a = K.smooth(-3, 1.5, env.s) * (1 - K.smooth(6, 9, env.s)); if (a <= 0) return;
+    const a = K.smooth(-3, 1.5, env.s) * (1 - K.smooth(4.9, 6.1, env.s)); if (a <= 0) return;   // gone before the slope is near: from close by it would be a veil over the picker in its rows
     P.wash(ctx, -200, 0, 1500, 0, '#FFDD96', 0.42 * a, 0); P.wash(ctx, 0, 420, 0, 760, '#FFE3A0', 0, 0.16 * a);
   }, { haze: 0 });
   // ---------------- the rows just behind the group ----------------

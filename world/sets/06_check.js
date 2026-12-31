@@ -65,7 +65,10 @@ function laneCard(c, i) {
     for (const [x, h, s] of [[CX - 1580, 760, 3], [CX + 1540, 820, 5], [i % 2 ? CX - 900 : CX + 920, 800, 8]]) if (env.vis(x, FEET - h / 2, h * 0.6)) K.roundTree(ctx, P, x, FEET, h, { seed: s + i, color: i % 2 ? '#4FA84E' : '#3C9650' });
     // The sand is a lane with green verges, narrower on the phone. The ground is left out where the sand lies, and the top of the sand fades in, so that it melts into the sand of the farther card.
     const m = env.aspect === 'm', last = i === LANE.length - 1, H = c.gap * (m ? (i === 3 ? 0.4 : 0.47) : 0.8), half = (o) => H * (1 + Math.max(o, -14) / 370), side = (d) => [[-14, 0], [40, 6], [130, -10], [270, 14], [520, -20], [900, 20], [1700, 0], [3000, 0]].map(([o, wob]) => [CX + d * (half(o) + wob * (d > 0 ? 1 : -1)), FEET + o]);
-    const sand = !last ? K.spline([...side(-1).reverse(), ...side(1)], true, 0.7)
+    // On the phone the third pair stands to the left of the fourth: its right edge starts where the sand of the fourth comes over the crest (+50 to +126 while the camera flies in) and widens from there.
+    const bend = m && i === 2, right = side(1); if (bend) right.splice(0, 4, [CX + 60, FEET - 14], [CX + 92, FEET + 40], [CX + 158, FEET + 130], [CX + 268, FEET + 270]);
+    const edge = (d, o) => (bend && d > 0 && o < 520 ? 76 + 0.73 * o : half(o));
+    const sand = !last ? K.spline([...side(-1).reverse(), ...right], true, 0.7)
       : K.spline((m ? [[-172, -6], [-100, -10], [-28, -6], [20, 24], [96, 58], [214, 104], [250, 210], [410, 520], [500, 700], [800, 1300], [-800, 1300], [-520, 700], [-430, 520], [-290, 210], [-310, 110], [-262, 58], [-206, 24]]
         : [[-190, -6], [-100, -10], [-12, -6], [70, 26], [290, 62], [620, 96], [620, 210], [820, 520], [1400, 1300], [-1400, 1300], [-860, 520], [-640, 210], [-690, 96], [-380, 60], [-226, 24]]).map(([x, y]) => [CX + x, FEET + y]), true, 0.9);
     ctx.save(); if (!last) { const hole = new Path2D(); hole.rect(-9000, -9000, 20000, 30000); hole.addPath(sand); ctx.clip(hole, 'evenodd'); }
@@ -78,10 +81,11 @@ function laneCard(c, i) {
     } });
     // what grows on the verges stands beside the sand, never on it
     for (const d of [-1, 1]) for (const [o, w, k] of last ? [[16, 74, 0], [150, 96, 1], [330, 120, 2]] : [[14, 84, 0], [70, 70, 1], [150, 96, 2], [330, 130, 3], [600, 170, 4]]) {
-      const u = K.hash(i, k, 6 + d), x = CX + d * ((last ? (o < 60 ? 260 : m ? 270 + 0.36 * o : 660 + 0.4 * o) : half(o)) + w * (0.3 + 0.35 * u)), y = FEET + o;
+      const u = K.hash(i, k, 6 + d), x = CX + d * ((last ? (o < 60 ? 260 : m ? 270 + 0.36 * o : 660 + 0.4 * o) : edge(d, o)) + w * (0.3 + 0.35 * u)), y = FEET + o;
       if ((k + i) % 3 === 1 && o > 60) K.rocks(ctx, P, x, y, w * 0.6, i * 7 + o); else K.grass(ctx, P, x, y, w, w * 0.6, { seed: i + o + d, t: env.t });
       if (m && o > 60) K.fgBush(ctx, P, x + d * w * 1.1, y - 6, w * 1.9, w * 0.72, { seed: i * 5 + k + 3 * d, color: k % 2 ? '#3E9A4E' : '#2F8A4A', flowers: k % 2 ? 4 : 0, t: env.t });
     }
+    if (bend) { K.fgBush(ctx, P, CX + 158, FEET + 12, 130, 46, { seed: 23, color: '#3E9A4E', t: env.t }); K.grass(ctx, P, CX + 112, FEET + 16, 70, 40, { seed: 31, t: env.t }); }
     if (last) for (let j = 0; j < 9; j++) { const u = K.hash(j, i, 21), v = K.hash(j, i, 22), x = CX + (j / 8 - 0.5) * 2 * (c.gap - 40); if (Math.abs(x - CX + 100) < 150) continue; K.grass(ctx, P, x + 40 * u, FEET + 8 + 10 * v, 60 + 40 * u, 26 + 26 * v, { seed: j + 9 * i, t: env.t }); K.bush(ctx, P, x + 30, FEET + 16, 130 + 60 * v, 34 + 22 * u, { seed: j, color: '#3E9A4E' }); }
     // While the story of the storm hangs over the far shore of the place before (until about .8 of it), nothing may stand on that crest: the tall parts of the first two cards
     // are sunk behind the lane houses and come up as the camera climbs over the bay.
