@@ -182,7 +182,7 @@ Sheets that show every builder: `node world/render.mjs gallery --page env_land` 
 
 | function | options |
 | --- | --- |
-| `K.ground(ctx, P, ridge, bottom, color, o)` | color2 depth brush (1; dabbed patches, 0 = none) light shade (their colours) brushSize inner extend mottle mottlePx streak grain rot. `extend: false` makes an island down to `bottom`; otherwise `bottom` is ignored. A ridge that moves from frame to frame needs `brush: 0`. |
+| `K.ground(ctx, P, ridge, bottom, color, o)` | color2 depth brush (1; dabbed patches, 0 = none) light shade (their colours) brushSize inner extend mottle mottlePx streak grain rot. `extend: false` makes an island down to `bottom`; otherwise `bottom` is ignored. A ridge that moves from frame to frame needs `brush: 0`. The brush patches are placed from `seed`, which defaults to the colour: a ground whose `color` changes over time (a `K.mix` with `env.away`, `env.into` or the time of day) must pass a fixed `seed`, or its patches change place on every frame. |
 | `K.ridgeY(ridge, x)` | height of a ridge at x, to stand things on it |
 | `K.hillMarks(ctx, P, ridge, o)` | strokes, clumps, grass, trees scattered over a slope, endless in x. Call it after `K.ground`. Chance per cell, 0 to 1: scallop (.6) mound (.5) tuft (.6) tree bush rock flower (0). Also depth (reach under the ridge, 200) cell (150) size (1) color light treeH [min, max] treeColor avoid (x, y) => bool |
 | `K.scallop(ctx, x, y, size, color, o)`, `K.mound(ctx, x, y, w, color, alpha)` | single marks. scallop: dir n rot alpha thick |
