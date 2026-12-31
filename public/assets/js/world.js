@@ -622,7 +622,7 @@
       if (s.url) { URL.revokeObjectURL(s.url); s.url = null; }
       s.painted = false;
       s.catching = 0;
-      s.el.classList.remove('has-clip');
+      if (s.el) s.el.classList.remove('has-clip');   // connectors have no scene of their own in stills mode
     }
 
     /** Let a clip go, at whatever stage it is: a fetch still running, a blob
@@ -656,8 +656,12 @@
         // one; `cur` keeps easing, so it snaps to the latest target when free.
         if (v.seeking) { busy = front = true; continue; }
         var diff = s.target - s.cur;
-        // Ease small moves; go straight there after a jump.
-        if (Math.abs(diff) < 0.0005 || Math.abs(diff) > 0.3) s.cur = s.target; else { s.cur += diff * 0.18; busy = true; }
+        // Ease small moves; go straight there after a jump. The easing
+        // tightens towards a clip's two ends: the next clip starts exactly
+        // where the scroll is, so a clip that still trailed the scroll at the
+        // join would skip the film in between.
+        var ease = Math.max(0.18, 1 - Math.min(s.target, 1 - s.target) / 0.1);
+        if (Math.abs(diff) < 0.0005 || Math.abs(diff) > 0.3) s.cur = s.target; else { s.cur += diff * ease; busy = true; }
         t = timeOf(s, v);
         if (Math.abs(v.currentTime - t) > eps) { try { v.currentTime = t; busy = front = true; } catch (e) {} }
       }

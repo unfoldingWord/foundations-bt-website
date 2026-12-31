@@ -213,6 +213,8 @@ html:is([data-script="nastaliq"],[data-script="myanmar"]) .world .world-body[lan
     transform:translateY(calc((1 - var(--world-rise,1)) * 100%));
   }
   .world-card__in{padding:20px clamp(18px,4vw,44px) calc(18px + env(safe-area-inset-bottom, 0px));}
+  /* the rail stands at the inline end: keep the words clear of its dots */
+  html.world-js .world-card__in{padding-inline-end:clamp(36px,4vw,44px);}
   /* wide: the title and its links beside the words */
   html.world-js .world-card__in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:clamp(20px,4vw,48px);}
   html.world-js .world-card__text{grid-column:2;grid-row:1 / span 2;}
@@ -336,4 +338,6 @@ html:is([data-script="nastaliq"],[data-script="myanmar"]) .world .world-body[lan
   html.world-js .world-track,html.world-js .world-film,html.world-js .world-rail,html.world-js .world-progress,.world-skip,.world-hint{display:none!important;}
   html.world-js .world-section{position:relative;opacity:1!important;}
   html.world-js .world-card{position:relative;inset:auto;transform:none;width:auto;max-height:none;overflow:visible;}
+  html.world-js .world-section.is-tall .world-card__in{transform:none;}
+  html.world-js .is-tall > .world-card::before,html.world-js .is-tall > .world-card::after{display:none;}
 }
